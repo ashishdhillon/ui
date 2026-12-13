@@ -5,7 +5,12 @@
 // that skip keys.
 import { view } from "./part"
 import type { Part } from "./primitive-types"
-import { subscribeSkipping, type Listener, type Store } from "./store"
+import {
+  isPlainObject,
+  subscribeSkipping,
+  type Listener,
+  type Store,
+} from "./store"
 
 // What a part selects on for a key: an item of an array, an entry's name in a
 // plain object, or the value itself. An array or object key may be null or
@@ -414,7 +419,7 @@ function eachMoved(
   } else if (after == null) {
     after = emptyLike(before, after)
   }
-  if (isRecord(before) && isRecord(after)) {
+  if (isPlainObject(before) && isPlainObject(after)) {
     // Own entries only, so one named like an inherited property, like
     // `constructor`, counts as added or removed. No merged copy of both, since
     // a record can hold an entry per item of a long list.
@@ -458,16 +463,12 @@ function eachMoved(
   }
 }
 
-// Objects made as literals, not arrays, dates or class instances.
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  !!value && Object.getPrototypeOf(value) === Object.prototype
-
 const noItems: readonly unknown[] = []
 const noEntries: Record<string, unknown> = {}
 
 // What a missing value stands for beside `other`: an empty array or record
 // of its shape, or itself beside any other value.
 const emptyLike = (other: unknown, missing: unknown) =>
-  Array.isArray(other) ? noItems : isRecord(other) ? noEntries : missing
+  Array.isArray(other) ? noItems : isPlainObject(other) ? noEntries : missing
 
 export { eachMoved, select, selects, type Reader, type Selects }

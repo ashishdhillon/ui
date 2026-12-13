@@ -1179,7 +1179,7 @@ function createListboxEngine(
         if (!indexed.size && (!selectedKeys || !selectedKeys.length)) {
           return emptyListing
         }
-        const listing: Record<string, string> = {}
+        const listing: Record<string, string> = Object.create(null)
         if (indexed.size) {
           const size = String(entries().length)
           const selected = selectedKeys?.length
@@ -1204,7 +1204,7 @@ function createListboxEngine(
         }
         return listing
       }
-      const listing: Record<string, string> = {}
+      const listing: Record<string, string> = Object.create(null)
       const seen = new Set<string>()
       let size: number | undefined
       const shown =
@@ -1351,7 +1351,7 @@ function createListboxEngine(
   }
 }
 
-const emptyListing: Record<string, string> = Object.freeze({})
+const emptyListing: Record<string, string> = Object.freeze(Object.create(null))
 
 type Listbox = ReturnType<typeof createListboxEngine>
 

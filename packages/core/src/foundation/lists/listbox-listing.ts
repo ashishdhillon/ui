@@ -11,7 +11,7 @@ import { sameValue, type Store } from "../kernel/store"
 /** Each option's entry, by key, from `Listbox.listing`. */
 type Listing = Readonly<Record<string, string>>
 
-const noListing: Listing = {}
+const noListing: Listing = Object.create(null)
 
 // Keeps `listing` in state current, in the same pass as options that change
 // it. It looks again only when the list or `selection`'s inputs changed, and
