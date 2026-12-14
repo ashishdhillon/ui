@@ -22,7 +22,7 @@ The listbox. Without content, it renders the command's `items`, ranked as the us
     ...rest
   }: PartProps<"div", CommandListState> & {
     /** @internal The list a data command renders itself, which doesn't count as the app's. */
-    fromRoot?: boolean
+    fromRoot?: boolean | undefined
   } = $props()
 
   const command = useHandle(commandPrimitive)

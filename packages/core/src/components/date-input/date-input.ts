@@ -18,6 +18,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -54,44 +55,46 @@ type DateInputOptions = {
   /**
    * The value: an ISO date like `"2026-11-02"`, with a time granularity a date and time like `"2026-11-02T14:30"`, or `null`. Pass it to control the input.
    */
-  value?: string | null
+  value?: string | null | Unset
   /** The value it starts with, when uncontrolled, and goes back to when its form resets. */
-  defaultValue?: string | null
+  defaultValue?: string | null | Unset
   /**
    * Runs when the value wants to change: once every segment holds something,
    * and again with `null` when one is emptied. `details.cancel()` keeps the value.
    */
-  onValueChange?: (
-    value: string | null,
-    details: ChangeDetails<DateInputValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: string | null,
+        details: ChangeDetails<DateInputValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * The smallest unit it shows. `"day"` shows a date, and `"hour"`, `"minute"` or `"second"` add the time down to it.
    * @defaultValue "day"
    */
-  granularity?: DateInputGranularity
+  granularity?: DateInputGranularity | Unset
   /** A 12 or 24 hour clock for the time. Defaults to the locale's. */
-  hourCycle?: HourCycle
+  hourCycle?: HourCycle | Unset
   /** The earliest value, as an ISO date or date and time. A value before it is invalid. */
-  min?: string
+  min?: string | Unset
   /** The latest value. A date alone takes any time that day. A value after it is invalid. */
-  max?: string
+  max?: string | Unset
   /** Dates that can't be chosen, as in Calendar: ISO dates, `{ from, to }` ranges, weekdays or a function. A value on one is invalid. */
-  unavailable?: DateMatchers
+  unavailable?: DateMatchers | Unset
   /** The language whose order, separators and clock it shows. Defaults to the page's. */
-  locale?: string
+  locale?: string | Unset
   /** Whether it can't be used. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Whether the value can be seen but not changed. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Whether a value must be entered before its form submits. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. */
-  name?: string
+  name?: string | Unset
   /** The id of the form it belongs to, when it isn't inside it. */
-  form?: string
+  form?: string | Unset
   /** Drives it from anywhere. Create one with `createDateInputController()`. */
-  controller?: DateInputController
+  controller?: DateInputController | Unset
 } & PrimitiveOptions
 
 const dateInputPrimitive = /* @__PURE__ */ definePrimitive({

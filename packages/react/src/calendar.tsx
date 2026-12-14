@@ -243,7 +243,7 @@ function CalendarGrid({
   offset = 0,
   children = defaultGrid,
   ...props
-}: PartProps<"table", CalendarGridState> & { offset?: number }) {
+}: PartProps<"table", CalendarGridState> & { offset?: number | undefined }) {
   // Grids are told apart by their offset. The parts inside read the grid's state.
   const content = (state: CalendarGridState) => (
     <GridScope offset={offset} state={state}>
@@ -292,7 +292,7 @@ function CalendarWeekdays({
   children,
   ...props
 }: Omit<React.ComponentProps<"thead">, "children"> & {
-  children?: (index: number) => React.ReactNode
+  children?: ((index: number) => React.ReactNode) | undefined
 }) {
   const calendar = useCalendar("CalendarWeekdays")
   const { offset, state } = useGrid("CalendarWeekdays")
@@ -341,7 +341,7 @@ function CalendarWeeks({
   children,
   ...props
 }: Omit<React.ComponentProps<"tbody">, "children"> & {
-  children?: (cell: CalendarGridCell) => React.ReactNode
+  children?: ((cell: CalendarGridCell) => React.ReactNode) | undefined
 }) {
   const calendar = useCalendar("CalendarWeeks")
   const { offset, state } = useGrid("CalendarWeeks")

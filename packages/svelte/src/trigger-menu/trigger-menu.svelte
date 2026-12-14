@@ -62,45 +62,48 @@ pass `editor`.
     /** The texts that open the menu, and what each one lists. */
     triggers: TriggerDefinition<any>[]
     /** The editor the menu reads and writes, for editors without a part of their own. TriggerMenuInput and a surrounding TokenInput set it for you. */
-    editor?: TextEditorAdapter
+    editor?: TextEditorAdapter | undefined
     /** Whether the menu is open. Bind it with `bind:open` to control it; it shows only while there's a match. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether items that come from outside are loading or failed, for the status and empty parts. */
-    status?: AsyncOptionsStatus
+    status?: AsyncOptionsStatus | undefined
     /** Whether the first match is highlighted so Enter and Tab choose it. */
-    autoHighlight?: boolean
+    autoHighlight?: boolean | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Reopens a match dismissed with Escape, with the caret in it. */
-    shortcut?: string
+    shortcut?: string | undefined
     /** Opens, closes and inserts from anywhere. Create one with `createTriggerMenuController()`. */
-    controller?: TriggerMenuController
+    controller?: TriggerMenuController | undefined
     /** Whether Escape, an outside press, focus or the window leaving and the screen reader's escape gesture can close the menu. Choosing an item, moving the caret out of the match and the controller always can. */
-    dismissible?: boolean
+    dismissible?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the list into this element instead of in place. */
     container?: PopupContainer
     /** Runs when an item, with every required argument, is chosen. Return a Promise and a pending token is inserted at once. */
-    onSelect?: (
-      value: any,
-      details: TriggerMenuSelectDetails<any>
-    ) => void | Promise<void | Partial<TokenInsert>>
+    onSelect?:
+      | ((
+          value: any,
+          details: TriggerMenuSelectDetails<any>
+        ) => void | Promise<void | Partial<TokenInsert>>)
+      | undefined
     /** What screen readers hear once an `onSelect` Promise has been pending for a second. An empty string says nothing. */
-    pendingAnnouncement?: string
+    pendingAnnouncement?: string | undefined
     /** Runs when the menu wants to open or close. `details.trigger` says which trigger, and `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the menu has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when the text after the trigger changes. `details.argument` names the argument being typed. */
-    onQueryChange?: (query: string, details: QueryDetails) => void
+    onQueryChange?: ((query: string, details: QueryDetails) => void) | undefined
     /** Runs when the highlight moves to another item. */
-    onHighlight?: (value: any, details: ListHighlightDetails) => void
+    onHighlight?:
+      ((value: any, details: ListHighlightDetails) => void) | undefined
     /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press or the screen reader's escape. Focus or the window leaving is refused without it. */
-    onDismissAttempt?: (
-      details: DismissAttemptDetails<TriggerMenuDismissReason>
-    ) => void
-    children?: Snippet
+    onDismissAttempt?:
+      | ((details: DismissAttemptDetails<TriggerMenuDismissReason>) => void)
+      | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const id = $props.id()

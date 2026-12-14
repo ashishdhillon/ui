@@ -1,5 +1,6 @@
 import { warn } from "@ui-sdk/core/renderer"
 import type { SetupContext } from "vue"
+import type { Component, ElementPart } from "./create-parts"
 
 type Options = {
   name?: string
@@ -41,7 +42,7 @@ function warnAttributes(
 // A part that renders only other parts has no element to give attributes to.
 // Vue would hand them to the first part, or warn about a fragment; this drops
 // them and says where they go.
-function renderless<Component>(component: Component) {
+function renderless<Part extends Component>(component: Part) {
   const options = component as Options
   const setup = options.setup
   options.inheritAttrs = false
@@ -51,7 +52,7 @@ function renderless<Component>(component: Component) {
     warnAttributes(options.name ?? "This root", context.attrs, read)
     return setup?.(props, context)
   }
-  return component
+  return component as ElementPart<Part, never>
 }
 
 export { renderless, warnAttributes }

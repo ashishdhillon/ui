@@ -88,11 +88,11 @@ renders an input, or two in range mode, the trigger and the popup.
   }: PartProps<"div", DatePickerState> &
     Omit<DatePickerOptions, "value" | "month" | "open" | "container"> & {
       /** The selected value: an ISO date, `[start, end]` in range mode, or `null`. Bind it with `bind:value` to control the date picker. */
-      value?: DatePickerValue
+      value?: DatePickerValue | undefined
       /** The first month the calendar shows, like `"2026-10"`. Bind it with `bind:month` to control the calendar. */
-      month?: ISOMonth
+      month?: ISOMonth | undefined
       /** Whether the popup is open. Bind it with `bind:open` to control the popup. */
-      open?: boolean
+      open?: boolean | undefined
       /** Renders the popup into this element instead of in place. */
       container?: PopupContainer
     } = $props()

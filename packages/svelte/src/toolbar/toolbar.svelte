@@ -30,15 +30,15 @@ and toggle groups inside join it. Render menu and select triggers through
     ...rest
   }: PartProps<"div", ToolbarState> & {
     /** Which arrow keys move between items: left and right, or up and down. */
-    orientation?: ToolbarOrientation
+    orientation?: ToolbarOrientation | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Stops every item from being used. Items stay focusable with `aria-disabled`, so the toolbar keeps its tab stop and stays discoverable. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Focuses the toolbar from anywhere. Create one with `createToolbarController()`. */
-    controller?: ToolbarController
+    controller?: ToolbarController | undefined
     /** Logs every state change. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

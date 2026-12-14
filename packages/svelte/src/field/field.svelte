@@ -22,13 +22,13 @@ Ties a form control to its label, description and error messages.
     ...rest
   }: PartProps<"div", FieldState> & {
     /** The name the field's control submits under. */
-    name?: string
+    name?: string | undefined
     /** Disables the control. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Whether the field shows as invalid, when your code decides. Leave it out for the browser's validation. */
-    invalid?: boolean
+    invalid?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

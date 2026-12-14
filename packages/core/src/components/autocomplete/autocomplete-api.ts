@@ -40,7 +40,10 @@ import {
   composingInput,
   endComposition,
 } from "../../foundation/lists/composition"
-import type { PrimitiveContext } from "../../foundation/kernel/primitive-types"
+import type {
+  PrimitiveContext,
+  Unset,
+} from "../../foundation/kernel/primitive-types"
 import { createChange } from "../../foundation/kernel/input-source"
 import { elements } from "../../foundation/kernel/elements"
 
@@ -626,7 +629,7 @@ const autocompleteApi: (
 ) => AutocompleteApi = autocompleteApiBody
 
 // What a suggestion registers with: its props, and the group it's in.
-type AutocompleteItemMeta = AutocompleteItemProps & { group?: string }
+type AutocompleteItemMeta = AutocompleteItemProps & { group?: string | Unset }
 
 /**
  * `autocomplete`'s api, which its slots and controller call.

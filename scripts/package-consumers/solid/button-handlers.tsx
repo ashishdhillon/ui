@@ -8,7 +8,8 @@ declare function markSaved(): void
 // Every handler form a native button takes, and the press's source after an
 // `await`. Under `strict`, a narrower `onClick` fails here.
 function Buttons(props: {
-  onArchive: JSX.EventHandlerUnion<HTMLElement, MouseEvent>
+  disabled?: boolean
+  onArchive?: JSX.EventHandlerUnion<HTMLElement, MouseEvent>
 }) {
   const remove = (id: string, event: MouseEvent) =>
     removeRow(id, event.currentTarget)
@@ -16,7 +17,9 @@ function Buttons(props: {
   return (
     <>
       <Button onClick={[remove, "row-1"]}>Remove</Button>
-      <Button onClick={props.onArchive}>Archive</Button>
+      <Button disabled={props.disabled} onClick={props.onArchive}>
+        Archive
+      </Button>
       <Button
         onClick={async (_event, { source }) => {
           await save()

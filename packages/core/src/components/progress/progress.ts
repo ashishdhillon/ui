@@ -21,6 +21,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -39,7 +40,7 @@ type ProgressOptions = GaugeOptions & {
    * way but how far is unknown, and the bar is indeterminate.
    * @defaultValue null
    */
-  value?: number | null
+  value?: number | null | Unset
 } & PrimitiveOptions
 
 /**

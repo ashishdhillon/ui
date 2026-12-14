@@ -23,8 +23,10 @@ import type {
 } from "../../foundation/kernel/details"
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
+  InferredProps,
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -118,44 +120,48 @@ function captureAttribute(attribute: string | null) {
  */
 type FileInputOptions = Omit<FileRules, "multiple"> & {
   /** The files, to control the file input. */
-  value?: File[]
+  value?: File[] | Unset
   /**
    * The files at first, when uncontrolled. A form reset returns to them.
    * @defaultValue []
    */
-  defaultValue?: File[]
+  defaultValue?: File[] | Unset
   /** Runs when files are added or removed, with what changed in the details. `details.cancel()` stops it. */
-  onValueChange?: (value: File[], details: FileInputValueChangeDetails) => void
+  onValueChange?:
+    ((value: File[], details: FileInputValueChangeDetails) => void) | Unset
   /** Runs when files fail the checks, after `onValueChange`, with every reason each failed, even when none were accepted. */
-  onReject?: (
-    rejected: FileRejection[],
-    details: CommitDetails<FileInputValueChangeReason>
-  ) => void
+  onReject?:
+    | ((
+        rejected: FileRejection[],
+        details: CommitDetails<FileInputValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * Holds more than one file. New files join the ones it has, up to
    * `maxFiles` in all. Without it, a new file replaces the one it has.
    * @defaultValue false
    */
-  multiple?: boolean
+  multiple?: boolean | Unset
   /** Picks a whole folder, with every file inside it. Turns on `multiple`. */
-  directory?: boolean
+  directory?: boolean | Unset
   /** Opens the camera on phones instead of the files: `"user"` for the front camera, `"environment"` for the back one, or `true` for the default one. */
-  capture?: boolean | "user" | "environment"
+  capture?: boolean | "user" | "environment" | Unset
   /** The name the files submit under. Without one, nothing is submitted. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when it isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Blocks form submission until it holds a file, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** Disables it like a native control: the trigger can't be focused or used, drops and pastes are ignored, and nothing is submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * What screen readers hear after a change. Return null for nothing.
    * @defaultValue "2 files accepted. 1 file rejected.", or "photo.png removed."
    */
-  announcement?: (change: FileInputChange) => string | null | undefined
+  announcement?:
+    ((change: FileInputChange) => string | null | undefined) | Unset
   /** Adds and removes files from anywhere. Create one with `createFileInputController()`. */
-  controller?: FileInputController
+  controller?: FileInputController | Unset
 } & PrimitiveOptions
 
 /**
@@ -177,7 +183,7 @@ type FileInputPasteTarget =
  */
 type FileInputTriggerProps = {
   /** Connects a trigger outside the file input, like one in a toolbar, to the file input with this controller. */
-  controller?: FileInputController
+  controller?: FileInputController | Unset
 }
 
 /**
@@ -191,7 +197,7 @@ type FileInputDropzoneProps = {
    * so it can be a full-page overlay.
    * @defaultValue "element"
    */
-  target?: FileInputDropzoneTarget
+  target?: FileInputDropzoneTarget | Unset
   /**
    * Somewhere else to take pasted files from, on top of pastes while focus is
    * inside the zone: `"document"`, an element, a CSS selector, or a function
@@ -199,7 +205,7 @@ type FileInputDropzoneProps = {
    * alone, even with a picture of the text beside it, like cells copied from
    * a spreadsheet.
    */
-  pasteTarget?: FileInputPasteTarget
+  pasteTarget?: FileInputPasteTarget | Unset
 }
 
 /**
@@ -457,7 +463,7 @@ const fileInputPrimitive = /* @__PURE__ */ definePrimitive({
     // Removes its item's file. Out of the tab order, since Backspace on the item does the same.
     // Renderers fill `file` from the item around it, so it's set by now.
     "item-remove": slot<
-      Partial<FileInputItemProps> & { value?: string },
+      InferredProps<FileInputItemProps> & { value?: string | Unset },
       FileInputItemRemoveState
     >({
       props: {

@@ -43,6 +43,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithFeatures,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
@@ -219,19 +220,21 @@ type SelectSingleOptions<T, Multiple> = {
    * Whether several items can be selected. The value is then a list, and the list stays open as items toggle.
    * @defaultValue false
    */
-  multiple?: false
+  multiple?: false | Unset
   /** The selected value. Pass it to control the select. `null` selects nothing. */
-  value?: T | ItemsOf<T> | null
+  value?: T | ItemsOf<T> | null | Unset
   /** The value selected at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | ItemsOf<T> | null
+  defaultValue?: T | ItemsOf<T> | null | Unset
   // TypeScript infers `T` from both sides of the union, so a multiple one's
   // state setter would make `T` a list here. `NoInfer` leaves `T` to the
   // value, the items and the multiple side's callback.
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: NoInfer<T> | null,
-    details: ChangeDetails<SelectValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: NoInfer<T> | null,
+        details: ChangeDetails<SelectValueChangeReason>
+      ) => void)
+    | Unset
 } & (boolean extends Multiple
   ? never
   : [Multiple] extends [true]
@@ -243,14 +246,13 @@ type SelectMultipleOptions<T, Multiple> = {
   /** Whether several items can be selected. The value is then a list, and the list stays open as items toggle. */
   multiple: true
   /** The selected values. Pass it to control the select. */
-  value?: T[]
+  value?: T[] | Unset
   /** The values selected at first, when uncontrolled. A form reset returns to them. */
-  defaultValue?: T[]
+  defaultValue?: T[] | Unset
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T[],
-    details: ChangeDetails<SelectValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((value: T[], details: ChangeDetails<SelectValueChangeReason>) => void)
+    | Unset
 } & (boolean extends Multiple ? never : unknown)
 
 // Only when `Multiple` is `boolean`, like `<Select<string, boolean>>`, so
@@ -261,16 +263,18 @@ type SelectEitherOptions<T, Multiple> = {
    * Whether several items can be selected.
    * @defaultValue false
    */
-  multiple?: boolean
+  multiple?: boolean | Unset
   /** The selected value, or values with `multiple`. Pass it to control the select. */
-  value?: T | T[] | null
+  value?: T | T[] | null | Unset
   /** The value or values selected at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | T[] | null
+  defaultValue?: T | T[] | null | Unset
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: NoInfer<T> | NoInfer<T>[] | null,
-    details: ChangeDetails<SelectValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: NoInfer<T> | NoInfer<T>[] | null,
+        details: ChangeDetails<SelectValueChangeReason>
+      ) => void)
+    | Unset
 } & (boolean extends Multiple ? unknown : never)
 
 /**
@@ -279,93 +283,96 @@ type SelectEitherOptions<T, Multiple> = {
  */
 type SelectSharedOptions<T = string> = PortalProps & {
   /** Whether the list is open. Pass it to control it. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the list starts open, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the list wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<SelectOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((open: boolean, details: ChangeDetails<SelectOpenChangeReason>) => void)
+    | Unset
   /** Runs once the list has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /** The items as data. Renders the list for you, and lets the trigger show labels and find items by typing before the list has ever opened. */
-  items?: ListData<T>
+  items?: ListData<T> | Unset
   /** Items shown instead of `items` while the search field is empty, like recent choices. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items` and a `SelectInput`. */
-  emptyItems?: ListData<T>
+  emptyItems?: ListData<T> | Unset
   /** The text in the search field, which filters the list. Pass it to control it. Closing the list empties it. */
-  query?: string
+  query?: string | Unset
   /** The search field's text at first, when uncontrolled. */
-  defaultQuery?: string
+  defaultQuery?: string | Unset
   /** Runs when the search field's text wants to change: typing, or closing the list, which empties it. */
-  onQueryChange?: (
-    query: string,
-    details: TextChangeDetails<SelectQueryChangeReason>
-  ) => void
+  onQueryChange?:
+    | ((
+        query: string,
+        details: TextChangeDetails<SelectQueryChangeReason>
+      ) => void)
+    | Unset
   /**
    * How a `SelectInput` narrows the list: `"contains"`, `"startsWith"`, a function of the item and the text, whose numeric result also sorts data items, or `false` to keep every item, for results a server already filtered.
    * @defaultValue "contains"
    */
-  filter?: ListFilter<T>
+  filter?: ListFilter<T> | Unset
   /**
    * Whether results are loading or failed, for the status and empty parts. Sets `aria-busy` on the list while loading.
    * @defaultValue "idle"
    */
-  status?: AsyncOptionsStatus
+  status?: AsyncOptionsStatus | Unset
   /** Runs when the highlight or scrolling reaches the last item, so the next page can load, like `createAsyncOptions`'s `loadMore`. Not again for the same items, unless the last load failed. */
-  onLoadMore?: () => void
+  onLoadMore?: (() => void) | Unset
   /**
    * What screen readers hear after typing pauses in the search field, when no `SelectStatus` is rendered. Return null for nothing.
    * @defaultValue "3 results", "No results" or "Loading"
    */
-  announcement?: (change: ListAnnouncement) => string | null | undefined
+  announcement?:
+    ((change: ListAnnouncement) => string | null | undefined) | Unset
   /** What the value shows while nothing is selected. */
-  placeholder?: string
+  placeholder?: string | Unset
   /** The string an item's value submits as and is identified by, for object values. Strings pass through, and objects use their `value` or `id`. */
-  itemToValue?: (value: T) => string
+  itemToValue?: ((value: T) => string) | Unset
   /** The text a value shows in the trigger, for values whose item isn't rendered, like async results. */
-  itemToLabel?: (value: T) => string
+  itemToLabel?: ((value: T) => string) | Unset
   /** Whether an item's value is the selected value, for object values that aren't the same object. */
-  isItemEqualToValue?: (itemValue: T, value: T) => boolean
+  isItemEqualToValue?: ((itemValue: T, value: T) => boolean) | Unset
   /** Runs when the highlight moves, with the item's index among the visible items, so a virtualized list can scroll to it. */
-  onHighlight?: (value: T | null, details: ListHighlightDetails) => void
+  onHighlight?:
+    ((value: T | null, details: ListHighlightDetails) => void) | Unset
   /**
    * Whether arrow keys wrap from the last item to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Keeps focus on the trigger while the list is open, as on a native select: arrow keys, Home, End and typing move the highlight, and the trigger points at the highlighted item with `aria-activedescendant`. A search field in the list still takes focus.
    * @defaultValue false
    */
-  virtualFocus?: boolean
+  virtualFocus?: boolean | Unset
   /**
    * `"pointer"`: an outside press only closes the list. `true`: also locks scroll and makes the rest of the page inert. `false`: outside presses reach what they hit.
    * @defaultValue "pointer", or true while it presents as a sheet
    */
-  modal?: Extract<Modal, boolean | "pointer">
+  modal?: Extract<Modal, boolean | "pointer"> | Unset
   /**
    * How the list presents. `"sheet"` slides it up from the bottom of the screen, where it can be swiped away, and `"auto"` does that on small touch screens. Decided each time it opens; the server renders `"popover"` for `"auto"`.
    * @defaultValue "popover"
    */
-  presentation?: PresentationSetting<"popover">
+  presentation?: PresentationSetting<"popover"> | Unset
   /** Disables the select like a native one: it can't be focused or changed, and the value isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the select focusable and its value submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until a value is selected, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. Without one, the select submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the select isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** A hint for the browser's autofill, like `"country"`. */
-  autoComplete?: string
+  autoComplete?: string | Unset
   /** Opens, closes, reads and sets the select from anywhere. Create one with `createSelectController()`. */
-  controller?: SelectController<any, any>
+  controller?: SelectController<any, any> | Unset
 } & DismissOptions<SelectOpenChangeReason> &
   PrimitiveOptions
 
@@ -378,9 +385,9 @@ type SelectTriggerProps = {
    * Stops the trigger from opening the list. A native button can't be focused or pressed.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Connects a trigger outside the select to the select with this controller. */
-  controller?: SelectController<any, any>
+  controller?: SelectController<any, any> | Unset
 }
 
 /**
@@ -389,14 +396,14 @@ type SelectTriggerProps = {
  */
 type SelectValueProps = {
   /** What shows while nothing is selected. Overrides the select's `placeholder`. */
-  placeholder?: string
+  placeholder?: string | Unset
   /** With `multiple`, how many labels show before the rest are counted, as in "Apple, Banana and 2 more", joined the way the page's language joins lists, or in English with the default `getMoreLabel`. */
-  maxLabels?: number
+  maxLabels?: number | Unset
   /**
    * The words for the labels past `maxLabels`.
    * @defaultValue (count) => `${count} more`
    */
-  getMoreLabel?: (count: number) => string
+  getMoreLabel?: ((count: number) => string) | Unset
 }
 
 /**
@@ -442,32 +449,32 @@ type SelectContentProps = PositionProps &
      * Gap between the trigger and the list, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the trigger, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Whether the list overlaps the trigger so the selected item sits on it, like a native select on macOS. Falls back to opening below when there isn't room, and for touch.
      * @defaultValue false
      */
-    alignItemWithTrigger?: boolean
+    alignItemWithTrigger?: boolean | Unset
     /**
      * Where focus goes when the list opens. Opening with touch focuses the list itself so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
      * @defaultValue "auto"
      */
-    initialFocus?: SelectInitialFocus
+    initialFocus?: SelectInitialFocus | Unset
     /**
      * Where focus goes when the list closes while focus is inside it.
      * @defaultValue "trigger"
      */
-    finalFocus?: SelectFinalFocus
+    finalFocus?: SelectFinalFocus | Unset
     /**
      * Whether the list stays in the page, hidden, while closed. Its content keeps its state between opens.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 /**
@@ -476,11 +483,11 @@ type SelectContentProps = PositionProps &
  */
 type SelectItemProps<T = string> = {
   /** The text the trigger shows and typing finds, when the content isn't plain text. Not the accessible name: use `aria-label` for that. */
-  label?: string
+  label?: string | Unset
   /** Keeps the item from being chosen. The keyboard and the pointer skip it. Sets `data-disabled` and `aria-disabled`. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`. */
-  index?: number
+  index?: number | Unset
   /** What the value becomes when the item is chosen. A string, or any value with `itemToValue`. */
   value: T
 }
@@ -494,7 +501,7 @@ type SelectItemIndicatorProps = {
    * Whether the indicator stays in the page while its item isn't selected, so it can be styled or animated in both states.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**
@@ -506,7 +513,7 @@ type SelectClearProps = {
    * Whether the clear button stays in the page while nothing is selected.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**

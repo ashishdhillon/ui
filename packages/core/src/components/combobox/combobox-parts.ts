@@ -72,7 +72,10 @@ import {
 } from "../../foundation/lists/listbox-search"
 import { selectAllFeature } from "../../foundation/lists/listbox-select-all"
 import { idPart, openAttrs } from "../../foundation/kernel/attrs"
-import type { SlotFactory } from "../../foundation/kernel/primitive-types"
+import type {
+  InferredProps,
+  SlotFactory,
+} from "../../foundation/kernel/primitive-types"
 import { formatLabels, listOf } from "../../foundation/lists/listbox-value"
 import { bindPageLocale, localeOf } from "../../foundation/text/locale"
 import { selects } from "../../foundation/kernel/selects"
@@ -906,7 +909,7 @@ const comboboxChips = /* @__PURE__ */ (() => ({
       },
     }),
 
-    "chip-remove": comboboxSlot<Partial<ChipProps>, ComboboxClearState>({
+    "chip-remove": comboboxSlot<InferredProps<ChipProps>, ComboboxClearState>({
       // Removes the chip it's inside.
       props: { value: { kind: "string", from: "chip" } },
       state: (state) => ({ disabled: isLocked(state) }),

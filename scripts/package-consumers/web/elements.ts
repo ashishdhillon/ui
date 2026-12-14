@@ -28,4 +28,7 @@ const checkbox = document.querySelector("ui-checkbox")!
 const form: Same<typeof checkbox.form, HTMLFormElement | null> = true
 const valid: boolean = checkbox.checkValidity()
 
+const slider = document.createElement("ui-slider")
+slider.controller = undefined
+
 export { form, tags, valid }

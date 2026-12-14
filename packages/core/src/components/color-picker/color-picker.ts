@@ -14,6 +14,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { colorPickerApi, initialState, syncState } from "./color-picker-api"
 import type { ColorChannel, ColorPickerSpace } from "./color-picker-channels"
@@ -87,53 +88,49 @@ type ColorPickerController = ReturnType<typeof createColorPickerController>
  */
 type ColorPickerOptions = {
   /** The value, as a CSS color, like `"#0ea5e9"` or `"oklch(0.62 0.19 259)"`. Pass it to control the picker. */
-  value?: string
+  value?: string | Unset
   /**
    * The value at first, when uncontrolled. A form reset returns to it.
    * @defaultValue black
    */
-  defaultValue?: string
+  defaultValue?: string | Unset
   /** Runs while the value changes: on every step of a drag or a key. `details.color` is the color, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: string,
-    details: ColorPickerValueChangeDetails
-  ) => void
+  onValueChange?:
+    ((value: string, details: ColorPickerValueChangeDetails) => void) | Unset
   /** Runs once an interaction that changed the value ends: the pointer lifts, a key is pressed, a swatch is picked. For saving. */
-  onValueCommit?: (
-    value: string,
-    details: ColorPickerValueCommitDetails
-  ) => void
+  onValueCommit?:
+    ((value: string, details: ColorPickerValueCommitDetails) => void) | Unset
   /**
    * The space the parts edit in, which decides their channels: `"hsv"` has
    * hue, saturation and brightness, `"hsl"` hue, saturation and lightness,
    * `"srgb"` red, green and blue, `"oklch"` lightness, chroma and hue.
    * @defaultValue "hsv"
    */
-  space?: ColorPickerSpace
+  space?: ColorPickerSpace | Unset
   /**
    * How the value is written: `"hex"`, or a space in its CSS syntax, like `"oklch"`.
    * @defaultValue "hex" for `"hsv"`, which CSS can't write, and the space otherwise
    */
-  format?: ColorFormat
+  format?: ColorFormat | Unset
   /**
    * The colors the value can hold. A drag can go past the edge, and the
    * value is the closest color inside it; once the drag ends, the picker
    * moves there too. `"p3"` allows wide-gamut screens' colors, and `false` any color.
    * @defaultValue "srgb"
    */
-  gamut?: ColorGamut | false
+  gamut?: ColorGamut | false | Unset
   /** Disables every part: they can't be focused or changed, and the value isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the parts focusable and the value submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Marks it required, with `data-required`. A color picker always has a value, so it never blocks a form. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. Without one, the picker submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when it isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Sets the value from anywhere. Create one with `createColorPickerController()`. */
-  controller?: ColorPickerController
+  controller?: ColorPickerController | Unset
 } & PrimitiveOptions
 
 /**
@@ -145,12 +142,12 @@ type ColorPickerAreaProps = {
    * The channel across, left to right.
    * @defaultValue saturation, red or chroma, by space
    */
-  x?: ColorChannel
+  x?: ColorChannel | Unset
   /**
    * The channel up, bottom to top.
    * @defaultValue brightness, lightness or green, by space
    */
-  y?: ColorChannel
+  y?: ColorChannel | Unset
 }
 
 /**
@@ -162,12 +159,12 @@ type ColorPickerSliderProps = {
    * The channel the slider edits, like `"hue"` or `"alpha"`.
    * @defaultValue hue, or blue in sRGB
    */
-  channel?: ColorChannel
+  channel?: ColorChannel | Unset
   /**
    * The slider's axis. Vertical sliders grow upward.
    * @defaultValue "horizontal"
    */
-  orientation?: "horizontal" | "vertical"
+  orientation?: "horizontal" | "vertical" | Unset
 }
 
 /**
@@ -179,7 +176,7 @@ type ColorPickerChannelInputProps = {
    * The channel the input edits, like `"hue"` or `"alpha"`.
    * @defaultValue hue, or blue in sRGB
    */
-  channel?: ColorChannel
+  channel?: ColorChannel | Unset
 }
 
 /**

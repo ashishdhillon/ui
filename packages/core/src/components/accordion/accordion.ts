@@ -21,6 +21,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import { selects } from "../../foundation/kernel/selects"
@@ -89,46 +90,45 @@ type AccordionController<T extends string = string> = ReturnType<
  */
 type AccordionOptions<T extends string = string> = {
   /** The open items' values. Pass it to control the accordion. */
-  value?: T[]
+  value?: T[] | Unset
   /**
    * The items open at first, when uncontrolled.
    * @defaultValue []
    */
-  defaultValue?: T[]
+  defaultValue?: T[] | Unset
   /** Runs when items want to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T[],
-    details: ChangeDetails<AccordionValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((value: T[], details: ChangeDetails<AccordionValueChangeReason>) => void)
+    | Unset
   /**
    * Whether several items can be open at once. Otherwise opening one closes the others.
    * @defaultValue false
    */
-  multiple?: boolean
+  multiple?: boolean | Unset
   /**
    * Whether the open item can close when only one may be open. With `false`,
    * one item always stays open and its trigger reports it can't be pressed.
    * @defaultValue true
    */
-  collapsible?: boolean
+  collapsible?: boolean | Unset
   /**
    * Stops every item from opening or closing. Triggers stay focusable.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Whether closed panels stay in the page, hidden.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
   /**
    * Keeps closed panels in the page as `hidden="until-found"`, so the browser's
    * find in page can match their text and open them.
    * @defaultValue false
    */
-  hiddenUntilFound?: boolean
+  hiddenUntilFound?: boolean | Unset
   /** Opens and closes items from anywhere. Create one with `createAccordionController()`. */
-  controller?: AccordionController<T>
+  controller?: AccordionController<T> | Unset
 } & PrimitiveOptions
 
 type ItemProps = {
@@ -138,38 +138,40 @@ type ItemProps = {
    * Stops the item from opening or closing. Its trigger stays focusable.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Runs before the item opens or closes, before the accordion's `onValueChange`. `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<AccordionValueChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: ChangeDetails<AccordionValueChangeReason>
+      ) => void)
+    | Unset
   /** Runs once the item's panel has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
 }
 
 type HeaderProps = {
   /** @internal The value of the item the header belongs to. Parts read it from the item. */
-  value?: string
+  value?: string | Unset
 }
 
 type TriggerProps = {
   /** @internal The value of the item the trigger belongs to. Parts read it from the item. */
-  value?: string
+  value?: string | Unset
   /**
    * Stops this trigger from opening or closing the item. It stays focusable.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 type PanelProps = {
   /** @internal The value of the item the panel belongs to. Parts read it from the item. */
-  value?: string
+  value?: string | Unset
   /** Whether the panel stays in the page, hidden, while closed. Overrides the accordion's. */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
   /** Whether the panel stays findable with `hidden="until-found"` while closed. Overrides the accordion's. */
-  hiddenUntilFound?: boolean
+  hiddenUntilFound?: boolean | Unset
 }
 
 // Public prop types. Headers, triggers and panels take their value from the item around them.
@@ -182,7 +184,7 @@ type AccordionItemProps<T extends string = string> = Omit<
   "value"
 > & {
   /** Identifies the item. The accordion's value lists the open items' values. Defaults to a generated id. */
-  value?: T
+  value?: T | Unset
 }
 /**
  * The props the `header` slot of `accordion` takes.

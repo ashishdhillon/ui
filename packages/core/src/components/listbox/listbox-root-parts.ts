@@ -24,7 +24,10 @@ import type {
 } from "./listbox-root"
 import type { ListboxApi, ListboxStore } from "./listbox-root-api"
 import { idPart } from "../../foundation/kernel/attrs"
-import type { SlotFactory } from "../../foundation/kernel/primitive-types"
+import type {
+  SlotFactory,
+  Unset,
+} from "../../foundation/kernel/primitive-types"
 import { trackInlineModality } from "../../foundation/kernel/modality"
 import { selects } from "../../foundation/kernel/selects"
 import { live } from "../../foundation/kernel/live"
@@ -37,7 +40,7 @@ type ItemProps = ListboxItemProps<unknown> & {
 
 type IndicatorProps = ListboxItemIndicatorProps & {
   /** @internal The key of the item the indicator is in. */
-  item?: string
+  item?: string | Unset
 }
 
 function rootState(state: ListboxStore, api: ListboxApi) {

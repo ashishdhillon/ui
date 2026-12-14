@@ -59,43 +59,44 @@ An always-visible list to choose one option from, or several with `multiple`.
     /** The value selected at first, when uncontrolled. A form reset returns to it. */
     defaultValue?: unknown
     /** Whether several items can be selected. */
-    multiple?: boolean
+    multiple?: boolean | undefined
     /** Whether the selection follows focus. */
-    activation?: "automatic" | "manual"
+    activation?: "automatic" | "manual" | undefined
     /** Whether pressing the selected item of a single listbox unselects it. */
-    deselectable?: boolean
+    deselectable?: boolean | undefined
     /** Which arrow keys move between items. */
-    orientation?: "horizontal" | "vertical"
+    orientation?: "horizontal" | "vertical" | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Keeps focus on the list, which points at the highlighted option with `aria-activedescendant`. */
-    virtualFocus?: boolean
+    virtualFocus?: boolean | undefined
     /** Whether the list scrolls the option keys move to into view, and the selected option when it first shows. */
-    keepInView?: boolean
+    keepInView?: boolean | undefined
     /** The items as data. Renders them for you. */
-    items?: ListData<any>
+    items?: ListData<any> | undefined
     /** The string an item's value submits as and is identified by, for object values. */
-    itemToValue?: (value: any) => string
+    itemToValue?: ((value: any) => string) | undefined
     /** Whether an item's value is the selected value, for object values that aren't the same object. */
-    isItemEqualToValue?: (itemValue: any, value: any) => boolean
+    isItemEqualToValue?: ((itemValue: any, value: any) => boolean) | undefined
     /** Disables the listbox like a native control. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the listbox focusable and its value submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until a value is selected. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the value submits under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when the listbox isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Reads and sets the listbox from anywhere. Create one with `createListboxController()`. */
-    controller?: ListboxController<any, any>
+    controller?: ListboxController<any, any> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when a user, a form reset or a controller wants to change the value. `details.cancel()` stops it. */
-    onValueChange?: (value: any, details: Details) => void
+    onValueChange?: ((value: any, details: Details) => void) | undefined
     /** Runs when focus moves to another item. */
-    onHighlight?: (value: any, details: ListHighlightDetails) => void
+    onHighlight?:
+      ((value: any, details: ListHighlightDetails) => void) | undefined
   } = $props()
 
   const id = $props.id()

@@ -10,7 +10,7 @@ type PreferencesProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
   /** The preferences to show, from `createPreference` or `createColorScheme`. */
   preferences: readonly PreferenceLike[]
   /** The nonce your Content Security Policy gives inline scripts. */
-  nonce?: string
+  nonce?: string | undefined
   children?: JSX.Element
 }
 

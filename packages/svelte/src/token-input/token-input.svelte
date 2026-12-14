@@ -61,45 +61,45 @@ it. The `token` snippet renders each token's content.
     token,
   }: {
     /** The value. Bind it with `bind:value` to control the input. */
-    value?: TokenInputValue
+    value?: TokenInputValue | undefined
     /** The value at first, when uncontrolled. A form reset returns to it. */
-    defaultValue?: TokenInputValue
+    defaultValue?: TokenInputValue | undefined
     /** Which keys submit: `"enter"`, with Shift+Enter for a new line, or `"mod+enter"`, with Enter for a new line. */
-    submitShortcut?: "enter" | "mod+enter"
+    submitShortcut?: "enter" | "mod+enter" | undefined
     /** How Backspace and Delete treat a token next to the caret: `"whole"`, `"select"` or `"revert"`. */
-    tokenDeletion?: TokenDeletion
+    tokenDeletion?: TokenDeletion | undefined
     /** What copying writes as plain text: `"codec"` keeps tokens through any app that pastes text, `"label"` writes what people read. */
-    copy?: "codec" | "label"
+    copy?: "codec" | "label" | undefined
     /** How tokens become text and back, for the clipboard and forms. */
-    codec?: TokenCodec
+    codec?: TokenCodec | undefined
     /** What a token says to screen readers besides its label, like its kind and status. */
-    getTokenDescription?: (token: Token) => string
+    getTokenDescription?: ((token: Token) => string) | undefined
     /** Undo history: how many steps it keeps, and how long a typing pause starts a new step. */
-    history?: UndoStackOptions
+    history?: UndoStackOptions | undefined
     /** Disables the input: it can't be focused or changed, and isn't submitted. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the input focusable and submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission while the input is empty. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the codec text submits under. Without one, the input submits nothing. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when the input isn't inside it. */
-    form?: string
+    form?: string | undefined
     /** Reads, edits and focuses the input from anywhere. Create one with `createTokenInputController()`. */
-    controller?: TokenInputController
+    controller?: TokenInputController | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs on the submit shortcut. Without it, the shortcut submits the form the input is in. */
-    onSubmit?: (
-      value: TokenInputValue,
-      details: TokenInputSubmitDetails
-    ) => void
+    onSubmit?:
+      | ((value: TokenInputValue, details: TokenInputSubmitDetails) => void)
+      | undefined
     /** Runs when typing, pasting, a menu, undo or a controller wants to change the value. `details.cancel()` stops it. */
-    onValueChange?: (value: TokenInputValue, details: ValueDetails) => void
-    children?: Snippet
+    onValueChange?:
+      ((value: TokenInputValue, details: ValueDetails) => void) | undefined
+    children?: Snippet | undefined
     /** Renders a token's content, usually a TokenInputToken. Without it, tokens show their label. */
-    token?: Snippet<[Token]>
+    token?: Snippet<[Token]> | undefined
   } = $props()
 
   const id = $props.id()

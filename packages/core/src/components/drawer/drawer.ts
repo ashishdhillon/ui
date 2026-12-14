@@ -65,6 +65,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   SlotDefinition,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { live } from "../../foundation/kernel/live"
 import { propsAsleep } from "../../foundation/kernel/part"
@@ -150,84 +151,90 @@ function createDrawerController<Payload = unknown, Result = string>() {
  */
 type DrawerOptions = Omit<DialogSharedOptions, "onDismissAttempt"> & {
   /** Runs when the drawer wants to open or close. `details.reason` says why, `"swipe"` included, `details.cancel()` stops it, and `details.returnValue` carries what closed it. */
-  onOpenChange?: (
-    open: boolean,
-    details: DialogOpenChangeDetails<DrawerOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: DialogOpenChangeDetails<DrawerOpenChangeReason>
+      ) => void)
+    | Unset
   /**
    * Runs when the payload the content shows changes: a trigger with another payload opens the
    * drawer, or takes a non-modal drawer over while it's open, which fires no `onOpenChange`, and so
    * does a controller's `open({ payload })` on the open drawer. `details.cancel()` keeps the previous payload.
    */
-  onPayloadChange?: (
-    payload: unknown,
-    details: ChangeDetails<DrawerPayloadChangeReason>
-  ) => void
+  onPayloadChange?:
+    | ((
+        payload: unknown,
+        details: ChangeDetails<DrawerPayloadChangeReason>
+      ) => void)
+    | Unset
   /** Runs when a dismissal was refused because `dismissible` is false, including a swipe. The drawer resists and springs back. Ask "Discard changes?" here. */
-  onDismissAttempt?: (details: DrawerDismissAttemptDetails) => void
+  onDismissAttempt?: ((details: DrawerDismissAttemptDetails) => void) | Unset
   /**
    * `true`: the rest of the page is inert and doesn't scroll, focus is trapped, and an outside press only closes the drawer. `"trap-focus"`: traps focus and leaves the page usable. `false`: a drawer beside the page. See `modalAbove` to make it modal only above a snap point.
    * @defaultValue true
    */
-  modal?: boolean | "trap-focus"
+  modal?: boolean | "trap-focus" | Unset
   /**
    * Whether pressing outside the drawer, like on its backdrop, closes it.
    * @defaultValue true, or false while the drawer isn't modal
    */
-  closeOnOutsidePress?: boolean
+  closeOnOutsidePress?: boolean | Unset
   /** Opens, closes and moves the drawer from anywhere, and connects triggers and outlets outside it. Create one with `createDrawerController()`. */
-  controller?: DrawerController<any, any>
+  controller?: DrawerController<any, any> | Unset
   /**
    * Where the drawer can rest, from the edge it comes from: a fraction of the screen up to 1, pixels above 1, `"…px"`, `"…rem"`, `"…%"`, or `"content"` for its own size. None can be larger than the drawer, which you size with CSS.
    * @defaultValue ["content"]
    */
-  snapPoints?: SnapPoint[]
+  snapPoints?: SnapPoint[] | Unset
   /** The snap point it rests on. Pass it to control it. */
-  snapPoint?: SnapPoint | null
+  snapPoint?: SnapPoint | null | Unset
   /**
    * The snap point it opens at, when uncontrolled. It opens there again each time.
    * @defaultValue the first of `snapPoints`
    */
-  defaultSnapPoint?: SnapPoint
+  defaultSnapPoint?: SnapPoint | Unset
   /** Runs when the drawer moves to another snap point. `details.reason` says why: a swipe, the handle, the keyboard, a resize or the controller. */
-  onSnapPointChange?: (
-    snapPoint: SnapPoint,
-    details: ChangeDetails<DrawerSnapPointChangeReason>
-  ) => void
+  onSnapPointChange?:
+    | ((
+        snapPoint: SnapPoint,
+        details: ChangeDetails<DrawerSnapPointChangeReason>
+      ) => void)
+    | Unset
   /**
    * The edge it comes from. `"start"` and `"end"` follow the writing direction.
    * @defaultValue "bottom"
    */
-  side?: SheetSide
+  side?: SheetSide | Unset
   /** At or below this snap point the page stays usable and undimmed, like Maps: no inert page, no scroll lock, no `aria-modal`, and presses beside the drawer reach the page. Above it, `modal` applies. Changes once the drawer comes to rest. */
-  modalAbove?: SnapPoint
+  modalAbove?: SnapPoint | Unset
   /**
    * How it moves. `"pointer"` follows touch, mouse and pen with a spring fitted to iOS. `"scroll-snap"` uses the browser's own scrolling for bottom drawers. `"auto"` picks scroll snap for a bottom drawer on a touch screen, unless `modalAbove` is set or `expandOnScroll` is false, and the pointer driver otherwise.
    * @defaultValue "auto"
    */
-  driver?: SheetDriverName
+  driver?: SheetDriverName | Unset
   /**
    * Whether dragging toward a larger snap point on scrollable content moves the drawer first, until it's at its largest.
    * @defaultValue true
    */
-  expandOnScroll?: boolean
+  expandOnScroll?: boolean | Unset
   /** Overrides the motion: spring, projection, rubber band and dim. Starts from `sheetPhysics.ios`. */
-  physics?: Partial<SheetPhysics>
+  physics?: Partial<SheetPhysics> | Unset
   /**
    * Whether `<meta name="theme-color">` dims with the backdrop, so Safari's toolbars darken too. Written where motion starts and ends, never per frame.
    * @defaultValue false
    */
-  themeColor?: boolean
+  themeColor?: boolean | Unset
   /**
    * Whether presses on the drawer near the screen's left and right edges are kept from starting iOS Safari's back and forward swipe. Taps right at those edges then don't click. Read when the content mounts.
    * @defaultValue false
    */
-  preventEdgeSwipe?: boolean
+  preventEdgeSwipe?: boolean | Unset
 }
 
 type OutletProps = {
   /** Keyframes it plays as the drawer expands, like `{ scale: [1, 0.94] }`: the first while collapsed, the last at the largest snap point. They run on the compositor when they're transforms or opacity. */
-  keyframes?: SheetKeyframes
+  keyframes?: SheetKeyframes | Unset
 }
 
 /**
@@ -241,7 +248,7 @@ type DrawerContentProps = Omit<DialogContentProps, "inline">
  */
 type DrawerOutletProps = OutletProps & {
   /** Connects an outlet outside the drawer, like the app's shell, to the drawer with this controller. */
-  controller?: DrawerController<any, any>
+  controller?: DrawerController<any, any> | Unset
 }
 
 /**
@@ -250,7 +257,7 @@ type DrawerOutletProps = OutletProps & {
  */
 type DrawerTriggerProps = Omit<DialogTriggerProps, "controller"> & {
   /** Connects a trigger outside the drawer, like one per table row, to the drawer with this controller. */
-  controller?: DrawerController<any, any>
+  controller?: DrawerController<any, any> | Unset
 }
 
 /**

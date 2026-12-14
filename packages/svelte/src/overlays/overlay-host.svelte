@@ -26,9 +26,9 @@ Renders what `toast()` and `confirm()` open, from anywhere in the app. Mount it 
     toast,
   }: {
     /** The registry it renders. Defaults to the shared `overlays`, which `toast()` and `confirm()` open into. */
-    overlays?: Overlays
+    overlays?: Overlays | undefined
     /** Props for the toast regions it renders, like `side` and `class`. */
-    toast?: OverlayHostToastProps
+    toast?: OverlayHostToastProps | undefined
   } = $props()
 
   const registry = $derived(overlays ?? sharedOverlays)

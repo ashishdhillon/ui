@@ -10,6 +10,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { resizableApi, settings, type State } from "./resizable-api"
 import {
@@ -92,45 +93,41 @@ type ResizableController = ReturnType<typeof createResizableController>
  */
 type ResizableOptions = {
   /** Each panel's size in percent, in panel order, like `[25, 75]`. Pass it to control the group. */
-  layout?: number[]
+  layout?: number[] | Unset
   /** The layout at first, when uncontrolled. Panels' own `defaultSize` is what a server renders, so prefer that with server rendering. */
-  defaultLayout?: number[]
+  defaultLayout?: number[] | Unset
   /** Runs while the layout changes: on every frame of a drag and every key. `details.cancel()` keeps the layout. */
-  onLayoutChange?: (
-    layout: number[],
-    details: ResizableLayoutChangeDetails
-  ) => void
+  onLayoutChange?:
+    ((layout: number[], details: ResizableLayoutChangeDetails) => void) | Unset
   /** Runs once an interaction that changed the layout ends: the pointer lifts, the key comes up, or a panel collapses. For saving. */
-  onLayoutCommit?: (
-    layout: number[],
-    details: ResizableLayoutCommitDetails
-  ) => void
+  onLayoutCommit?:
+    ((layout: number[], details: ResizableLayoutCommitDetails) => void) | Unset
   /**
    * The direction panels are laid out in. Horizontal panels sit side by side, vertical ones stack.
    * @defaultValue "horizontal"
    */
-  orientation?: "horizontal" | "vertical"
+  orientation?: "horizontal" | "vertical" | Unset
   /** Stops every handle: no drags, no keys, and handles leave the tab order. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * How far an arrow key moves a handle, in percent.
    * @defaultValue 1
    */
-  step?: number
+  step?: number | Unset
   /**
    * How far Shift with an arrow key moves a handle, in percent.
    * @defaultValue 10
    */
-  largeStep?: number
+  largeStep?: number | Unset
   /** Saves the layout when an interaction completes and restores it on the next visit, under this key. Give panels an `id` so it survives changes elsewhere on the page. */
-  autoSaveId?: string
+  autoSaveId?: string | Unset
   /**
    * Where `autoSaveId` saves: anything with `getItem` and `setItem`, like a cookie store a server can read.
    * @defaultValue localStorage
    */
-  storage?: ResizableStorage
+  storage?: ResizableStorage | Unset
   /** Resizes the group from anywhere. Create one with `createResizableController()`. */
-  controller?: ResizableController
+  controller?: ResizableController | Unset
 } & PrimitiveOptions
 
 // Reads a `layout` or `default-layout` attribute: "25,75" is one percentage per panel.
@@ -152,26 +149,26 @@ function sizeAttribute(attribute: string | null) {
  */
 type ResizablePanelProps = {
   /** Identifies the panel for the controller, `aria-controls` and saved layouts. It's the element's id. Generated when left out. */
-  id?: string
+  id?: string | Unset
   /** Where the panel starts, in percent or with a unit, like `30` or `"240px"`. Without one, panels share what's left evenly. A server renders this size. */
-  defaultSize?: ResizableSize
+  defaultSize?: ResizableSize | Unset
   /**
    * The smallest the panel gets while open.
    * @defaultValue 0
    */
-  minSize?: ResizableSize
+  minSize?: ResizableSize | Unset
   /**
    * The largest the panel gets.
    * @defaultValue 100
    */
-  maxSize?: ResizableSize
+  maxSize?: ResizableSize | Unset
   /** Lets the panel collapse below its minimum to `collapsedSize`: by dragging past half the way there, with Enter or a double-click on its handle, or through the controller. */
-  collapsible?: boolean
+  collapsible?: boolean | Unset
   /**
    * The size a collapsible panel collapses to. At 0, its content leaves the tab order and the accessibility tree.
    * @defaultValue 0
    */
-  collapsedSize?: ResizableSize
+  collapsedSize?: ResizableSize | Unset
 }
 
 /**
@@ -180,7 +177,7 @@ type ResizablePanelProps = {
  */
 type ResizableHandleProps = {
   /** Stops this handle: no drags and no keys, and it leaves the tab order. */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 /**

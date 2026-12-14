@@ -28,9 +28,11 @@ type ToastRegionProps = Omit<SvelteHTMLElements["section"], "children"> & {
   [attribute: string]: unknown
 } & ToastRegionOptions & {
     /** Renders your own element. Receives the props to spread on it and the region's state. */
-    render?: Snippet<[{ props: SlotAttributes; state: ToastRegionState }]>
+    render?:
+      Snippet<[{ props: SlotAttributes; state: ToastRegionState }]> | undefined
     /** Renders each toast, usually with `Toast` and its parts. Without it, each toast renders its title, description, action and cancel button. */
-    children?: Snippet<[ToastData<ToastContent>, ToastItem<ToastContent>]>
+    children?:
+      Snippet<[ToastData<ToastContent>, ToastItem<ToastContent>]> | undefined
     /** Where the region renders. Without top layer support, the body. */
     container?: PopupContainer
   }

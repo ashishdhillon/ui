@@ -41,27 +41,27 @@ each checkbox, sits in a field.
     ...rest
   }: PartProps<"div", CheckboxGroupState> & {
     /** The checked values. Bind it with `bind:value` to control the group. */
-    value?: T[]
+    value?: T[] | undefined
     /** The checked values at first, when uncontrolled. A form reset returns to them. */
-    defaultValue?: T[]
+    defaultValue?: T[] | undefined
     /** Every value in the group, for a parent checkbox to check them all. */
-    allValues?: T[]
+    allValues?: T[] | undefined
     /** Disables every checkbox in the group. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Makes every checkbox in the group read-only: focusable and submitted, but presses don't change it. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until a value is checked. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the values submit under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when it isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Drives the group from anywhere. Create one with `createCheckboxGroupController()`. */
-    controller?: CheckboxGroupController<T>
+    controller?: CheckboxGroupController<T> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when a checkbox or a form reset wants to change the values. `details.cancel()` stops it. */
-    onValueChange?: (value: T[], details: Details) => void
+    onValueChange?: ((value: T[], details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

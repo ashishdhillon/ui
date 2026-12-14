@@ -36,25 +36,25 @@ A stack of items that each open a section of content. One item is open at a time
     ...rest
   }: PartProps<"div", AccordionState> & {
     /** The open items' values. Bind it with `bind:value` to control the accordion. */
-    value?: T[]
+    value?: T[] | undefined
     /** The items open at first, when uncontrolled. */
-    defaultValue?: T[]
+    defaultValue?: T[] | undefined
     /** Whether several items can be open at once. Otherwise opening one closes the others. */
-    multiple?: boolean
+    multiple?: boolean | undefined
     /** Whether the open item can close when only one may be open. With `false`, one item always stays open. */
-    collapsible?: boolean
+    collapsible?: boolean | undefined
     /** Stops every item from opening or closing. Triggers stay focusable. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Whether closed panels stay in the page, hidden. */
-    keepMounted?: boolean
+    keepMounted?: boolean | undefined
     /** Keeps closed panels in the page as `hidden="until-found"`, so find in page can open them. */
-    hiddenUntilFound?: boolean
+    hiddenUntilFound?: boolean | undefined
     /** Opens and closes items from anywhere. Create one with `createAccordionController()`. */
-    controller?: AccordionController<T>
+    controller?: AccordionController<T> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when items want to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-    onValueChange?: (value: T[], details: Details) => void
+    onValueChange?: ((value: T[], details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

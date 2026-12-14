@@ -31,7 +31,7 @@ const Preferences = defineComponent({
       required: true,
     },
     /** The nonce your Content Security Policy gives inline scripts. */
-    nonce: String,
+    nonce: String as PropType<string | undefined>,
   },
   slots: Object as SlotsType<{ default?: () => VNode[] }>,
   setup(props, { slots }) {

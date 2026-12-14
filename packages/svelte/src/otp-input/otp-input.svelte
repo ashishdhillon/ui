@@ -47,7 +47,7 @@ and `aria-busy`, go to that input.
   }: PartProps<"div", OTPInputState> &
     Omit<OTPInputOptions, "value"> & {
       /** The code. Bind it with `bind:value` to control the input. */
-      value?: string
+      value?: string | undefined
     } = $props()
 
   const id = $props.id()

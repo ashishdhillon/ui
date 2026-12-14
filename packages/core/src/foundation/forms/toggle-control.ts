@@ -10,7 +10,11 @@ import {
 } from "./form"
 import { checkedAttrs } from "../kernel/attrs"
 import type { ChangeDetails, ChangeOptions } from "../kernel/details"
-import type { PrimitiveContext, SlotFactory } from "../kernel/primitive-types"
+import type {
+  PrimitiveContext,
+  SlotFactory,
+  Unset,
+} from "../kernel/primitive-types"
 import { buttonElement, type ButtonElement } from "../platform/button"
 import { keepsValueOnReset } from "./value"
 
@@ -36,32 +40,34 @@ type Details = CheckboxChangeOptions
 
 type ToggleOptions<Checked> = {
   /** Whether it's checked. Pass it to control the checkbox. */
-  checked?: Checked
+  checked?: Checked | Unset
   /**
    * Whether it's checked at first, when uncontrolled. A form reset returns to it.
    * @defaultValue false
    */
-  defaultChecked?: Checked
+  defaultChecked?: Checked | Unset
   /** Runs when a user or a form reset wants to change it. `details.reason` says why, and `details.cancel()` stops it. */
-  onCheckedChange?: (
-    checked: Checked,
-    details: ChangeDetails<CheckboxCheckedChangeReason>
-  ) => void
+  onCheckedChange?:
+    | ((
+        checked: Checked,
+        details: ChangeDetails<CheckboxCheckedChangeReason>
+      ) => void)
+    | Unset
   /** Disables it like a native control: it can't be focused or changed, and isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps it focusable and submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until it's checked, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name it submits under. Without one, it submits nothing. */
-  name?: string
+  name?: string | Unset
   /**
    * What it submits while checked.
    * @defaultValue "on"
    */
-  value?: string
+  value?: string | Unset
   /** The id of a form to belong to, when it isn't inside that form. */
-  form?: string
+  form?: string | Unset
 }
 
 // Reads a checkbox's `checked` and `default-checked` attributes: checked,

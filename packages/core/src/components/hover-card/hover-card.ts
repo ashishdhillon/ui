@@ -28,6 +28,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -86,45 +87,49 @@ type HoverCardController<Payload = unknown> = ReturnType<
  */
 type HoverCardOptions = PortalProps & {
   /** Whether the card is open. Pass it to control the card. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the card starts open, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the card wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<HoverCardOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: ChangeDetails<HoverCardOpenChangeReason>
+      ) => void)
+    | Unset
   /** Runs once the card has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Runs when the payload the content shows changes: a trigger with another payload opens the
    * card, or takes the open card over, which fires no `onOpenChange`, and so does a controller's
    * `open({ payload })` on the open card. `details.cancel()` keeps the previous payload.
    */
-  onPayloadChange?: (
-    payload: unknown,
-    details: ChangeDetails<HoverCardPayloadChangeReason>
-  ) => void
+  onPayloadChange?:
+    | ((
+        payload: unknown,
+        details: ChangeDetails<HoverCardPayloadChangeReason>
+      ) => void)
+    | Unset
   /**
    * Milliseconds the pointer rests on the trigger, or keyboard focus stays on it, before the card opens.
    * @defaultValue 600
    */
-  delay?: number
+  delay?: number | Unset
   /**
    * Milliseconds before the card closes once the pointer leaves the trigger and the card.
    * @defaultValue 300
    */
-  closeDelay?: number
+  closeDelay?: number | Unset
   /**
    * Stops the card from opening. The trigger keeps working as a link.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Opens, closes and inspects the card from anywhere, and connects triggers outside it. Create one with `createHoverCardController()`. */
-  controller?: HoverCardController<any>
+  controller?: HoverCardController<any> | Unset
 } & PrimitiveOptions
 
 type TriggerProps = {
@@ -148,17 +153,17 @@ type ContentProps = PositionProps &
      * Gap between the trigger and the card, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the trigger, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Whether the card stays in the page, hidden, while closed. Its content keeps its state between opens.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 /**
@@ -167,7 +172,7 @@ type ContentProps = PositionProps &
  */
 type HoverCardTriggerProps = TriggerProps & {
   /** Connects a trigger outside the card, like every author link in a feed, to the card with this controller. */
-  controller?: HoverCardController<any>
+  controller?: HoverCardController<any> | Unset
 }
 /**
  * The props the `content` slot of `hoverCard` takes.

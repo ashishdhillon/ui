@@ -1,6 +1,7 @@
 // File rules for FileInput: which files to accept, and
 // why the others were rejected. Pure, with no DOM, so they run on the server
 // and on any object with a `File`'s name, type and size.
+import type { Unset } from "../kernel/primitive-types"
 
 /**
  * What the file checks read: a browser `File`, or any object with its name, type and size.
@@ -53,24 +54,26 @@ type FileRules<F extends FileLike = File> = {
    * wildcards (`"image/*"`) and extensions (`".pdf"`), in a comma-separated
    * string or an array. Without it, any file.
    */
-  accept?: string | readonly string[]
+  accept?: string | readonly string[] | Unset
   /** Accepts more than one file at a time. Without it, the first file is accepted and the rest are rejected. */
   multiple?: boolean
   /** The most files accepted at a time. The first ones that pass the other checks are accepted, and the rest are rejected. */
-  maxFiles?: number
+  maxFiles?: number | Unset
   /** The largest size accepted, in bytes. */
-  maxSize?: number
+  maxSize?: number | Unset
   /** The smallest size accepted, in bytes. */
-  minSize?: number
+  minSize?: number | Unset
   /**
    * A check of your own. Return a reason, like `"duplicate"`, to reject the
    * file, or nothing to accept it. `accepted` holds the files of the same
    * choice, drop or paste accepted before this one.
    */
-  validate?: (
-    file: F,
-    batch: { accepted: readonly F[] }
-  ) => string | null | undefined | void
+  validate?:
+    | ((
+        file: F,
+        batch: { accepted: readonly F[] }
+      ) => string | null | undefined | void)
+    | Unset
 }
 
 /** The tokens of an `accept` list: lowercase, trimmed, without empty ones. */

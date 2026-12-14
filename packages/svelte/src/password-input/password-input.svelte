@@ -43,9 +43,9 @@ Holds the field and its toggle. Presses on its own text and icons focus the fiel
   }: PartProps<"div", PasswordInputState> &
     Omit<PasswordInputOptions, "value" | "visible"> & {
       /** The password. Bind it with `bind:value` to control the field. */
-      value?: string
+      value?: string | undefined
       /** Whether the password is shown. Bind it with `bind:visible` to control it. */
-      visible?: boolean
+      visible?: boolean | undefined
     } = $props()
 
   const id = $props.id()

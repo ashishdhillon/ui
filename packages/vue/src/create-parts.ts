@@ -220,7 +220,7 @@ type ModelKey<
 // `modelValue` and its update event, for plain `v-model` on the main value.
 type Model<Props> = [ModelKey<Props>] extends [never]
   ? {}
-  : { modelValue?: Props[ModelKey<Props> & keyof Props] }
+  : { modelValue?: Props[ModelKey<Props> & keyof Props] | undefined }
 type ModelEmits<Props> = [ModelKey<Props>] extends [never]
   ? {}
   : {
@@ -243,10 +243,17 @@ type ElementAttributes<Tag extends string> =
     : HTMLAttributes) & { [attribute: `data${Capitalize<string>}`]: unknown }
 
 // The element's attributes a part doesn't take as its own props or events.
-type FallthroughOf<Tag extends string, Props> = Omit<
-  ElementAttributes<Tag>,
-  keyof Props
->
+type FallthroughOf<Tag extends string, Props> = [Tag] extends [never]
+  ? {}
+  : Omit<ElementAttributes<Tag>, keyof Props>
+
+// Vue makes props with defaults optional and builds listener props from
+// emits. Neither includes `undefined` under `exactOptionalPropertyTypes`.
+type Forwardable<Props> = {
+  [Key in keyof Props]: {} extends Pick<Props, Key>
+    ? Props[Key] | undefined
+    : Props[Key]
+}
 
 type Component = new (...args: any[]) => { $props: object }
 
@@ -266,11 +273,14 @@ type ElementPart<Part extends Component, Tag extends string> = Pick<
 interface ElementConstructor<Part extends Component, Tag extends string> {
   new (...args: any[]): ElementInstance<Part, Tag>
 }
-type ElementInstance<
-  Part extends Component,
-  Tag extends string,
-> = InstanceType<Part> & {
-  $props: FallthroughOf<Tag, InstanceType<Part>["$props"]>
+type ElementInstance<Part extends Component, Tag extends string> = Omit<
+  InstanceType<Part>,
+  "$props"
+> & {
+  $props: Forwardable<
+    InstanceType<Part>["$props"] &
+      FallthroughOf<Tag, InstanceType<Part>["$props"]>
+  >
 }
 
 /**
@@ -300,16 +310,16 @@ type PartComponent<Props, State, Tag extends string> = ElementPart<
 // the parameters from them, and a callback types the handler of its event.
 // With a tag, the attributes of the element it renders too.
 type GenericProps<Props, Tag extends string = never> = Props &
-  EmitsToProps<Emits<Props>> &
-  PublicProps &
-  ([Tag] extends [never] ? {} : FallthroughOf<Tag, Props>)
+  Forwardable<
+    EmitsToProps<Emits<Props>> & PublicProps & FallthroughOf<Tag, Props>
+  >
 // A generic root's props, with plain `v-model` too.
 type GenericRootProps<Props, Tag extends string = never> = GenericProps<
   Props,
   Tag
 > &
   Model<Props> &
-  EmitsToProps<ModelEmits<Props>>
+  Forwardable<EmitsToProps<ModelEmits<Props>>>
 
 /**
  * A hand-written root's component type, for one generic over its value like
@@ -368,7 +378,9 @@ type RootComponent<Props, State, HasTag> = DefineSetupFnComponent<
 
 // The root's component, with the attributes of the element it renders when it has a tag.
 type RootPart<Props, State, Tag extends string> = [Tag] extends [never]
-  ? RootComponent<Props, State, false>
+  ? new (
+      props: GenericRootProps<Props>
+    ) => ElementInstance<RootComponent<Props, State, false>, never>
   : ElementPart<RootComponent<Props, State, true>, Tag>
 
 // The root's component: generic over the primitive's parameters when it has them.
@@ -645,6 +657,7 @@ function createParts<
 export {
   createParts,
   sharesProps,
+  type Component,
   type ElementAttributes,
   type ElementConstructor,
   type ElementInstance,

@@ -34,6 +34,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
   WithFeatures,
 } from "../../foundation/kernel/primitive-types"
 import { adoptPlatform } from "../../foundation/shortcuts/shortcut-slot"
@@ -95,70 +96,71 @@ type TooltipController<Payload = unknown> = ReturnType<
  */
 type TooltipOptions = PortalProps & {
   /** Whether the tooltip is open. Pass it to control the tooltip. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the tooltip starts open, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the tooltip wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<TooltipOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((open: boolean, details: ChangeDetails<TooltipOpenChangeReason>) => void)
+    | Unset
   /** Runs once the tooltip has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Runs when the payload the content shows changes: a trigger with another payload opens the
    * tooltip, or takes the open tooltip over, which fires no `onOpenChange`, and so does a
    * controller's `open({ payload })` on the open tooltip. `details.cancel()` keeps the previous payload.
    */
-  onPayloadChange?: (
-    payload: unknown,
-    details: ChangeDetails<TooltipPayloadChangeReason>
-  ) => void
+  onPayloadChange?:
+    | ((
+        payload: unknown,
+        details: ChangeDetails<TooltipPayloadChangeReason>
+      ) => void)
+    | Unset
   /**
    * Milliseconds the pointer rests on the trigger before the tooltip opens. While another tooltip
    * is open, or was a moment ago, the next one opens at once, without a provider.
    * @defaultValue 600
    */
-  delay?: number
+  delay?: number | Unset
   /**
    * Milliseconds before the tooltip closes once the pointer leaves the trigger and the tooltip.
    * @defaultValue 0
    */
-  closeDelay?: number
+  closeDelay?: number | Unset
   /**
    * Stops the tooltip from opening. The trigger keeps working.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Whether pressing the trigger opens and closes the tooltip, so touch screens can show it too.
    * For info buttons whose only job is the tip. The text is announced when a press opens it.
    * @defaultValue false
    */
-  toggleable?: boolean
+  toggleable?: boolean | Unset
   /**
    * Whether pressing the trigger closes the tooltip. Set it to `false` to keep it open, like for a
    * copy button whose tooltip turns into "Copied".
    * @defaultValue true
    */
-  closeOnPress?: boolean
+  closeOnPress?: boolean | Unset
   /**
    * Whether the tooltip names its trigger (`"label"`) or adds a description to it
    * (`"description"`). By default it names a trigger that has no name of its own, like an icon
    * button, and describes any other.
    */
-  type?: "label" | "description"
+  type?: "label" | "description" | Unset
   /**
    * The keyboard shortcut of what the trigger does, like `"mod+s"`, as a hint. A `TooltipShortcut`
    * shows it, and the trigger gets `aria-keyshortcuts`. It doesn't bind the keys: the trigger's own
    * `shortcut`, or `registerShortcut`, does.
    */
-  shortcut?: string
+  shortcut?: string | Unset
   /** Opens, closes and inspects the tooltip from anywhere, and connects triggers outside it. Create one with `createTooltipController()`. */
-  controller?: TooltipController<any>
+  controller?: TooltipController<any> | Unset
 } & PrimitiveOptions
 
 type TriggerProps = {
@@ -182,17 +184,17 @@ type ContentProps = PositionProps &
      * Gap between the trigger and the tooltip, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the trigger, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
   }
 
 type ShortcutProps = {
   /** The keys to show. By default, the tooltip's `shortcut`. */
-  shortcut?: string
+  shortcut?: string | Unset
 }
 
 /**
@@ -201,7 +203,7 @@ type ShortcutProps = {
  */
 type TooltipTriggerProps = TriggerProps & {
   /** Connects a trigger outside the tooltip, like one per table row, to the tooltip with this controller. */
-  controller?: TooltipController<any>
+  controller?: TooltipController<any> | Unset
 }
 /**
  * The props the `content` slot of `tooltip` takes.

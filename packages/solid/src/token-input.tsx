@@ -59,7 +59,7 @@ function useTokenId(part: string) {
 type TokenInputProps = TokenInputOptions & {
   children?: JSX.Element
   /** Renders a token's content, usually a TokenInputToken. Without it, tokens show their label. */
-  renderToken?: (token: Token) => JSX.Element
+  renderToken?: ((token: Token) => JSX.Element) | undefined
 }
 
 /**

@@ -29,19 +29,20 @@ The root, which is the progressbar.
     ...rest
   }: PartProps<"div", ProgressState> & {
     /** How far the task has come, between `min` and `max`. Null means it's under way but how far is unknown, and the bar is indeterminate. */
-    value?: number | null
+    value?: number | null | undefined
     /** The lowest value. */
-    min?: number
+    min?: number | undefined
     /** The highest value. */
-    max?: number
+    max?: number | undefined
     /** How the value reads, for screen readers and the Value part: `Intl.NumberFormat` options, or a function of the value. A percent style shows where the value sits between `min` and `max`; any other style shows the value itself. */
-    format?: NumberFormat
+    format?: NumberFormat | undefined
     /** The locale the value is formatted in. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. */
-    locale?: string
+    locale?: string | undefined
     /** The text screen readers announce for the value, when the formatted value says too little, like "3 of 12 files". */
-    getValueLabel?: (value: number | null, details: GaugeLabelDetails) => string
+    getValueLabel?:
+      ((value: number | null, details: GaugeLabelDetails) => string) | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

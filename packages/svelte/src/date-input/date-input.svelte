@@ -22,7 +22,7 @@ render `state.segments`.
   }: PartProps<"div", DateInputState> &
     Omit<DateInputOptions, "value"> & {
       /** The ISO date, or date and time, or null while empty. Bind it with `bind:value` to control the input. */
-      value?: string | null
+      value?: string | null | undefined
     } = $props()
 </script>
 

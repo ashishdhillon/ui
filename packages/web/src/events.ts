@@ -563,7 +563,7 @@ interface UiPopoverElement<Payload = unknown>
     AttributeProperties<typeof popover, "api" | "controller" | "open"> {
   open: boolean
   api: PopoverController<Payload>
-  controller?: PopoverController<any>
+  controller?: PopoverController<any> | undefined
 }
 
 /**
@@ -583,7 +583,7 @@ interface UiTooltipElement<Payload = unknown>
     AttributeProperties<typeof tooltip, "api" | "controller" | "open"> {
   open: boolean
   api: TooltipController<Payload>
-  controller?: TooltipController<any>
+  controller?: TooltipController<any> | undefined
 }
 
 /**
@@ -607,7 +607,7 @@ interface UiHoverCardElement<Payload = unknown>
     AttributeProperties<typeof hoverCard, "api" | "controller" | "open"> {
   open: boolean
   api: HoverCardController<Payload>
-  controller?: HoverCardController<any>
+  controller?: HoverCardController<any> | undefined
 }
 
 /**
@@ -638,9 +638,9 @@ interface UiMenuElement<Payload = unknown>
     AttributeProperties<typeof menu, "api" | "controller" | "items" | "open"> {
   open: boolean
   /** The menu as data. Renders the content for you. */
-  items?: MenuData
+  items?: MenuData | undefined
   api: MenuController<Payload>
-  controller?: MenuController<any>
+  controller?: MenuController<any> | undefined
 }
 
 /**
@@ -684,7 +684,7 @@ interface UiDialogElement<Payload = unknown>
     AttributeProperties<typeof dialog, "api" | "controller" | "open"> {
   open: boolean
   api: DialogController<Payload>
-  controller?: DialogController<any, any>
+  controller?: DialogController<any, any> | undefined
 }
 
 /**
@@ -713,7 +713,7 @@ interface UiAlertDialogElement<Payload = unknown>
     AttributeProperties<typeof alertDialog, "api" | "controller" | "open"> {
   open: boolean
   api: AlertDialogController<Payload>
-  controller?: AlertDialogController<any, any>
+  controller?: AlertDialogController<any, any> | undefined
 }
 
 /**
@@ -745,7 +745,7 @@ interface UiDrawerElement<Payload = unknown>
   open: boolean
   snapPoint: SnapPoint | null
   api: DrawerController<Payload>
-  controller?: DrawerController<any, any>
+  controller?: DrawerController<any, any> | undefined
 }
 
 /**
@@ -821,7 +821,7 @@ interface UiNavigationMenuElement
     AttributeProperties<typeof navigationMenu, "api" | "controller" | "value"> {
   value: string | null
   api: NavigationMenuController
-  controller?: NavigationMenuController
+  controller?: NavigationMenuController | undefined
 }
 
 /**
@@ -848,9 +848,9 @@ interface UiResizableElement
     > {
   layout: number[]
   /** Where `auto-save-id` saves, instead of `localStorage`. */
-  storage?: ResizableStorage
+  storage?: ResizableStorage | undefined
   api: ResizableController
-  controller?: ResizableController
+  controller?: ResizableController | undefined
 }
 
 /**
@@ -1043,7 +1043,7 @@ interface UiPasswordInputElement
   value: string
   visible: boolean
   api: PasswordInputController
-  controller?: PasswordInputController
+  controller?: PasswordInputController | undefined
 }
 
 /**
@@ -1069,9 +1069,9 @@ interface UiListboxElement
   /** The selected value. A string names an item by its key, comma-separated with `multiple`. */
   value: unknown
   /** The items as data. Renders them for you. */
-  items?: ListData<unknown>
+  items?: ListData<unknown> | undefined
   api: ListboxController<unknown, boolean>
-  controller?: ListboxController<any, any>
+  controller?: ListboxController<any, any> | undefined
 }
 
 /**
@@ -1098,7 +1098,7 @@ interface UiCarouselElement
   page: number
   playing: boolean
   api: CarouselController
-  controller?: CarouselController
+  controller?: CarouselController | undefined
 }
 
 /**
@@ -1121,9 +1121,9 @@ interface UiPaginationElement
     > {
   page: number
   api: PaginationController
-  controller?: PaginationController
+  controller?: PaginationController | undefined
   /** The URL of a page. With it, wrap links instead of buttons. */
-  getHref?: (page: number) => string
+  getHref?: ((page: number) => string) | undefined
 }
 
 /**
@@ -1150,9 +1150,9 @@ interface UiCalendarElement
   value: CalendarValue
   month: ISOMonth
   api: CalendarController
-  controller?: CalendarController
+  controller?: CalendarController | undefined
   /** Dates that can't be picked, as any matcher, like `{ weekday: [0, 6] }`. The attribute takes a list of dates. */
-  unavailable?: DateMatchers
+  unavailable?: DateMatchers | undefined
 }
 
 /**
@@ -1179,9 +1179,9 @@ interface UiDatePickerElement
   month: ISOMonth
   open: boolean
   api: DatePickerController
-  controller?: DatePickerController
+  controller?: DatePickerController | undefined
   /** Dates that can't be picked, as any matcher, like `{ weekday: [0, 6] }`. The attribute takes a list of dates. */
-  unavailable?: DateMatchers
+  unavailable?: DateMatchers | undefined
 }
 
 /**
@@ -1204,9 +1204,9 @@ interface UiDateInputElement
     > {
   value: string | null
   api: DateInputController
-  controller?: DateInputController
+  controller?: DateInputController | undefined
   /** Dates that can't be chosen, as any matcher, like `{ weekday: [0, 6] }`. The attribute takes a list of dates. */
-  unavailable?: DateMatchers
+  unavailable?: DateMatchers | undefined
 }
 
 /**
@@ -1226,7 +1226,7 @@ interface UiTimeInputElement
     FormControlProperties<typeof timeInput, "api" | "controller" | "value"> {
   value: string | null
   api: TimeInputController
-  controller?: TimeInputController
+  controller?: TimeInputController | undefined
 }
 
 /**
@@ -1277,7 +1277,7 @@ interface UiSliderElement
     FormControlProperties<typeof slider, "api" | "controller" | "value"> {
   value: number | number[]
   api: SliderController
-  controller?: SliderController
+  controller?: SliderController | undefined
 }
 
 /**
@@ -1298,7 +1298,7 @@ interface UiColorPickerElement
     FormControlProperties<typeof colorPicker, "api" | "controller" | "value"> {
   value: string
   api: ColorPickerController
-  controller?: ColorPickerController
+  controller?: ColorPickerController | undefined
 }
 
 /**
@@ -1323,7 +1323,7 @@ interface UiNumberInputElement
     FormControlProperties<typeof numberInput, "api" | "controller" | "value"> {
   value: number | null
   api: NumberInputController
-  controller?: NumberInputController
+  controller?: NumberInputController | undefined
 }
 
 /**
@@ -1407,7 +1407,7 @@ interface UiScrollAreaElement
     HTMLElement,
     AttributeProperties<typeof scrollArea, "api" | "controller"> {
   api: ScrollAreaController
-  controller?: ScrollAreaController
+  controller?: ScrollAreaController | undefined
 }
 
 /**
@@ -1452,9 +1452,9 @@ interface UiImageCropperElement
     UiElement<ImageCropperEvents>,
     AttributeProperties<typeof imageCropper, "api" | "controller" | "crop"> {
   crop: Required<ImageCrop> | null
-  defaultCrop?: ImageCrop
+  defaultCrop?: ImageCrop | undefined
   api: ImageCropperController
-  controller?: ImageCropperController
+  controller?: ImageCropperController | undefined
 }
 
 /**
@@ -1525,7 +1525,7 @@ interface UiToolbarElement
 interface UiTimelineElement
   extends UiElement<{}>, AttributeProperties<typeof timeline> {
   api: TimelineController
-  controller?: TimelineController
+  controller?: TimelineController | undefined
 }
 
 /**
@@ -1536,12 +1536,13 @@ interface UiToastRegionElement
   extends UiElement<{}>, AttributeProperties<typeof toastRegion> {
   /** Moves focus to the region, and pauses or resumes its toasts' timers for a reason. */
   api: Pick<TypesOf<typeof toastRegion>["api"], "focus" | "pause" | "resume">
-  toaster?: Toaster<ToastContent>
+  toaster?: Toaster<ToastContent> | undefined
   /**
    * Runs for each toast element when it shows and after every update, with the toast, to fill a
    * template from the toast's `data`.
    */
-  renderToast?: (toast: Toast<ToastContent>, el: HTMLElement) => void
+  renderToast?:
+    ((toast: Toast<ToastContent>, el: HTMLElement) => void) | undefined
 }
 
 /**
@@ -1559,9 +1560,9 @@ interface UiPreferencesElement extends HTMLElement {
  */
 interface UiOverlayHostElement extends HTMLElement {
   /** The registry whose toasts and confirms it renders. The shared one by default. */
-  overlays?: Overlays
+  overlays?: Overlays | undefined
   /** What it sets on the toast regions it renders. */
-  toast?: OverlayHostToastOptions
+  toast?: OverlayHostToastOptions | undefined
 }
 
 /**
@@ -1633,9 +1634,9 @@ interface UiSelectElement
   /** The text in the search field. */
   query: string
   /** The items as data. Renders the content for you. */
-  items?: ListData<unknown>
+  items?: ListData<unknown> | undefined
   api: SelectController<unknown, boolean>
-  controller?: SelectController<any, any>
+  controller?: SelectController<any, any> | undefined
 }
 
 /**
@@ -1691,9 +1692,9 @@ interface UiComboboxElement
   /** The input's text. */
   query: string
   /** The items as data. Renders the list for you. */
-  items?: ListData<unknown>
+  items?: ListData<unknown> | undefined
   api: ComboboxController<unknown, boolean>
-  controller?: ComboboxController<any, any>
+  controller?: ComboboxController<any, any> | undefined
 }
 
 /**
@@ -1731,9 +1732,9 @@ interface UiAutocompleteElement
   /** The text. */
   value: string
   /** The suggestions as data. Renders the list for you. */
-  items?: ListData<string>
+  items?: ListData<string> | undefined
   api: AutocompleteController
-  controller?: AutocompleteController
+  controller?: AutocompleteController | undefined
 }
 
 /**
@@ -1783,9 +1784,9 @@ interface UiCommandElement
   /** The stack of open pages. */
   pages: string[]
   /** The commands as data. Renders the list for you. */
-  items?: CommandData
+  items?: CommandData | undefined
   api: CommandController
-  controller?: CommandController
+  controller?: CommandController | undefined
 }
 
 /**
@@ -1820,17 +1821,17 @@ interface UiTokenInputElement
   get value(): TokenInputValue
   set value(value: TokenInputValue | string)
   /** The value at first, which a form reset returns to. The `value` attribute sets it as codec text. */
-  defaultValue?: TokenInputValue
+  defaultValue?: TokenInputValue | undefined
   /** Undo history: how many steps it keeps, and how long a typing pause starts a new step. */
-  history?: UndoStackOptions
+  history?: UndoStackOptions | undefined
   /** How tokens become text and back. */
-  codec?: TokenCodec
+  codec?: TokenCodec | undefined
   /** What a token says to screen readers besides its label. */
-  getTokenDescription?: (token: Token) => string
+  getTokenDescription?: ((token: Token) => string) | undefined
   /** Renders a token's content into its host. Without it, a `<template>` child is cloned per token. */
-  renderToken?: (token: Token, host: HTMLElement) => void
+  renderToken?: ((token: Token, host: HTMLElement) => void) | undefined
   api: Omit<TokenInputController, "editor">
-  controller?: TokenInputController
+  controller?: TokenInputController | undefined
 }
 
 /**
@@ -1877,11 +1878,11 @@ interface UiTriggerMenuElement
     > {
   open: boolean
   /** The texts that open the menu, and what each one lists. */
-  triggers?: TriggerDefinition<string>[]
+  triggers?: TriggerDefinition<string>[] | undefined
   /** The editor, for editors without a part of their own. A token input around the menu sets it. */
-  editor?: TextEditorAdapter
+  editor?: TextEditorAdapter | undefined
   api: TriggerMenuController
-  controller?: TriggerMenuController
+  controller?: TriggerMenuController | undefined
 }
 
 /**
@@ -1928,18 +1929,21 @@ interface UiTreeElement
   /** The checked items, as `check-strategy` reports them. */
   checked: string[]
   /** The items as data. Renders them for you. */
-  items?: TreeItemData[]
+  items?: TreeItemData[] | undefined
   /** Items from file paths. Renders them for you. */
-  paths?: readonly string[]
+  paths?: readonly string[] | undefined
   /** Loads a branch's children the first time it expands while it has none. */
-  loadChildren?: (
-    value: string,
-    details: { signal: AbortSignal }
-  ) => void | Promise<unknown>
+  loadChildren?:
+    | ((
+        value: string,
+        details: { signal: AbortSignal }
+      ) => void | Promise<unknown>)
+    | undefined
   /** What screen readers hear when a branch expands, collapses, starts loading or fails to load. */
-  announcement?: (change: TreeAnnouncement) => string | null | undefined
+  announcement?:
+    ((change: TreeAnnouncement) => string | null | undefined) | undefined
   api: TreeController
-  controller?: TreeController
+  controller?: TreeController | undefined
 }
 
 /**
@@ -1977,16 +1981,18 @@ interface UiWaterfallElement
   /** The spans. Without rows of its own, the waterfall renders a row for each. */
   items: WaterfallDataItem[]
   /** The stretch of time the axis shows, as `[start, end]` in milliseconds. */
-  range?: [number, number]
+  range?: [number, number] | undefined
   /** How times read: `Intl.NumberFormat` options for milliseconds, or a function of them. */
-  format?: Intl.NumberFormatOptions | ((value: number) => string)
+  format?: Intl.NumberFormatOptions | ((value: number) => string) | undefined
   /** What screen readers hear for a span's bar. */
-  getBarLabel?: (
-    item: WaterfallDataItem,
-    details: { start: string; duration: string }
-  ) => string
+  getBarLabel?:
+    | ((
+        item: WaterfallDataItem,
+        details: { start: string; duration: string }
+      ) => string)
+    | undefined
   api: WaterfallController
-  controller?: WaterfallController
+  controller?: WaterfallController | undefined
 }
 
 // Every entry re-exports its elements' types from this file, so importing
@@ -2928,13 +2934,13 @@ interface UiFileInputElement
     > {
   value: readonly File[]
   api: FileInputController
-  controller?: FileInputController
+  controller?: FileInputController | undefined
   /** A check of your own. Return a reason to reject the file. */
   validate?: FileInputOptions["validate"]
   /** What screen readers hear after a change. Return null for nothing. */
   announcement?: FileInputOptions["announcement"]
   /** The files at first, which a form reset returns to. Set it before the element connects. */
-  defaultValue?: File[]
+  defaultValue?: File[] | undefined
 }
 
 export {

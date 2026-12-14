@@ -13,6 +13,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import { selects } from "../../foundation/kernel/selects"
@@ -73,48 +74,50 @@ type RadioGroupController<T extends string = string> = ReturnType<
  */
 type RadioGroupOptions<T extends string = string> = {
   /** The checked radio's value. Pass it to control the group. `null` checks nothing. */
-  value?: T | null
+  value?: T | null | Unset
   /** The radio checked at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | null
+  defaultValue?: T | null | Unset
   /** Runs when a user or a form reset wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T | null,
-    details: ChangeDetails<RadioGroupValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: T | null,
+        details: ChangeDetails<RadioGroupValueChangeReason>
+      ) => void)
+    | Unset
   /** Disables every radio like native ones: they can't be focused or changed, and the value isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the items focusable and the value submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until an item is checked, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. Without one, the group submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the group isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /**
    * Whether arrow keys wrap from the last item to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /** Checks radios from anywhere. Create one with `createRadioGroupController()`. */
-  controller?: RadioGroupController<T>
+  controller?: RadioGroupController<T> | Unset
 } & PrimitiveOptions
 
 type ItemProps = {
   /** What the group's value becomes when this item is checked. */
   value: string
   /** Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked. */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 type IndicatorProps = {
   /** The value of the item the indicator belongs to. Set for you inside an item. */
-  value?: string
+  value?: string | Unset
   /**
    * Whether the indicator stays in the page while its item is unchecked.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**

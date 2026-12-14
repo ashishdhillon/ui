@@ -17,7 +17,7 @@ CalendarDay. A cell that shows nothing stays an empty cell.
     ...rest
   }: Omit<HTMLAttributes<HTMLTableSectionElement>, "children"> & {
     /** Renders a cell's day from the cell, with a CalendarDay whose `value` is `cell.date`. */
-    children?: Snippet<[CalendarGridCell]>
+    children?: Snippet<[CalendarGridCell]> | undefined
   } = $props()
 
   const grid = useCalendarGrid("CalendarWeeks")

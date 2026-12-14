@@ -44,6 +44,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 // Field ties a control to its label, description and errors. It shows the
@@ -57,16 +58,16 @@ import type {
  */
 type FieldOptions = {
   /** The name the control submits under, when the control doesn't set its own. */
-  name?: string
+  name?: string | Unset
   /** Disables the control, and marks every part. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Whether the field shows as invalid, when your code decides, like a form
    * library or an error from the server. `true` shows its errors now, `false`
    * shows none whatever the browser thinks. Leave it out to show the browser's
    * own validation once a submit finds the field invalid.
    */
-  invalid?: boolean
+  invalid?: boolean | Unset
 } & PrimitiveOptions
 
 /**
@@ -79,7 +80,7 @@ type FieldErrorProps = {
    * validity flag, like `"valueMissing"`, shows it only for that problem of
    * the browser's own validation. Without it, any problem shows it.
    */
-  match?: boolean | ValidityKey
+  match?: boolean | ValidityKey | Unset
 }
 
 // Reads an error's `match` attribute: present or "true" shows it always,

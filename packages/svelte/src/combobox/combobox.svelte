@@ -48,37 +48,39 @@ list are its parts.
         /** Whether several items can be selected. The value is then a list, the list stays open as items toggle, and the input empties after each choice. */
         multiple: Multiple
         /** The selected values. Bind it with `bind:value` to control the combobox. */
-        value?: T[]
+        value?: T[] | undefined
         /** The values selected at first, when uncontrolled. A form reset returns to them. */
-        defaultValue?: T[]
+        defaultValue?: T[] | undefined
         /** Runs when a user, a form reset or a controller wants to change the value. `details.cancel()` stops it. */
-        onValueChange?: (value: T[], details: ValueDetails) => void
+        onValueChange?:
+          ((value: T[], details: ValueDetails) => void) | undefined
       } & ([Multiple] extends [true] ? unknown : never))
     | ({
         /** Whether several items can be selected. */
-        multiple?: Multiple
+        multiple?: Multiple | undefined
         /** The selected value. Bind it with `bind:value` to control the combobox. `null` selects nothing. */
-        value?: T | null
+        value?: T | null | undefined
         /** The value selected at first, when uncontrolled. A form reset returns to it. */
-        defaultValue?: T | null
+        defaultValue?: T | null | undefined
         /** Runs when a user, a form reset or a controller wants to change the value. `details.cancel()` stops it. */
-        onValueChange?: (
-          value: NoInfer<T> | null,
-          details: ValueDetails
-        ) => void
+        onValueChange?:
+          | ((value: NoInfer<T> | null, details: ValueDetails) => void)
+          | undefined
       } & ([Multiple] extends [false | undefined] ? unknown : never))
     | ({
         /** Whether several items can be selected. */
-        multiple?: Multiple
+        multiple?: Multiple | undefined
         /** The selected value, or values with `multiple`. Bind it with `bind:value` to control the combobox. */
-        value?: T | T[] | null
+        value?: T | T[] | null | undefined
         /** The value or values selected at first, when uncontrolled. A form reset returns to it. */
-        defaultValue?: T | T[] | null
+        defaultValue?: T | T[] | null | undefined
         /** Runs when a user, a form reset or a controller wants to change the value. `details.cancel()` stops it. */
-        onValueChange?: (
-          value: NoInfer<T> | NoInfer<T>[] | null,
-          details: ValueDetails
-        ) => void
+        onValueChange?:
+          | ((
+              value: NoInfer<T> | NoInfer<T>[] | null,
+              details: ValueDetails
+            ) => void)
+          | undefined
       } & (boolean extends Multiple ? unknown : never))
   type OpenDetails = ChangeDetails<ComboboxOpenChangeReason>
 
@@ -96,78 +98,80 @@ list are its parts.
     ...options
   }: {
     /** The input's text, which filters the list. Bind it with `bind:query` to control it. Choosing an item sets it to the item's label, or empties it with `multiple`. */
-    query?: string
+    query?: string | undefined
     /** The input's text at first, when uncontrolled. Defaults to the selected item's label. */
-    defaultQuery?: string
+    defaultQuery?: string | undefined
     /** Whether the list is open. Bind it with `bind:open` to control it. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the list starts open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** With `multiple`, how many items can be selected. Once reached, the other items are disabled. */
-    maxSelected?: number
+    maxSelected?: number | undefined
     /** The items as data. Renders the list for you, and filters it without rendering every item. */
-    items?: ListData<T>
+    items?: ListData<T> | undefined
     /** Items shown instead of `items` while the input is empty, like recent choices. Needs `items`. */
-    emptyItems?: ListData<T>
+    emptyItems?: ListData<T> | undefined
     /** How typing narrows the list: `"contains"`, `"startsWith"`, a function of the item and the text, whose numeric result also sorts data items, or `false` to keep every item, for results a server already filtered. */
-    filter?: ListFilter<T>
+    filter?: ListFilter<T> | undefined
     /** What screen readers hear after typing pauses, when no `ComboboxStatus` is rendered, and when a chip is removed. Return null for nothing. */
-    announcement?: (change: ListAnnouncement) => string | null | undefined
+    announcement?:
+      ((change: ListAnnouncement) => string | null | undefined) | undefined
     /** The string an item's value submits as and is identified by, for object values. */
-    itemToValue?: (value: T) => string
+    itemToValue?: ((value: T) => string) | undefined
     /** The text a value shows, for values whose item isn't rendered, like async results. */
-    itemToLabel?: (value: T) => string
+    itemToLabel?: ((value: T) => string) | undefined
     /** Whether an item's value is the selected value, for object values that aren't the same object. */
-    isItemEqualToValue?: (itemValue: T, value: T) => boolean
+    isItemEqualToValue?: ((itemValue: T, value: T) => boolean) | undefined
     /** Whether the first matching item is highlighted while typing, so Enter chooses it. `"always"` also highlights the selected item, or the first, when the list opens. */
-    autoHighlight?: boolean | "always" | "selected"
+    autoHighlight?: boolean | "always" | "selected" | undefined
     /** With `multiple`, whether the input keeps its text after an item is chosen. */
-    keepQuery?: boolean
+    keepQuery?: boolean | undefined
     /** What screen readers hear once the Create part's action has been pending for a second. An empty string says nothing. */
-    pendingAnnouncement?: string
+    pendingAnnouncement?: string | undefined
     /** Whether text that matches no item becomes the value, when Enter is pressed with nothing highlighted, or, without `multiple`, when the list closes. */
-    allowCustomValue?: boolean
+    allowCustomValue?: boolean | undefined
     /** Whether results are loading or failed, for the status and empty parts. */
-    status?: AsyncOptionsStatus
+    status?: AsyncOptionsStatus | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** `false`: the page stays usable while the list is open. `"pointer"`: an outside press only closes the list. `true`: also locks scroll and makes the rest of the page inert. */
-    modal?: boolean | "pointer"
+    modal?: boolean | "pointer" | undefined
     /** How the list presents: a popover, a sheet with the input in its header, or `"auto"` for a sheet on small touch screens. */
-    presentation?: "auto" | "popover" | "sheet"
+    presentation?: "auto" | "popover" | "sheet" | undefined
     /** Disables the combobox like a native input. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the combobox focusable and its value submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until a value is selected. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the value submits under. Without one, the combobox submits nothing. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when the combobox isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Opens, closes, reads and sets the combobox from anywhere. Create one with `createComboboxController()`. */
-    controller?: ComboboxController<any, any>
+    controller?: ComboboxController<any, any> | undefined
     /** Whether Escape, an outside press, focus or the window leaving, Android's back gesture, the screen reader's escape gesture and a swipe on a sheet can close the list. Typing, the trigger, items and the controller always can. */
-    dismissible?: boolean
+    dismissible?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the list into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen. `details.cancel()` stops it. */
-    onQueryChange?: (query: string, details: QueryDetails) => void
+    onQueryChange?: ((query: string, details: QueryDetails) => void) | undefined
     /** Runs when the list wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the list has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when the highlight moves, with the item's index among the visible items. */
-    onHighlight?: (value: T | null, details: ListHighlightDetails) => void
+    onHighlight?:
+      ((value: T | null, details: ListHighlightDetails) => void) | undefined
     /** Runs when the highlight or scrolling reaches the last item, so the next page can load. */
-    onLoadMore?: () => void
+    onLoadMore?: (() => void) | undefined
     /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back, the screen reader's escape or a swipe. Focus or the window leaving is refused without it. */
-    onDismissAttempt?: (
-      details: DismissAttemptDetails<ComboboxDismissReason>
-    ) => void
-    children?: Snippet
+    onDismissAttempt?:
+      | ((details: DismissAttemptDetails<ComboboxDismissReason>) => void)
+      | undefined
+    children?: Snippet | undefined
   } & ComboboxValueProps<T, Multiple> = $props()
 
   const id = $props.id()

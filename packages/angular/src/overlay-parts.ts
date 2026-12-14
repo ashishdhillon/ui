@@ -30,7 +30,7 @@ type OverlayHostToastProps = Pick<
   "side" | "align" | "maxVisible" | "expanded" | "shortcut"
 > & {
   /** Class names for each region. */
-  class?: string
+  class?: string | undefined
 }
 
 // The alert dialog the host renders for a `confirm()` question.

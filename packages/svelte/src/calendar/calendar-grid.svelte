@@ -23,7 +23,7 @@ Without content it renders its weekdays and weeks.
     ...rest
   }: PartProps<"table", CalendarGridState> & {
     /** Which of the months shown it is, from 0. */
-    offset?: number
+    offset?: number | undefined
   } = $props()
 
   const grid = useHandlePart(useCalendar("CalendarGrid"), "grid", () => ({

@@ -23,6 +23,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { orientationOf } from "../../foundation/focus/collection"
 import { bindPageLocale, pageLocale } from "../../foundation/text/locale"
@@ -100,71 +101,75 @@ function valueAttribute(attribute: string | null) {
  */
 type NumberInputOptions = {
   /** The value, or null for an empty field. Pass it to control the field. */
-  value?: number | null
+  value?: number | null | Unset
   /**
    * The value at first, when uncontrolled. A form reset returns to it.
    * @defaultValue null
    */
-  defaultValue?: number | null
+  defaultValue?: number | null | Unset
   /** Runs when the value changes: as a typed number becomes valid, and on every step. `details.cancel()` stops it. */
-  onValueChange?: (
-    value: number | null,
-    details: ChangeDetails<NumberInputValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: number | null,
+        details: ChangeDetails<NumberInputValueChangeReason>
+      ) => void)
+    | Unset
   /** Runs once an interaction that changed the value ends: typing is committed, a key or a button is released, or a scrub ends. For saving. */
-  onValueCommit?: (
-    value: number | null,
-    details: CommitDetails<NumberInputValueChangeReason>
-  ) => void
+  onValueCommit?:
+    | ((
+        value: number | null,
+        details: CommitDetails<NumberInputValueChangeReason>
+      ) => void)
+    | Unset
   /** The lowest value. Typed values below it are raised to it when committed. */
-  min?: number
+  min?: number | Unset
   /** The highest value. Typed values above it are lowered to it when committed. */
-  max?: number
+  max?: number | Unset
   /**
    * How far one step moves. Committed values snap to steps from `min`, or from 0 without one.
    * @defaultValue 1, or the smallest percent a percent format shows, like 0.01
    */
-  step?: number
+  step?: number | Unset
   /**
    * How far Page Up, Page Down, and Shift with an arrow key, a button, the wheel or a scrub move.
    * @defaultValue 10 steps
    */
-  largeStep?: number
+  largeStep?: number | Unset
   /**
    * How far Alt (Option on a Mac) with an arrow key, the wheel or a scrub moves, for fine changes.
    * Values it reaches snap to it rather than to `step`.
    * @defaultValue a tenth of a step
    */
-  smallStep?: number
+  smallStep?: number | Unset
   /**
    * How the value shows: `Intl.NumberFormat` options, like `{ style: "currency", currency: "USD" }`.
    * Typing accepts the same format in the locale, and percents are fractions: 50% is 0.5.
    */
-  format?: Intl.NumberFormatOptions
+  format?: Intl.NumberFormatOptions | Unset
   /**
    * The locale for formatting and reading typed numbers. Defaults to the
    * page's `lang`, or the browser's language without one, once the page is
    * interactive. Server markup uses English until then, so it never disagrees
    * with the client.
    */
-  locale?: string
+  locale?: string | Unset
   /**
    * Lets the mouse wheel step the value while the input has focus.
    * @defaultValue false
    */
-  wheel?: boolean
+  wheel?: boolean | Unset
   /** Disables it like a native control: it can't be focused or changed, and isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps it focusable and submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission while it's empty, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name it submits under. The number is submitted as is, like `1234.5`, never formatted. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when it isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Steps it from anywhere. Create one with `createNumberInputController()`. */
-  controller?: NumberInputController
+  controller?: NumberInputController | Unset
 } & PrimitiveOptions
 
 /** What adapters pass on top: the id the field around it gives its control. */
@@ -179,18 +184,18 @@ type NumberInputScrubAreaProps = {
    * Which way to drag: right and up increase.
    * @defaultValue "horizontal"
    */
-  orientation?: "horizontal" | "vertical"
+  orientation?: "horizontal" | "vertical" | Unset
   /**
    * How far the pointer moves for one step, in CSS pixels.
    * @defaultValue 2
    */
-  pixelsPerStep?: number
+  pixelsPerStep?: number | Unset
   /**
    * Connects a scrub area outside the number input, like an icon in a toolbar,
    * to the number input with this controller. Inside it, it connects on its own.
    * Web components use `for="<number input id>"` instead.
    */
-  controller?: NumberInputController
+  controller?: NumberInputController | Unset
 }
 
 /**
@@ -199,7 +204,7 @@ type NumberInputScrubAreaProps = {
  */
 type NumberInputButtonProps = {
   /** Turns off this button alone. Pressing, clicking or holding it doesn't step. */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 /**

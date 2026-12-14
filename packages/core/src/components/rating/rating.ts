@@ -10,6 +10,7 @@ import type {
   PrimitiveContext,
   PrimitiveOptions,
   SlotFactory,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import type { RadioGroupOptions } from "../radio/radio"
 import {
@@ -64,54 +65,56 @@ type RatingController = ReturnType<typeof createRatingController>
  */
 type RatingOptions = {
   /** The score. Pass it to control the rating. `null` means no score yet. */
-  value?: number | null
+  value?: number | null | Unset
   /** The score at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: number | null
+  defaultValue?: number | null | Unset
   /** Runs when a user or a form reset wants to change the score. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: number | null,
-    details: ChangeDetails<RatingValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: number | null,
+        details: ChangeDetails<RatingValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * How many stars there are.
    * @defaultValue 5
    */
-  max?: number
+  max?: number | Unset
   /**
    * The smallest change, as a fraction of a star: `0.5` makes half stars,
    * each half its own radio.
    * @defaultValue 1
    */
-  step?: number
+  step?: number | Unset
   /** Lets a press on the checked star clear the score. */
-  deselectable?: boolean
+  deselectable?: boolean | Unset
   /** Disables every star: they can't be focused or changed, and the score isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Shows the score as an image, named by `getValueLabel`, that can't be changed. Any score shows, like an average of 4.2. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until there's a score, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the score submits under. Without one, the rating submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the rating isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /**
    * Whether arrow keys wrap from the last star to the first.
    * @defaultValue false
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Whether a pointer over the stars previews the score it would pick.
    * @defaultValue true
    */
-  previewOnHover?: boolean
+  previewOnHover?: boolean | Unset
   /**
    * Names a score, for each star's radio and for a read-only rating.
    * @defaultValue (value) => value === 1 ? "1 star" : `${value} stars`
    */
-  getValueLabel?: (value: number, max: number) => string
+  getValueLabel?: ((value: number, max: number) => string) | Unset
   /** Sets the score from anywhere. Create one with `createRatingController()`. */
-  controller?: RatingController
+  controller?: RatingController | Unset
 } & PrimitiveOptions
 
 /**

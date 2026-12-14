@@ -41,7 +41,7 @@ The popup that holds the suggestions, anchored at the caret.
       /** Renders the list into this element instead of in place. */
       container?: PopupContainer
       /** @internal The content the menu renders itself, which doesn't count as the app's. */
-      fromRoot?: boolean
+      fromRoot?: boolean | undefined
     } = $props()
 
   const menu = useHandle(triggerMenu)

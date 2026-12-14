@@ -53,7 +53,7 @@ type ListboxProps<T, Multiple extends boolean | undefined> = ListboxOptions<
   T,
   Multiple
 > & {
-  multiple?: Multiple
+  multiple?: Multiple | undefined
 }
 type ListboxComponent = {
   new <T = string>(

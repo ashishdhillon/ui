@@ -38,51 +38,52 @@ A list of actions and options, opened from a button or a right-click. Put its tr
     ...options
   }: {
     /** Whether the menu is open. Bind it with `bind:open` to control the menu. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the menu starts open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** The menu as data. Renders the content for you, unless you place a `MenuContent` of your own, and runs the items' shortcuts. */
-    items?: MenuData
+    items?: MenuData | undefined
     /** Whether a data menu runs its items' shortcuts while closed. */
-    itemShortcuts?: boolean
+    itemShortcuts?: boolean | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Milliseconds the pointer rests on a submenu trigger before its submenu opens. */
-    delay?: number
+    delay?: number | undefined
     /** How the menu presents: a popover, a sheet, or `"auto"` for a sheet on small touch screens. */
-    presentation?: "auto" | "popover" | "sheet"
+    presentation?: "auto" | "popover" | "sheet" | undefined
     /** `"pointer"`: an outside press only closes the menu. `true`: also locks scroll, traps focus and makes the page inert. `false`: outside presses reach what they hit. */
-    modal?: boolean | "pointer"
+    modal?: boolean | "pointer" | undefined
     /** Opens, closes and inspects the menu from anywhere, and connects triggers outside it. Create one with `createMenuController()`. */
-    controller?: MenuController<any>
+    controller?: MenuController<any> | undefined
     /** Whether Escape, an outside press, focus or the window leaving, Android's back gesture, the screen reader's escape gesture and a swipe on a sheet can close the menu. Triggers, items and the controller always can. */
-    dismissible?: boolean
+    dismissible?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the popup into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the menu wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the menu has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when the payload the content shows changes. `details.cancel()` keeps the previous one. */
-    onPayloadChange?: (payload: unknown, details: PayloadDetails) => void
+    onPayloadChange?:
+      ((payload: unknown, details: PayloadDetails) => void) | undefined
     /** Runs for every plain item, including items in submenus, with the item's value. Return a Promise to keep the item pending, and the menu open, until it settles. */
-    onAction?: (value: string, details: MenuActionDetails) => unknown
+    onAction?:
+      ((value: string, details: MenuActionDetails) => unknown) | undefined
     /** What screen readers hear once an item has been pending for a second. An empty string says nothing. */
-    pendingAnnouncement?: string
+    pendingAnnouncement?: string | undefined
     /** Runs when any checkbox item in the menu or its submenus toggles, with the item's value in `details.value`. */
-    onCheckedChange?: (
-      checked: boolean,
-      details: MenuCheckedChangeDetails
-    ) => void
+    onCheckedChange?:
+      | ((checked: boolean, details: MenuCheckedChangeDetails) => void)
+      | undefined
     /** Runs when any radio group in the menu or its submenus changes, with the group in `details.group`. */
-    onValueChange?: (value: string, details: MenuValueChangeDetails) => void
+    onValueChange?:
+      ((value: string, details: MenuValueChangeDetails) => void) | undefined
     /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back, the screen reader's escape or a swipe. Focus or the window leaving is refused without it. */
-    onDismissAttempt?: (
-      details: DismissAttemptDetails<MenuDismissReason>
-    ) => void
-    children?: Snippet
+    onDismissAttempt?:
+      ((details: DismissAttemptDetails<MenuDismissReason>) => void) | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const id = $props.id()

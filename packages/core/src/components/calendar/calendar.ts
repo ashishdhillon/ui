@@ -20,6 +20,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import {
   calendarApi,
@@ -116,106 +117,114 @@ type CalendarOptions = {
    * How many dates it selects: one, any number, or a range from a start to an end.
    * @defaultValue "single"
    */
-  mode?: CalendarMode
+  mode?: CalendarMode | Unset
   /** The selected value: an ISO date for `"single"`, a list for `"multiple"`, `[start, end]` for `"range"`, or `null`. Pass it to control the calendar. */
-  value?: CalendarValue
+  value?: CalendarValue | Unset
   /** The value it starts with, when uncontrolled. */
-  defaultValue?: CalendarValue
+  defaultValue?: CalendarValue | Unset
   /**
    * Runs when a date is pressed (`"item-press"`), with Enter or Space too, or
    * a controller sets the value (`"imperative"`). A range changes once both
    * ends are picked. `details.cancel()` keeps the value.
    */
-  onValueChange?: (
-    value: CalendarValue,
-    details: ChangeDetails<CalendarValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: CalendarValue,
+        details: ChangeDetails<CalendarValueChangeReason>
+      ) => void)
+    | Unset
   /** The first month shown, like `"2026-10"`. Pass it to control the calendar. */
-  month?: ISOMonth
+  month?: ISOMonth | Unset
   /** The first month it shows, when uncontrolled. Defaults to the selected date's month, else today's. */
-  defaultMonth?: ISOMonth
+  defaultMonth?: ISOMonth | Unset
   /** Runs when the months shown want to change: Previous or Next, a key moving focus to another month, a press on a day of another month, or a controller. */
-  onMonthChange?: (
-    month: ISOMonth,
-    details: ChangeDetails<CalendarMonthChangeReason>
-  ) => void
+  onMonthChange?:
+    | ((
+        month: ISOMonth,
+        details: ChangeDetails<CalendarMonthChangeReason>
+      ) => void)
+    | Unset
   /** The earliest date that can be picked. Keys stop there, and Previous stops at its month. */
-  min?: ISODate
+  min?: ISODate | Unset
   /** The latest date that can be picked. */
-  max?: ISODate
+  max?: ISODate | Unset
   /**
    * Dates that can't be picked, like booked days, as data: ISO dates,
    * `{ from, to }`, `{ weekday: [0, 6] }` for weekends, `{ before }`,
    * `{ after }`, or a function. They stay focusable, so keyboard users hear
    * them.
    */
-  unavailable?: DateMatchers
+  unavailable?: DateMatchers | Unset
   /** Whether nothing can be picked or focused. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Whether dates can be focused but not picked. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /**
    * Whether pressing the selected date again clears it, in `"single"` mode.
    * @defaultValue false
    */
-  deselectable?: boolean
+  deselectable?: boolean | Unset
   /** Runs before keys, a press or `focus()` move focus to another day. Canceling keeps focus where it was. */
-  onFocusedChange?: (
-    date: ISODate,
-    details: ChangeDetails<CalendarFocusedChangeReason>
-  ) => void
+  onFocusedChange?:
+    | ((
+        date: ISODate,
+        details: ChangeDetails<CalendarFocusedChangeReason>
+      ) => void)
+    | Unset
   /** Runs before a press starts a range, or ends it or Escape drops it, with `null`. Canceling keeps the start as it was. */
-  onAnchorChange?: (
-    anchor: ISODate | null,
-    details: ChangeDetails<CalendarAnchorChangeReason>
-  ) => void
+  onAnchorChange?:
+    | ((
+        anchor: ISODate | null,
+        details: ChangeDetails<CalendarAnchorChangeReason>
+      ) => void)
+    | Unset
   /**
    * How many months show side by side, each in its own grid.
    * @defaultValue 1
    */
-  months?: number
+  months?: number | Unset
   /**
    * Whether Previous, Next and keys turn one month, or all the months shown.
    * @defaultValue "month"
    */
-  pageBy?: "month" | "page"
+  pageBy?: "month" | "page" | Unset
   /** The language of the names and labels. Defaults to the page's `lang`, then the browser's. */
-  locale?: string
+  locale?: string | Unset
   /** The first day of the week, 0 for Sunday. Defaults to the locale's. */
-  weekStartsOn?: number
+  weekStartsOn?: number | Unset
   /**
    * How weekday headers are written: "S", "Sun", "Sunday", or "Su" with `two-letter`. Where two
    * letters would repeat, like when every short name starts the same, `two-letter` shows the short names.
    * @defaultValue "short"
    */
-  weekdayFormat?: "narrow" | "short" | "long" | "two-letter"
+  weekdayFormat?: "narrow" | "short" | "long" | "two-letter" | Unset
   /**
    * How month names are written, in the heading and the month select.
    * @defaultValue "long"
    */
-  monthFormat?: "narrow" | "short" | "long"
+  monthFormat?: "narrow" | "short" | "long" | Unset
   /**
    * Whether every month shows six weeks, so the calendar doesn't change height.
    * @defaultValue false
    */
-  fixedWeeks?: boolean
+  fixedWeeks?: boolean | Unset
   /**
    * Whether the days of the months before and after show at the edges.
    * @defaultValue true
    */
-  showOutsideDays?: boolean
+  showOutsideDays?: boolean | Unset
   /** Today's date, for `aria-current` and the starting month. Defaults to today in `timeZone`, read on the client. */
-  today?: ISODate
+  today?: ISODate | Unset
   /** The time zone that says what day today is, like `"America/New_York"`. Defaults to the browser's. */
-  timeZone?: string
+  timeZone?: string | Unset
   /** The fewest days a range can span, counting both ends. */
-  minDays?: number
+  minDays?: number | Unset
   /** The most days a range can span, counting both ends. */
-  maxDays?: number
+  maxDays?: number | Unset
   /** Whether a range may hold unavailable dates, like a stay over a booked night. */
-  allowUnavailable?: boolean
+  allowUnavailable?: boolean | Unset
   /** Drives it from anywhere. Create one with `createCalendarController()`. */
-  controller?: CalendarController
+  controller?: CalendarController | Unset
 } & PrimitiveOptions
 
 /**
@@ -365,7 +374,7 @@ type CalendarGridProps = {
    * Which of the months shown it is, from 0.
    * @defaultValue 0
    */
-  offset?: number
+  offset?: number | Unset
 }
 
 /**
@@ -388,7 +397,7 @@ type CalendarDayProps = {
    * The offset of the grid it's in, read from that grid, so you don't pass it.
    * @defaultValue 0
    */
-  offset?: number
+  offset?: number | Unset
 }
 
 /**

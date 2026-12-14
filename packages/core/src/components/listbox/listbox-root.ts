@@ -28,6 +28,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 
@@ -129,19 +130,21 @@ type ListboxSingleOptions<T, Multiple> = {
    * Whether several items can be selected. The value is then a list, Shift selects ranges, and Ctrl or ⌘ with A selects every item.
    * @defaultValue false
    */
-  multiple?: false
+  multiple?: false | Unset
   /** The selected value. Pass it to control the listbox. `null` selects nothing. */
-  value?: T | ItemsOf<T> | null
+  value?: T | ItemsOf<T> | null | Unset
   /** The value selected at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | ItemsOf<T> | null
+  defaultValue?: T | ItemsOf<T> | null | Unset
   // TypeScript infers `T` from both sides of the union, so a multiple one's
   // state setter would make `T` a list here. `NoInfer` leaves `T` to the
   // value, the items and the multiple side's callback.
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: NoInfer<T> | null,
-    details: ChangeDetails<ListboxValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: NoInfer<T> | null,
+        details: ChangeDetails<ListboxValueChangeReason>
+      ) => void)
+    | Unset
 } & (boolean extends Multiple
   ? never
   : [Multiple] extends [true]
@@ -153,14 +156,13 @@ type ListboxMultipleOptions<T, Multiple> = {
   /** Whether several items can be selected. The value is then a list, Shift selects ranges, and Ctrl or ⌘ with A selects every item. */
   multiple: true
   /** The selected values. Pass it to control the listbox. */
-  value?: T[]
+  value?: T[] | Unset
   /** The values selected at first, when uncontrolled. A form reset returns to them. */
-  defaultValue?: T[]
+  defaultValue?: T[] | Unset
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T[],
-    details: ChangeDetails<ListboxValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((value: T[], details: ChangeDetails<ListboxValueChangeReason>) => void)
+    | Unset
 } & (boolean extends Multiple ? never : unknown)
 
 // Only when `Multiple` is `boolean`, like `<Listbox<string, boolean>>`, so
@@ -171,16 +173,18 @@ type ListboxEitherOptions<T, Multiple> = {
    * Whether several items can be selected.
    * @defaultValue false
    */
-  multiple?: boolean
+  multiple?: boolean | Unset
   /** The selected value, or values with `multiple`. Pass it to control the listbox. */
-  value?: T | T[] | null
+  value?: T | T[] | null | Unset
   /** The value or values selected at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | T[] | null
+  defaultValue?: T | T[] | null | Unset
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: NoInfer<T> | NoInfer<T>[] | null,
-    details: ChangeDetails<ListboxValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: NoInfer<T> | NoInfer<T>[] | null,
+        details: ChangeDetails<ListboxValueChangeReason>
+      ) => void)
+    | Unset
 } & (boolean extends Multiple ? unknown : never)
 
 /**
@@ -192,52 +196,53 @@ type ListboxSharedOptions<T = string> = {
    * Whether the selection follows focus. `"automatic"`: arrow keys, Home, End and typing select the option they move to, and with `multiple` a press replaces the selection while Ctrl or ⌘ adds to it, like a native multiple select. `"manual"`: keys only move focus, and Space, Enter or a press selects, or toggles with `multiple`.
    * @defaultValue "automatic", or "manual" with `multiple`
    */
-  activation?: "automatic" | "manual"
+  activation?: "automatic" | "manual" | Unset
   /**
    * Whether pressing the selected item of a single listbox unselects it, so nothing is selected.
    * @defaultValue false
    */
-  deselectable?: boolean
+  deselectable?: boolean | Unset
   /**
    * Which arrow keys move between items. Horizontal lists use Left and Right, swapped in right-to-left text.
    * @defaultValue "vertical"
    */
-  orientation?: "horizontal" | "vertical"
+  orientation?: "horizontal" | "vertical" | Unset
   /**
    * Whether arrow keys wrap from the last item to the first. Shift with an arrow never wraps.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Keeps focus on the list itself, which points at the highlighted option with `aria-activedescendant`, instead of moving focus onto the options.
    * @defaultValue false
    */
-  virtualFocus?: boolean
+  virtualFocus?: boolean | Unset
   /**
    * Whether the list scrolls the option keys move to into view, and the selected option when it first shows. Turn it off when something else scrolls the list, like `bindScrollPicker`.
    * @defaultValue true
    */
-  keepInView?: boolean
+  keepInView?: boolean | Unset
   /** The items as data. Renders them for you, and lets typing find items a virtualized list hasn't rendered. */
-  items?: ListData<T>
+  items?: ListData<T> | Unset
   /** The string an item's value submits as and is identified by, for object values. Strings pass through, and objects use their `value` or `id`. */
-  itemToValue?: (value: T) => string
+  itemToValue?: ((value: T) => string) | Unset
   /** Whether an item's value is the selected value, for object values that aren't the same object. */
-  isItemEqualToValue?: (itemValue: T, value: T) => boolean
+  isItemEqualToValue?: ((itemValue: T, value: T) => boolean) | Unset
   /** Runs when focus moves to another item, with its index among the items, so a virtualized list can scroll to it. */
-  onHighlight?: (value: T | null, details: ListHighlightDetails) => void
+  onHighlight?:
+    ((value: T | null, details: ListHighlightDetails) => void) | Unset
   /** Disables the listbox like a native control: its items can't be focused or chosen, and the value isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the listbox focusable and its value submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until a value is selected, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. Without one, the listbox submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the listbox isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Reads and sets the listbox from anywhere. Create one with `createListboxController()`. */
-  controller?: ListboxController<any, any>
+  controller?: ListboxController<any, any> | Unset
 } & PrimitiveOptions
 
 /**
@@ -248,11 +253,11 @@ type ListboxItemProps<T = string> = {
   /** What the value becomes when the item is chosen. A string, or any value with `itemToValue`. */
   value: T
   /** The text typing finds, when the content isn't plain text. Not the accessible name: use `aria-label` for that. */
-  label?: string
+  label?: string | Unset
   /** Keeps the item from being chosen. Arrow keys, typing and ranges skip it. Sets `data-disabled` and `aria-disabled`. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`. */
-  index?: number
+  index?: number | Unset
 }
 
 /**
@@ -264,7 +269,7 @@ type ListboxItemIndicatorProps = {
    * Whether the indicator stays in the page while its item isn't selected, so it can be styled or animated in both states.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**

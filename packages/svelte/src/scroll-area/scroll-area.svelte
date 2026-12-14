@@ -27,15 +27,15 @@ Groups the parts. The scrollbars are placed against it.
     ...rest
   }: PartProps<"div", ScrollAreaState> & {
     /** When the scrollbars show: "auto" whenever the content overflows, "always", "scroll" while scrolling, and "hover" while scrolling or hovered. */
-    type?: ScrollAreaType
+    type?: ScrollAreaType | undefined
     /** How long scrollbars stay after they stop being needed, in ms, with "scroll" and "hover". */
-    scrollHideDelay?: number
+    scrollHideDelay?: number | undefined
     /** Keeps the end in view while the content grows, like a chat or streamed output. */
-    stickToEnd?: boolean
+    stickToEnd?: boolean | undefined
     /** Drives it from anywhere. Create one with `createScrollAreaController()`. */
-    controller?: ScrollAreaController
+    controller?: ScrollAreaController | undefined
     /** Logs state changes. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

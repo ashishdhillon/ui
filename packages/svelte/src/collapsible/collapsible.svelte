@@ -33,19 +33,19 @@ A panel of content that a button shows and hides. Put its trigger and panel insi
     ...rest
   }: PartProps<"div", CollapsibleState> & {
     /** Whether the panel is open. Bind it with `bind:open` to control the collapsible. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the panel is open at first, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** Stops the trigger from opening or closing the panel. The trigger stays focusable. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Opens and closes the panel from anywhere. Create one with `createCollapsibleController()`. */
-    controller?: CollapsibleController
+    controller?: CollapsibleController | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when the panel wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: Details) => void
+    onOpenChange?: ((open: boolean, details: Details) => void) | undefined
     /** Runs once the panel has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
   } = $props()
 
   const id = $props.id()

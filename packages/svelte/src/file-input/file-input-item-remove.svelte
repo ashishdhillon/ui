@@ -20,7 +20,7 @@ Removes its item's file, or the `file` it's given. It's named "Remove
     ...rest
   }: PartProps<"button", FileInputItemRemoveState> & {
     /** The file to remove, outside an item. */
-    file?: File
+    file?: File | undefined
   } = $props()
 
   const fileOf = useItemFile("FileInputItemRemove", () => file)

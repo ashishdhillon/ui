@@ -46,37 +46,39 @@ Picks one value, or several with `multiple`, from a list in a popup.
         /** Whether several items can be selected. The value is then a list. */
         multiple: Multiple
         /** The selected values. Bind it with `bind:value` to control the select. */
-        value?: T[]
+        value?: T[] | undefined
         /** The values selected at first, when uncontrolled. A form reset returns to them. */
-        defaultValue?: T[]
+        defaultValue?: T[] | undefined
         /** Runs when a user, a form reset or a controller wants to change the value. `details.cancel()` stops it. */
-        onValueChange?: (value: T[], details: ValueDetails) => void
+        onValueChange?:
+          ((value: T[], details: ValueDetails) => void) | undefined
       } & ([Multiple] extends [true] ? unknown : never))
     | ({
         /** Whether several items can be selected. */
-        multiple?: Multiple
+        multiple?: Multiple | undefined
         /** The selected value. Bind it with `bind:value` to control the select. `null` selects nothing. */
-        value?: T | null
+        value?: T | null | undefined
         /** The value selected at first, when uncontrolled. A form reset returns to it. */
-        defaultValue?: T | null
+        defaultValue?: T | null | undefined
         /** Runs when a user, a form reset or a controller wants to change the value. `details.cancel()` stops it. */
-        onValueChange?: (
-          value: NoInfer<T> | null,
-          details: ValueDetails
-        ) => void
+        onValueChange?:
+          | ((value: NoInfer<T> | null, details: ValueDetails) => void)
+          | undefined
       } & ([Multiple] extends [false | undefined] ? unknown : never))
     | ({
         /** Whether several items can be selected. */
-        multiple?: Multiple
+        multiple?: Multiple | undefined
         /** The selected value, or values with `multiple`. Bind it with `bind:value` to control the select. */
-        value?: T | T[] | null
+        value?: T | T[] | null | undefined
         /** The value or values selected at first, when uncontrolled. A form reset returns to it. */
-        defaultValue?: T | T[] | null
+        defaultValue?: T | T[] | null | undefined
         /** Runs when a user, a form reset or a controller wants to change the value. `details.cancel()` stops it. */
-        onValueChange?: (
-          value: NoInfer<T> | NoInfer<T>[] | null,
-          details: ValueDetails
-        ) => void
+        onValueChange?:
+          | ((
+              value: NoInfer<T> | NoInfer<T>[] | null,
+              details: ValueDetails
+            ) => void)
+          | undefined
       } & (boolean extends Multiple ? unknown : never))
 
   let {
@@ -93,74 +95,76 @@ Picks one value, or several with `multiple`, from a list in a popup.
     ...options
   }: {
     /** Whether the list is open. Bind it with `bind:open` to control it. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the list starts open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** The items as data. Renders them for you. */
-    items?: ListData<T>
+    items?: ListData<T> | undefined
     /** What the list shows while the search is empty, like recent choices. */
-    emptyItems?: ListData<T>
+    emptyItems?: ListData<T> | undefined
     /** The search text. Bind it with `bind:query` to control it. */
-    query?: string
+    query?: string | undefined
     /** The search text at first, when uncontrolled. */
-    defaultQuery?: string
+    defaultQuery?: string | undefined
     /** How the search matches items. */
-    filter?: ListFilter<T>
+    filter?: ListFilter<T> | undefined
     /** Whether items are loading, for async options. */
-    status?: AsyncOptionsStatus
+    status?: AsyncOptionsStatus | undefined
     /** What screen readers hear when the results change. */
-    announcement?: (change: ListAnnouncement) => string | null | undefined
+    announcement?:
+      ((change: ListAnnouncement) => string | null | undefined) | undefined
     /** What the trigger shows while nothing is selected. */
-    placeholder?: string
+    placeholder?: string | undefined
     /** The string an item's value submits as and is identified by, for object values. */
-    itemToValue?: (value: T) => string
+    itemToValue?: ((value: T) => string) | undefined
     /** The label of a value whose item isn't rendered. */
-    itemToLabel?: (value: T) => string
+    itemToLabel?: ((value: T) => string) | undefined
     /** Whether an item's value is the selected value, for object values that aren't the same object. */
-    isItemEqualToValue?: (itemValue: T, value: T) => boolean
+    isItemEqualToValue?: ((itemValue: T, value: T) => boolean) | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Keeps focus on the trigger while the list is open, which points at the highlighted item. */
-    virtualFocus?: boolean
+    virtualFocus?: boolean | undefined
     /** Whether the page behind the list is inert, or only shielded from the pointer. */
-    modal?: boolean | "pointer"
+    modal?: boolean | "pointer" | undefined
     /** How the list presents: a popover, a sheet, or `"auto"` for a sheet on small touch screens. */
-    presentation?: "auto" | "popover" | "sheet"
+    presentation?: "auto" | "popover" | "sheet" | undefined
     /** Disables the select like a native control. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the select focusable and its value submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until a value is selected. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the value submits under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when the select isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** The browser's autofill hint. */
-    autoComplete?: string
+    autoComplete?: string | undefined
     /** Reads and sets the select from anywhere, and connects triggers outside it. Create one with `createSelectController()`. */
-    controller?: SelectController<any, any>
+    controller?: SelectController<any, any> | undefined
     /** Whether Escape, an outside press, focus or the window leaving, Android's back gesture, the screen reader's escape gesture and a swipe on a sheet can close the list. The trigger, items and the controller always can. */
-    dismissible?: boolean
+    dismissible?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the list into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the list wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the list has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when the highlight moves to another item. */
-    onHighlight?: (value: T | null, details: ListHighlightDetails) => void
+    onHighlight?:
+      ((value: T | null, details: ListHighlightDetails) => void) | undefined
     /** Runs when the search text wants to change. `details.cancel()` stops it. */
-    onQueryChange?: (query: string, details: QueryDetails) => void
+    onQueryChange?: ((query: string, details: QueryDetails) => void) | undefined
     /** Runs when the list is scrolled near its end, for async options. */
-    onLoadMore?: () => void
+    onLoadMore?: (() => void) | undefined
     /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back, the screen reader's escape or a swipe. Focus or the window leaving is refused without it. */
-    onDismissAttempt?: (
-      details: DismissAttemptDetails<SelectDismissReason>
-    ) => void
-    children?: Snippet
+    onDismissAttempt?:
+      | ((details: DismissAttemptDetails<SelectDismissReason>) => void)
+      | undefined
+    children?: Snippet | undefined
   } & SelectValueProps<T, Multiple> = $props()
 
   const id = $props.id()

@@ -43,13 +43,14 @@ A control that turns a setting on or off, with the hidden native input that take
   }: PartProps<"button", SwitchState> &
     ToggleProps & {
       /** Whether it's on. Bind it with `bind:checked` to control the switch. */
-      checked?: boolean
+      checked?: boolean | undefined
       /** Whether it's on at first, when uncontrolled. A form reset returns to it. */
-      defaultChecked?: boolean
+      defaultChecked?: boolean | undefined
       /** Toggles it from anywhere. Create one with `createSwitchController()`. */
-      controller?: SwitchController
+      controller?: SwitchController | undefined
       /** Runs when a user or a form reset wants to change it. `details.cancel()` stops it. */
-      onCheckedChange?: (checked: boolean, details: Details) => void
+      onCheckedChange?:
+        ((checked: boolean, details: Details) => void) | undefined
     } = $props()
 
   const id = $props.id()

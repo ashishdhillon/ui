@@ -1119,8 +1119,9 @@ type PartProps<Tag extends keyof JSX.IntrinsicElements, State = {}> = Omit<
     | JSX.CSSProperties
     | string
     | ((state: State) => JSX.CSSProperties | string | undefined)
+    | undefined
   /** Renders your own element: a function of the props to spread and the part's state. */
-  render?: RenderProp<State>
+  render?: RenderProp<State> | undefined
   /** Content, or a function of the part's state that returns it. */
   children?: JSX.Element | ((state: State) => JSX.Element)
 }

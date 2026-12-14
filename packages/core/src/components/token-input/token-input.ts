@@ -14,6 +14,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import type { UndoStackOptions } from "../../foundation/kernel/undo-stack"
 import type {
@@ -162,59 +163,59 @@ type TokenInputController = ReturnType<typeof createTokenInputController>
  */
 type TokenInputOptions = {
   /** The value. Pass it to control the input. */
-  value?: TokenInputValue
+  value?: TokenInputValue | Unset
   /** The value at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: TokenInputValue
+  defaultValue?: TokenInputValue | Unset
   /** Runs when typing, pasting, a menu, undo or a controller wants to change the value. `details.reason` says why, `details.removed` lists removed tokens, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: TokenInputValue,
-    details: TokenInputValueChangeDetails
-  ) => void
+  onValueChange?:
+    | ((value: TokenInputValue, details: TokenInputValueChangeDetails) => void)
+    | Unset
   /**
    * Runs on the submit shortcut, unless an input method is composing or a trigger menu is open. Without it, the shortcut submits the form the input is in. With neither, the key is left alone, so Enter starts a new line.
    */
-  onSubmit?: (value: TokenInputValue, details: TokenInputSubmitDetails) => void
+  onSubmit?:
+    ((value: TokenInputValue, details: TokenInputSubmitDetails) => void) | Unset
   /**
    * Which keys submit: `"enter"`, with Shift+Enter for a new line, or `"mod+enter"`, with Enter for a new line, which many Japanese and Chinese writers prefer.
    * @defaultValue "enter"
    */
-  submitShortcut?: "enter" | "mod+enter"
+  submitShortcut?: "enter" | "mod+enter" | Unset
   /**
    * How Backspace and Delete treat a token next to the caret. `"whole"` removes it in one press,
    * `"select"` selects it first and removes it on the second, and `"revert"` turns it back into its
    * text, so a trigger menu opens on it again.
    * @defaultValue "whole"
    */
-  tokenDeletion?: TokenDeletion
+  tokenDeletion?: TokenDeletion | Unset
   /**
    * What copying writes as plain text: `"codec"` keeps tokens through any app that pastes text, `"label"` writes what people read.
    * @defaultValue "codec"
    */
-  copy?: "codec" | "label"
+  copy?: "codec" | "label" | Unset
   /**
    * How tokens become text and back, for the clipboard and forms.
    * @defaultValue `[@label](type:value)`
    */
-  codec?: TokenCodec
+  codec?: TokenCodec | Unset
   /**
    * What a token says to screen readers besides its label, like its kind and status.
    * @defaultValue the type, and "loading" while pending
    */
-  getTokenDescription?: (token: Token) => string
+  getTokenDescription?: ((token: Token) => string) | Unset
   /** Undo history: how many steps it keeps, and how long a typing pause starts a new step. */
-  history?: UndoStackOptions
+  history?: UndoStackOptions | Unset
   /** Disables the input: it can't be focused or changed, and isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the input focusable and submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission while the input is empty. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the codec text submits under. Without one, the input submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the input isn't inside it. */
-  form?: string
+  form?: string | Unset
   /** Reads, edits and focuses the input from anywhere. Create one with `createTokenInputController()`. */
-  controller?: TokenInputController
+  controller?: TokenInputController | Unset
 } & PrimitiveOptions
 
 /**
@@ -256,7 +257,7 @@ type TokenInputTokenState = {
  */
 type TokenInputEditorProps = {
   /** Text shown while the input is empty, through `aria-placeholder`. Show it with `data-empty:before:content-[attr(aria-placeholder)]`. */
-  placeholder?: string
+  placeholder?: string | Unset
 }
 
 /**

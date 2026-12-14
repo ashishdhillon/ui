@@ -49,11 +49,12 @@ text. Its text is its content, so it takes no children.
        * Grows and shrinks with the text. Bound it with CSS `min-height` and
        * `max-height`; past the maximum, it scrolls.
        */
-      autoResize?: boolean
+      autoResize?: boolean | undefined
       /** Which keys submit: `"enter"`, with Shift+Enter for a new line, or `"mod+enter"`, with Enter for a new line. */
-      submitShortcut?: "enter" | "mod+enter"
+      submitShortcut?: "enter" | "mod+enter" | undefined
       /** Runs on the submit shortcut. Without it, the shortcut submits the form the textarea is in. */
-      onSubmit?: (value: string, details: TextareaSubmitDetails) => void
+      onSubmit?:
+        ((value: string, details: TextareaSubmitDetails) => void) | undefined
     } = $props()
 
   const id = $props.id()

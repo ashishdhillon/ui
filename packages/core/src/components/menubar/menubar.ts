@@ -20,6 +20,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -65,19 +66,19 @@ type MenubarOptions = {
    * vertical menubar opens its menus to the side.
    * @defaultValue "horizontal"
    */
-  orientation?: MenubarOrientation
+  orientation?: MenubarOrientation | Unset
   /**
    * Whether arrow keys wrap from the last menu to the first, between triggers
    * and between open menus.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Stops every menu from opening. Triggers stay focusable with
    * `aria-disabled`, so the menubar keeps its tab stop and stays discoverable.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * The `modal` setting of every menu in the menubar that doesn't set its own.
    * `"pointer"`: an outside press only closes the open menu. `true`: also locks
@@ -85,9 +86,9 @@ type MenubarOptions = {
    * `false`: outside presses reach what they hit.
    * @defaultValue "pointer"
    */
-  modal?: boolean | "pointer"
+  modal?: boolean | "pointer" | Unset
   /** Opens, closes and focuses the menubar from anywhere. Create one with `createMenubarController()`. */
-  controller?: MenubarController
+  controller?: MenubarController | Unset
 } & PrimitiveOptions
 
 /**

@@ -24,9 +24,9 @@ type OverlayHostProps = {
    * The registry it renders.
    * @defaultValue the shared `overlays`, which `toast()` and `confirm()` open into
    */
-  overlays?: Overlays
+  overlays?: Overlays | undefined
   /** Props for the toast regions it renders, like `side`, `class` and `children`. */
-  toast?: Omit<ToastRegionProps, "toaster">
+  toast?: Omit<ToastRegionProps, "toaster"> | undefined
 }
 
 /**

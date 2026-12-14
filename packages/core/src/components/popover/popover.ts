@@ -44,6 +44,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import {
   bindPartShortcut,
@@ -150,55 +151,56 @@ type PopoverFinalFocus = PopupFocusTarget
  */
 type PopoverOptions = PortalProps & {
   /** Whether the popover is open. Pass it to control the popover. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the popover starts open, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the popover wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<PopoverOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((open: boolean, details: ChangeDetails<PopoverOpenChangeReason>) => void)
+    | Unset
   /** Runs once the popover has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Runs when the payload the content shows changes: a trigger with another payload opens the
    * popover, or takes the open popover over, which fires no `onOpenChange`, and so does a
    * controller's `open({ payload })` on the open popover. `details.cancel()` keeps the previous payload.
    */
-  onPayloadChange?: (
-    payload: unknown,
-    details: ChangeDetails<PopoverPayloadChangeReason>
-  ) => void
+  onPayloadChange?:
+    | ((
+        payload: unknown,
+        details: ChangeDetails<PopoverPayloadChangeReason>
+      ) => void)
+    | Unset
   /**
    * `false`: the rest of the page stays usable, and focus leaving the popover closes it. `true`: also traps focus, locks scroll and makes the rest of the page inert, and an outside press only closes the popover. `"trap-focus"`: traps focus but leaves the page scrollable and clickable.
    * @defaultValue false, or true while it presents as a sheet
    */
-  modal?: Extract<Modal, boolean | "trap-focus">
+  modal?: Extract<Modal, boolean | "trap-focus"> | Unset
   /**
    * Whether resting the pointer on the trigger opens the popover. Pressing the trigger still opens it, so keyboard and touch users can too.
    * @defaultValue false
    */
-  openOnHover?: boolean
+  openOnHover?: boolean | Unset
   /**
    * Milliseconds the pointer rests on the trigger before the popover opens, with `openOnHover`.
    * @defaultValue 300
    */
-  delay?: number
+  delay?: number | Unset
   /**
    * Milliseconds before the popover closes once the pointer leaves it and its trigger, with `openOnHover`.
    * @defaultValue 0
    */
-  closeDelay?: number
+  closeDelay?: number | Unset
   /**
    * How the popover presents. `"sheet"` slides it up from the bottom of the screen, where it can be swiped away, and `"auto"` does that on small touch screens. Decided each time it opens; the server renders `"popover"` for `"auto"`.
    * @defaultValue "popover"
    */
-  presentation?: PresentationSetting<"popover">
+  presentation?: PresentationSetting<"popover"> | Unset
   /** Opens, closes and inspects the popover from anywhere, and connects triggers outside it. Create one with `createPopoverController()`. */
-  controller?: PopoverController<any>
+  controller?: PopoverController<any> | Unset
 } & DismissOptions<PopoverOpenChangeReason> &
   PrimitiveOptions
 
@@ -207,16 +209,16 @@ type TriggerProps = {
    * Stops the trigger from opening the popover. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.
    * @defaultValue false
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /** Data for the content to render when this trigger opens the popover, like the row it belongs to. */
   payload?: unknown
   /** A keyboard shortcut that presses the trigger, like `"mod+i"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`. */
-  shortcut?: string
+  shortcut?: string | Unset
 }
 
 type ContentProps = PositionProps &
@@ -235,37 +237,37 @@ type ContentProps = PositionProps &
      * Gap between the trigger and the popover, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the trigger, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
      * @defaultValue "auto"
      */
-    initialFocus?: PopoverInitialFocus
+    initialFocus?: PopoverInitialFocus | Unset
     /**
      * Where focus goes when the popover closes while focus is inside it.
      * @defaultValue "trigger"
      */
-    finalFocus?: PopoverFinalFocus
+    finalFocus?: PopoverFinalFocus | Unset
     /**
      * Whether the popover stays in the page, hidden, while closed. Its content keeps its state between opens.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
     /**
      * Renders the popover where it is in the page instead of above it, inside its parent's layout and stacking, and leaves placing it to your CSS: `side`, `align` and the offsets don't apply.
      * @defaultValue false
      */
-    inline?: boolean
+    inline?: boolean | Unset
   }
 
 type ShortcutProps = {
   /** The keys to show. Inside a trigger, its `shortcut`. */
-  shortcut?: string
+  shortcut?: string | Unset
 }
 
 /**
@@ -274,7 +276,7 @@ type ShortcutProps = {
  */
 type PopoverTriggerProps = TriggerProps & {
   /** Connects a trigger outside the popover, like one per table row, to the popover with this controller. */
-  controller?: PopoverController<any>
+  controller?: PopoverController<any> | Unset
 }
 /**
  * The props the `content` slot of `popover` takes.

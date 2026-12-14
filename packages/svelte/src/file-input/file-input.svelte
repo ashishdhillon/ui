@@ -54,46 +54,47 @@ the picker and that a form submits.
     ...rest
   }: PartProps<"div", FileInputState> & {
     /** The files. Bind them with `bind:value`, or pass them to control the file input. */
-    value?: File[]
+    value?: File[] | undefined
     /** The files at first, when uncontrolled. A form reset returns to them. */
-    defaultValue?: File[]
+    defaultValue?: File[] | undefined
     /** Which files it takes, like the native attribute: MIME types, extensions, or both, as a string or a list. */
-    accept?: FileInputOptions["accept"]
+    accept?: FileInputOptions["accept"] | undefined
     /** Holds more than one file. New files join the ones it has, up to `maxFiles` in all. Without it, a new file replaces the one it has. */
-    multiple?: boolean
+    multiple?: boolean | undefined
     /** Picks a whole folder, with every file inside it. Turns on `multiple`. */
-    directory?: boolean
+    directory?: boolean | undefined
     /** Opens the camera on phones instead of the files: `"user"` for the front camera, `"environment"` for the back one, or `true` for the default one. */
-    capture?: FileInputOptions["capture"]
+    capture?: FileInputOptions["capture"] | undefined
     /** How many files it holds at most. */
-    maxFiles?: number
+    maxFiles?: number | undefined
     /** The largest file it takes, in bytes. */
-    maxSize?: number
+    maxSize?: number | undefined
     /** The smallest file it takes, in bytes. */
-    minSize?: number
+    minSize?: number | undefined
     /** Your own check of each file. Return a reason, or a list of them, to reject it. */
-    validate?: FileInputOptions["validate"]
+    validate?: FileInputOptions["validate"] | undefined
     /** The name the files submit under. Without one, nothing is submitted. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when it isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Blocks form submission until it holds a file, with the browser's own message. */
-    required?: boolean
+    required?: boolean | undefined
     /** Disables it like a native control: the trigger can't be focused or used, drops and pastes are ignored, and nothing is submitted. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** What screen readers hear after a change. Return null for nothing. */
-    announcement?: (change: FileInputChange) => string | null | undefined
+    announcement?:
+      ((change: FileInputChange) => string | null | undefined) | undefined
     /** Adds and removes files from anywhere, and connects triggers outside the file input. Create one with `createFileInputController()`. */
-    controller?: FileInputController
+    controller?: FileInputController | undefined
     /** Logs every change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when files are added or removed, with what changed in the details. `details.cancel()` stops it. */
-    onValueChange?: (
-      value: File[],
-      details: FileInputValueChangeDetails
-    ) => void
+    onValueChange?:
+      | ((value: File[], details: FileInputValueChangeDetails) => void)
+      | undefined
     /** Runs when files fail the checks, after `onValueChange`, with every reason each failed, even when none were accepted. */
-    onReject?: (rejected: FileRejection[], details: RejectDetails) => void
+    onReject?:
+      ((rejected: FileRejection[], details: RejectDetails) => void) | undefined
   } = $props()
 
   const id = $props.id()

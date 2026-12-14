@@ -7,6 +7,7 @@ import type {
   Named,
   Part,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { mainAxis, type ScrollAreaType } from "./scroll-area-model"
 import {
@@ -56,21 +57,21 @@ type ScrollAreaOptions = {
    * `data-visible` while it should show; style that.
    * @defaultValue "hover"
    */
-  type?: ScrollAreaType
+  type?: ScrollAreaType | Unset
   /**
    * How long scrollbars stay after they stop being needed, in ms, with "scroll" and "hover".
    * @defaultValue 600
    */
-  scrollHideDelay?: number
+  scrollHideDelay?: number | Unset
   /**
    * Keeps the end in view while the content grows, like a chat or streamed
    * output: it starts at the bottom and stays there. Scrolling toward the top
    * lets go, and scrolling back to the bottom sticks again.
    * @defaultValue false
    */
-  stickToEnd?: boolean
+  stickToEnd?: boolean | Unset
   /** Drives it from anywhere. Create one with `createScrollAreaController()`. */
-  controller?: ScrollAreaController
+  controller?: ScrollAreaController | Unset
 } & PrimitiveOptions
 
 /**
@@ -82,7 +83,7 @@ type ScrollAreaScrollbarProps = {
    * The axis the scrollbar scrolls.
    * @defaultValue "vertical"
    */
-  orientation?: "vertical" | "horizontal"
+  orientation?: "vertical" | "horizontal" | Unset
 }
 
 /**

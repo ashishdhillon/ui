@@ -94,10 +94,9 @@ type ToastRegionProps = Omit<
      * each toast renders its title, description, action and cancel button.
      * Both arguments are live: reading a key in JSX follows the toast's updates.
      */
-    children?: (
-      toast: ToastData<Content>,
-      item: ToastItem<Content>
-    ) => JSX.Element
+    children?:
+      | ((toast: ToastData<Content>, item: ToastItem<Content>) => JSX.Element)
+      | undefined
     /** Where the region renders. Without top layer support, the body. */
     container?: PopupContainer
   }

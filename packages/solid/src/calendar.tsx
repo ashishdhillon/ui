@@ -267,7 +267,7 @@ function CalendarNext(props: StepProps) {
  * @stable
  */
 function CalendarGrid(
-  props: PartProps<"table", CalendarGridState> & { offset?: number }
+  props: PartProps<"table", CalendarGridState> & { offset?: number | undefined }
 ) {
   const calendar = useCalendar("CalendarGrid")
   const part = () => ({
@@ -314,7 +314,7 @@ function CalendarGrid(
  */
 function CalendarWeekdays(
   props: Omit<JSX.IntrinsicElements["thead"], "children"> & {
-    children?: (index: number) => JSX.Element
+    children?: ((index: number) => JSX.Element) | undefined
   }
 ) {
   const calendar = useCalendar("CalendarWeekdays")
@@ -366,7 +366,7 @@ function CalendarWeekday(
  */
 function CalendarWeeks(
   props: Omit<JSX.IntrinsicElements["tbody"], "children"> & {
-    children?: (cell: CalendarGridCell) => JSX.Element
+    children?: ((cell: CalendarGridCell) => JSX.Element) | undefined
   }
 ) {
   const calendar = useCalendar("CalendarWeeks")

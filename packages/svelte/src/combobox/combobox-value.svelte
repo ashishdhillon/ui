@@ -21,7 +21,7 @@ state. Without children, it shows the label. Renders no element.
     children,
   }: ComboboxValueProps & {
     /** Content. Receives the value's state: `value`, `labels` and `label`. */
-    children?: Snippet<[ComboboxValueState]>
+    children?: Snippet<[ComboboxValueState]> | undefined
   } = $props()
 
   const owner = useHandle(combobox)

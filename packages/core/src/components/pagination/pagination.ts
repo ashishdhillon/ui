@@ -14,6 +14,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { createChange } from "../../foundation/kernel/input-source"
 import { elements } from "../../foundation/kernel/elements"
@@ -72,52 +73,54 @@ type PaginationController = ReturnType<typeof createPaginationController>
  */
 type PaginationOptions = {
   /** The current page, from 1. Pass it to control the pagination. */
-  page?: number
+  page?: number | Unset
   /**
    * The page it starts on, when uncontrolled.
    * @defaultValue 1
    */
-  defaultPage?: number
+  defaultPage?: number | Unset
   /**
    * Runs when the page wants to change: a page link (`"item-press"`), the
    * Previous, Next, First or Last part, or a controller (`"imperative"`).
    * `details.cancel()` keeps the page, and stops a link from navigating.
    */
-  onPageChange?: (
-    page: number,
-    details: ChangeDetails<PaginationPageChangeReason>
-  ) => void
+  onPageChange?:
+    | ((
+        page: number,
+        details: ChangeDetails<PaginationPageChangeReason>
+      ) => void)
+    | Unset
   /** How many pages there are. Or pass `total` and `pageSize`. */
-  pageCount?: number
+  pageCount?: number | Unset
   /** How many items there are, for `pageCount` from `pageSize`. */
-  total?: number
+  total?: number | Unset
   /**
    * How many items fit on a page, with `total`.
    * @defaultValue 10
    */
-  pageSize?: number
+  pageSize?: number | Unset
   /**
    * How many pages show on each side of the current one.
    * @defaultValue 1
    */
-  siblings?: number
+  siblings?: number | Unset
   /**
    * How many pages always show at each end.
    * @defaultValue 1
    */
-  boundaries?: number
+  boundaries?: number | Unset
   /**
    * The URL of a page. With it, parts are links: they navigate, open in a new
    * tab with a modifier key, and work before JavaScript loads. Without it, they're buttons.
    */
-  getHref?: (page: number) => string
+  getHref?: ((page: number) => string) | Unset
   /**
    * Whether every page and step does nothing, like a step at its end. A controller still pages it.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Pages it from anywhere. Create one with `createPaginationController()`. */
-  controller?: PaginationController
+  controller?: PaginationController | Unset
 } & PrimitiveOptions
 
 /**

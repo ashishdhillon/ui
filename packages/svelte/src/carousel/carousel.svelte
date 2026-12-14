@@ -50,41 +50,42 @@ A region of slides that scroll a page at a time. Name it with `aria-label`.
     ...rest
   }: PartProps<"div", CarouselState> & {
     /** The current page, from 1. Bind it with `bind:page` to control the carousel. */
-    page?: number
+    page?: number | undefined
     /** The page it starts on, from 1, when uncontrolled. */
-    defaultPage?: number
+    defaultPage?: number | undefined
     /** Whether it rotates through the pages on its own. Bind it with `bind:playing` to control rotation. */
-    playing?: boolean
+    playing?: boolean | undefined
     /** Whether it starts rotating, when uncontrolled. It doesn't when the user prefers reduced motion. */
-    defaultPlaying?: boolean
+    defaultPlaying?: boolean | undefined
     /** How long each page shows while rotating, in ms. */
-    interval?: number
+    interval?: number | undefined
     /** Which way the slides scroll, and which arrow keys page. */
-    orientation?: CarouselOrientation
+    orientation?: CarouselOrientation | undefined
     /** Where a page lines up in the viewport. */
-    align?: CarouselAlign
+    align?: CarouselAlign | undefined
     /** How many slides one page holds. `"auto"` fits as many as the viewport shows. */
-    slidesPerPage?: CarouselSlidesPerPage
+    slidesPerPage?: CarouselSlidesPerPage | undefined
     /** Whether the slides go round: Next on the last page goes to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Whether a fast swipe can pass over pages. */
-    skipSnaps?: boolean
+    skipSnaps?: boolean | undefined
     /** Whether swipes and drags coast to wherever they stop instead of a page. */
-    dragFree?: boolean
+    dragFree?: boolean | undefined
     /** Whether swiping, dragging and scrolling move the slides. */
-    drag?: boolean
+    drag?: boolean | undefined
     /** Whether it stops being a carousel for now, like at a breakpoint where the slides lay out as a grid. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Pages the carousel from anywhere, and connects parts outside it. Create one with `createCarouselController()`. */
-    controller?: CarouselController
+    controller?: CarouselController | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when the page wants to change. `details.reason` says why, and `details.cancel()` stays on the page. */
-    onPageChange?: (page: number, details: PageDetails) => void
+    onPageChange?: ((page: number, details: PageDetails) => void) | undefined
     /** Runs once the slides come to rest on a page, after a spring, a drag or a scroll. */
-    onPageChangeComplete?: (page: number) => void
+    onPageChangeComplete?: ((page: number) => void) | undefined
     /** Runs when rotation wants to start or stop. */
-    onPlayingChange?: (playing: boolean, details: PlayingDetails) => void
+    onPlayingChange?:
+      ((playing: boolean, details: PlayingDetails) => void) | undefined
   } = $props()
 
   const id = $props.id()

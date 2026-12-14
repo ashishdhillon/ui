@@ -7,7 +7,11 @@
 // line up items without one, and it can flip in right-to-left text.
 import { dev } from "#dev"
 import { checkName } from "#name-check"
-import type { BaseSlotProps, SlotDefinition } from "../kernel/primitive-types"
+import type {
+  BaseSlotProps,
+  SlotDefinition,
+  Unset,
+} from "../kernel/primitive-types"
 import type { Store } from "../kernel/store"
 import { writeStyle } from "../platform/style"
 
@@ -19,7 +23,7 @@ type ItemIconProps = {
    * clock or a check, stay as they are.
    * @defaultValue false
    */
-  mirror?: boolean
+  mirror?: boolean | Unset
 }
 
 /** What an icon part's render function receives. */
@@ -31,7 +35,7 @@ type ItemIconState = {
 type IconProps = ItemIconProps &
   BaseSlotProps & {
     /** @internal The key of the item the icon is in, for a list whose value shows it. */
-    item?: string
+    item?: string | Unset
   }
 
 // The element an icon decorates and the list that element is in, as CSS

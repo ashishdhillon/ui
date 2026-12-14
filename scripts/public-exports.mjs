@@ -38,6 +38,7 @@ function publicExports(root) {
     allowImportingTsExtensions: true,
     customConditions: ["development"],
     jsx: ts.JsxEmit.Preserve,
+    strictNullChecks: true,
     noEmit: true,
   })
   const checker = program.getTypeChecker()

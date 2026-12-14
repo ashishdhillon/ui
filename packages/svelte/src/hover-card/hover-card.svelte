@@ -36,28 +36,29 @@ A preview of what a link points to, shown when the pointer rests on the link or 
     children,
   }: {
     /** Whether the card is open. Bind it with `bind:open` to control the card. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the card starts open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** Milliseconds the pointer rests on the trigger, or keyboard focus stays on it, before the card opens. */
-    delay?: number
+    delay?: number | undefined
     /** Milliseconds before the card closes once the pointer leaves the trigger and the card. */
-    closeDelay?: number
+    closeDelay?: number | undefined
     /** Stops the card from opening. The trigger keeps working as a link. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Opens, closes and inspects the card from anywhere, and connects triggers outside it. Create one with `createHoverCardController()`. */
-    controller?: HoverCardController<any>
+    controller?: HoverCardController<any> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the popup into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the card wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the card has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when the payload the content shows changes. `details.cancel()` keeps the previous one. */
-    onPayloadChange?: (payload: unknown, details: PayloadDetails) => void
-    children?: Snippet
+    onPayloadChange?:
+      ((payload: unknown, details: PayloadDetails) => void) | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const id = $props.id()

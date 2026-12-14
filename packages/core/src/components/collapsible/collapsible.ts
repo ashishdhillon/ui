@@ -18,6 +18,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { direct } from "../../foundation/kernel/live"
 import { trackInput } from "../../foundation/kernel/modality"
@@ -74,26 +75,28 @@ type CollapsibleController = ReturnType<typeof createCollapsibleController>
  */
 type CollapsibleOptions = {
   /** Whether the panel is open. Pass it to control the collapsible. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the panel is open at first, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the panel wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<CollapsibleOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: ChangeDetails<CollapsibleOpenChangeReason>
+      ) => void)
+    | Unset
   /** Runs once the panel has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Stops the trigger from opening or closing the panel. The trigger stays focusable.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Opens and closes the panel from anywhere. Create one with `createCollapsibleController()`. */
-  controller?: CollapsibleController
+  controller?: CollapsibleController | Unset
 } & PrimitiveOptions
 
 /**
@@ -105,13 +108,13 @@ type CollapsiblePanelProps = {
    * Whether the panel stays in the page, hidden, while closed.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
   /**
    * Keeps the closed panel in the page as `hidden="until-found"`, so the
    * browser's find in page can match its text and open it.
    * @defaultValue false
    */
-  hiddenUntilFound?: boolean
+  hiddenUntilFound?: boolean | Unset
 }
 
 /**

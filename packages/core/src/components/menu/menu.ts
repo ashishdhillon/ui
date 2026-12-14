@@ -23,6 +23,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithFeatures,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
@@ -212,28 +213,29 @@ type MenuController<Payload = unknown, Result = string> = ReturnType<
  */
 type MenuOptions = PortalProps & {
   /** Whether the menu is open. Pass it to control the menu. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the menu starts open, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the menu wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<MenuOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((open: boolean, details: ChangeDetails<MenuOpenChangeReason>) => void)
+    | Unset
   /** Runs once the menu has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Runs when the payload the content shows changes: a trigger or context area with another payload
    * opens the menu, or takes the open menu over, which fires no `onOpenChange`, and so does a
    * controller's `open({ payload })` on the open menu. `details.cancel()` keeps the previous payload.
    */
-  onPayloadChange?: (
-    payload: unknown,
-    details: ChangeDetails<MenuPayloadChangeReason>
-  ) => void
+  onPayloadChange?:
+    | ((
+        payload: unknown,
+        details: ChangeDetails<MenuPayloadChangeReason>
+      ) => void)
+    | Unset
   /**
    * Runs for every plain item, including items in submenus, with the item's value. Return a Promise
    * to mark the item pending until it settles: it gets `data-pending`, `aria-busy` and
@@ -241,49 +243,48 @@ type MenuOptions = PortalProps & {
    * resolves, and a rejection keeps it open with the reason in the item's `error` state until the
    * next try.
    */
-  onAction?: (value: string, details: MenuActionDetails) => unknown
+  onAction?: ((value: string, details: MenuActionDetails) => unknown) | Unset
   /**
    * What screen readers hear once an item has been pending for a second, so a slow action doesn't
    * pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
   /** Runs when any checkbox item in the menu or its submenus toggles, with the item's value in `details.value`. Made for data menus. */
-  onCheckedChange?: (
-    checked: boolean,
-    details: MenuCheckedChangeDetails
-  ) => void
+  onCheckedChange?:
+    ((checked: boolean, details: MenuCheckedChangeDetails) => void) | Unset
   /** Runs when any radio group in the menu or its submenus changes, with the group in `details.group`. Made for data menus. */
-  onValueChange?: (value: string, details: MenuValueChangeDetails) => void
+  onValueChange?:
+    ((value: string, details: MenuValueChangeDetails) => void) | Unset
   /** The menu as data. Renders the content for you, unless you place a content part of your own, and runs the items' shortcuts. */
-  items?: MenuData
+  items?: MenuData | Unset
   /**
    * Whether a data menu runs its items' shortcuts while closed.
    * @defaultValue true
    */
-  itemShortcuts?: boolean
+  itemShortcuts?: boolean | Unset
   /**
    * Whether arrow keys wrap from the last item to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Milliseconds the pointer rests on a submenu trigger before its submenu opens.
    * @defaultValue 100
    */
-  delay?: number
+  delay?: number | Unset
   /**
    * How the menu presents. `"sheet"` slides it up from the bottom of the screen, where it can be swiped away and submenus open in its place, and `"auto"` does that on small touch screens. Decided each time it opens; the server renders `"popover"` for `"auto"`. A context menu and a menu in a menubar are always popovers.
    * @defaultValue "popover"
    */
-  presentation?: PresentationSetting<"popover">
+  presentation?: PresentationSetting<"popover"> | Unset
   /** Opens, closes and inspects the menu from anywhere, and connects triggers outside it. Create one with `createMenuController()`. */
-  controller?: MenuController<any>
+  controller?: MenuController<any> | Unset
   /**
    * `"pointer"`: an outside press only closes the menu. `true`: also locks scroll, traps focus and makes the rest of the page inert. `false`: outside presses reach what they hit.
    * @defaultValue "pointer", or true while it presents as a sheet
    */
-  modal?: Extract<Modal, boolean | "pointer">
+  modal?: Extract<Modal, boolean | "pointer"> | Unset
 } & DismissOptions<MenuOpenChangeReason> &
   PrimitiveOptions
 
@@ -293,7 +294,7 @@ type MenuOptions = PortalProps & {
  */
 type MenuTriggerProps = TriggerProps & {
   /** Connects a trigger outside the menu, like one per table row, to the menu with this controller. */
-  controller?: MenuController<any>
+  controller?: MenuController<any> | Unset
 }
 /**
  * The props the `context-trigger` slot of `menu` takes.
@@ -301,7 +302,7 @@ type MenuTriggerProps = TriggerProps & {
  */
 type MenuContextTriggerProps = ContextTriggerProps & {
   /** Connects an area outside the menu to the menu with this controller. */
-  controller?: MenuController<any>
+  controller?: MenuController<any> | Unset
 }
 /**
  * The props the `item` slot of `menu` takes.
@@ -326,7 +327,7 @@ type MenuRadioGroupProps<T extends string = string> = Omit<
    * group then keeps its choice by its place among the menu's groups. Give a group that's
    * shown only some of the time a name, so it keeps its own.
    */
-  name?: string
+  name?: string | Unset
 }
 /**
  * The props the `radio-item` slot of `menu` takes.

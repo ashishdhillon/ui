@@ -48,29 +48,29 @@ renders a <div> and closes with its parent.
     ...rest
   }: PartProps<"nav", NavigationMenuState> & {
     /** The open item's value. Bind it with `bind:value` to control the menu. `null` closes every panel. */
-    value?: T | null
+    value?: T | null | undefined
     /** The item open at first, when uncontrolled. */
-    defaultValue?: T | null
+    defaultValue?: T | null | undefined
     /** Milliseconds the pointer rests on a trigger before its panel opens. */
-    delay?: number
+    delay?: number | undefined
     /** Milliseconds before the open panel closes once the pointer leaves its trigger and the panel. */
-    closeDelay?: number
+    closeDelay?: number | undefined
     /** Whether resting the pointer on a trigger opens its panel. `false` makes a click-only menu. */
-    openOnHover?: boolean
+    openOnHover?: boolean | undefined
     /** Whether pressing a link closes the menu. A link's own `closeOnSelect` wins. */
-    closeOnSelect?: boolean
+    closeOnSelect?: boolean | undefined
     /** Which arrow keys move between the top-level items, and the side panels open on. */
-    orientation?: "horizontal" | "vertical"
+    orientation?: "horizontal" | "vertical" | undefined
     /** Opens and closes panels from anywhere. Create one with `createNavigationMenuController()`. */
-    controller?: NavigationMenuController<T>
+    controller?: NavigationMenuController<T> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the popups into this element instead of in place. */
     container?: PopupContainer
     /** Runs when an item wants to open or the open one to close. `details.reason` says why, and `details.cancel()` stops it. */
-    onValueChange?: (value: T | null, details: Details) => void
+    onValueChange?: ((value: T | null, details: Details) => void) | undefined
     /** Runs once the menu has finished opening or closing, after any animation. Switching items doesn't count. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
   } = $props()
 
   const id = $props.id()

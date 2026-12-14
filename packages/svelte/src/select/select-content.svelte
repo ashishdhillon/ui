@@ -44,7 +44,7 @@ The popup that holds the items, positioned against the trigger.
       /** Renders the list into this element instead of in place. */
       container?: PopupContainer
       /** @internal The content a data select renders itself, which doesn't count as the app's. */
-      fromRoot?: boolean
+      fromRoot?: boolean | undefined
     } = $props()
 
   const select = useHandle(selectPrimitive)

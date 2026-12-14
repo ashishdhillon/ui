@@ -12,6 +12,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { selects } from "../../foundation/kernel/selects"
 import type { ListHighlightDetails } from "../../foundation/lists/listbox"
@@ -169,53 +170,56 @@ type WaterfallOptions = {
    * Bars outside it shrink to its edges. Change it to zoom or pan.
    * @defaultValue From the earliest start to the latest end
    */
-  range?: [number, number]
+  range?: [number, number] | Unset
   /** The selected span's value. Pass it to control the selection. `null` selects nothing. */
-  value?: string | null
+  value?: string | null | Unset
   /** The span selected at first, when uncontrolled. */
-  defaultValue?: string | null
+  defaultValue?: string | null | Unset
   /** Runs when the selection wants to change. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: string | null,
-    details: ChangeDetails<WaterfallValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: string | null,
+        details: ChangeDetails<WaterfallValueChangeReason>
+      ) => void)
+    | Unset
   /** The expanded spans' values. Pass it to control which spans show their children. */
-  expanded?: string[]
+  expanded?: string[] | Unset
   /** The spans expanded at first, when uncontrolled. */
-  defaultExpanded?: string[]
+  defaultExpanded?: string[] | Unset
   /** Runs when spans want to expand or collapse. `details.reason` says why, and `details.cancel()` stops it. */
-  onExpandedChange?: (
-    expanded: string[],
-    details: ChangeDetails<WaterfallExpandedChangeReason>
-  ) => void
+  onExpandedChange?:
+    | ((
+        expanded: string[],
+        details: ChangeDetails<WaterfallExpandedChangeReason>
+      ) => void)
+    | Unset
   /**
    * Runs when the keyboard moves focus to a row, with its place among the
    * rows that show, from 0. A waterfall that renders only the rows in view
    * scrolls that row into view here, so it can take focus once it renders.
    */
-  onHighlight?: (value: string, details: ListHighlightDetails) => void
+  onHighlight?: ((value: string, details: ListHighlightDetails) => void) | Unset
   /**
    * How times read on the axis and to screen readers: `Intl.NumberFormat`
    * options for a number of milliseconds, or a function of it.
    * @defaultValue Milliseconds, seconds or minutes, whichever reads best
    */
-  format?: NumberFormat
+  format?: NumberFormat | Unset
   /**
    * The locale times are formatted in. Defaults to the page's `lang`, or the
    * browser's language without one, once the page is interactive. Server
    * markup uses English until then, so it never disagrees with the client.
    */
-  locale?: string
+  locale?: string | Unset
   /**
    * What screen readers hear for a span's bar. Set it in the page's language.
    * @defaultValue "Starts at 120 ms, lasts 340 ms"
    */
-  getBarLabel?: (
-    item: WaterfallDataItem,
-    details: WaterfallBarLabelDetails
-  ) => string
+  getBarLabel?:
+    | ((item: WaterfallDataItem, details: WaterfallBarLabelDetails) => string)
+    | Unset
   /** Drives the waterfall from anywhere. Create one with `createWaterfallController()`. */
-  controller?: WaterfallController
+  controller?: WaterfallController | Unset
 } & PrimitiveOptions
 
 /**
@@ -229,7 +233,7 @@ type WaterfallRowProps = {
 
 type RowPartProps = {
   /** @internal The value of the row the part is in. Parts read it from the row. */
-  value?: string
+  value?: string | Unset
 }
 
 /**
@@ -248,7 +252,7 @@ type WaterfallAxisProps = {
    * The most ticks the axis shows. Ticks fall on round times, so it may show fewer.
    * @defaultValue 6
    */
-  maxTicks?: number
+  maxTicks?: number | Unset
 }
 
 /**
@@ -534,7 +538,7 @@ const waterfallPrimitive = /* @__PURE__ */ definePrimitive({
     }),
 
     // A row can hold many cells, so each one is keyed by its own id.
-    cell: slot<RowPartProps & { id?: string }, WaterfallRowState>({
+    cell: slot<RowPartProps & { id?: string | Unset }, WaterfallRowState>({
       role: "gridcell",
       focus: "roving",
       props: { id: "id", value: { kind: "string", from: "row" } },

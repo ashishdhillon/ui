@@ -10,6 +10,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import { live } from "../../foundation/kernel/live"
@@ -167,123 +168,132 @@ type TreeController = ReturnType<typeof createTreeController>
  */
 type TreeOptions<Mode extends TreeMode = TreeMode> = {
   /** The items as data: each a `value`, a `label` and, for a branch, `children`. Renders them for you, and gives the tree its whole shape even where rows aren't rendered. */
-  items?: TreeItemData[]
+  items?: TreeItemData[] | Unset
   /** Items from file paths, like `["src/index.ts", "README.md"]`: each folder becomes a branch, folders first. A path ending in `/` is an empty folder. */
-  paths?: readonly string[]
+  paths?: readonly string[] | Unset
   /**
    * How many items can be selected.
    * @defaultValue "single"
    */
-  mode?: Mode
+  mode?: Mode | Unset
   /** The selected value. Pass it to control the selection. `null` selects nothing, and with `mode: "multiple"` it's a list. */
-  value?: TreeValue<Mode>
+  value?: TreeValue<Mode> | Unset
   /** The value selected at first, when uncontrolled. */
-  defaultValue?: TreeValue<Mode>
+  defaultValue?: TreeValue<Mode> | Unset
   /** Runs when the selection wants to change. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: TreeValue<Mode>,
-    details: ChangeDetails<TreeValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: TreeValue<Mode>,
+        details: ChangeDetails<TreeValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * Whether moving focus with the keyboard selects, with one item
    * selectable: `"automatic"` selects the focused item, `"manual"` waits for
    * Enter, Space or a press.
    * @defaultValue "manual"
    */
-  activation?: "automatic" | "manual"
+  activation?: "automatic" | "manual" | Unset
   /** The expanded branches' values. Pass it to control which branches are open. */
-  expanded?: string[]
+  expanded?: string[] | Unset
   /** The branches expanded at first, when uncontrolled. The ancestors of `current` are added. */
-  defaultExpanded?: string[]
+  defaultExpanded?: string[] | Unset
   /** Runs when branches want to expand or collapse. `details.reason` says why, and `details.cancel()` stops it. */
-  onExpandedChange?: (
-    expanded: string[],
-    details: ChangeDetails<TreeExpandedChangeReason>
-  ) => void
+  onExpandedChange?:
+    | ((
+        expanded: string[],
+        details: ChangeDetails<TreeExpandedChangeReason>
+      ) => void)
+    | Unset
   /**
    * Whether pressing a branch's row expands or collapses it. Its indicator always does.
    * @defaultValue true
    */
-  expandOnPress?: boolean
+  expandOnPress?: boolean | Unset
   /**
    * Gives every item a tri-state checkbox, kept apart from the selection.
    * Checking a branch checks everything in it, and a branch shows mixed while
    * only some of it is checked. Space checks the focused item.
    * @defaultValue false
    */
-  checkable?: boolean
+  checkable?: boolean | Unset
   /** The checked items' values, as `checkStrategy` reports them. Pass it to control the checkboxes. */
-  checked?: string[]
+  checked?: string[] | Unset
   /** The items checked at first, when uncontrolled. A branch stands for everything in it. */
-  defaultChecked?: string[]
+  defaultChecked?: string[] | Unset
   /** Runs when checkboxes want to change. `details.reason` says why, and `details.cancel()` stops it. */
-  onCheckedChange?: (
-    checked: string[],
-    details: ChangeDetails<TreeCheckedChangeReason>
-  ) => void
+  onCheckedChange?:
+    | ((
+        checked: string[],
+        details: ChangeDetails<TreeCheckedChangeReason>
+      ) => void)
+    | Unset
   /**
    * Which items the checked value lists: `"leaf"` the checked leaves,
    * `"trunk"` the outermost fully checked items, `"branch"` every fully
    * checked item, and `"independent"` each item on its own, with no cascading.
    * @defaultValue "leaf"
    */
-  checkStrategy?: TreeCheckStrategy
+  checkStrategy?: TreeCheckStrategy | Unset
   /** Runs when an item is pressed or Enter is pressed on it, apart from selecting it, like opening a file. Return a Promise to mark the item pending until it settles. */
-  onAction?: (value: string, details: TreeActionDetails) => unknown
+  onAction?: ((value: string, details: TreeActionDetails) => unknown) | Unset
   /**
    * What screen readers hear once an item's action has been pending for a second, so a slow action
    * doesn't pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
   /**
    * Loads a branch's children the first time it expands while it has none.
    * The branch shows `data-loading` and expands once the Promise resolves; a
    * rejection marks it `data-failed` and the next expand tries again. Expanding
    * it again while loading cancels through `signal`.
    */
-  loadChildren?: (
-    value: string,
-    details: { signal: AbortSignal }
-  ) => void | Promise<unknown>
+  loadChildren?:
+    | ((
+        value: string,
+        details: { signal: AbortSignal }
+      ) => void | Promise<unknown>)
+    | Unset
   /** The value of the item for the current page. It gets `aria-current="page"`, takes the tab stop first, and its ancestors expand, at first and whenever it changes. */
-  current?: string | null
+  current?: string | null | Unset
   /**
    * Runs when the keyboard moves focus to an item, with its row among the
    * items that show, from 0. A virtualized list scrolls that row into view
    * here, so an item it hasn't rendered can take focus once it does.
    */
-  onHighlight?: (value: string, details: ListHighlightDetails) => void
+  onHighlight?: ((value: string, details: ListHighlightDetails) => void) | Unset
   /**
    * Disables every item. Items stay focusable unless `focusableWhenDisabled` is false.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Whether disabled items take focus, so a screen reader still finds them.
    * @defaultValue true
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /**
    * Whether collapsed branches keep their groups in the page, hidden.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
   /**
    * Keeps collapsed groups in the page as `hidden="until-found"`, so the
    * browser's find in page can match their text and expand them.
    * @defaultValue false
    */
-  hiddenUntilFound?: boolean
+  hiddenUntilFound?: boolean | Unset
   /**
    * What screen readers hear when a branch expands, collapses, starts loading
    * or fails to load. Return null for nothing. Expanding and collapsing are
    * announced on Apple platforms only, where VoiceOver doesn't read the change.
    * @defaultValue "Expanded", "Collapsed", "Loading", or "Couldn't load src."
    */
-  announcement?: (change: TreeAnnouncement) => string | null | undefined
+  announcement?:
+    ((change: TreeAnnouncement) => string | null | undefined) | Unset
   /** Drives the tree from anywhere. Create one with `createTreeController()`. */
-  controller?: TreeController
+  controller?: TreeController | Unset
 } & PrimitiveOptions
 
 /**
@@ -294,25 +304,25 @@ type TreeItemProps = {
   /** Identifies the item, unique in the tree. Passed to `onAction`, and listed by the value, `expanded` and `checked`. */
   value: string
   /** @internal The value of the item it's nested in. Adapters pass it from the item around it. */
-  parent?: string | null
+  parent?: string | null | Unset
   /** Whether it's a branch. Adapters set it when it has a group; set it yourself for a branch whose children load later. */
-  branch?: boolean
+  branch?: boolean | Unset
   /** Stops it from being selected, checked, expanded or run. It stays focusable unless `focusableWhenDisabled` is false. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** The text typeahead matches, when its label isn't plain text. */
-  label?: string
+  label?: string | Unset
 }
 
 type ValueProps = {
   /** @internal The value of the item the part belongs to. Parts read it from the item. */
-  value?: string
+  value?: string | Unset
 }
 
 type GroupProps = ValueProps & {
   /** Whether the group stays in the page, hidden, while collapsed. Overrides the tree's. */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
   /** Whether the group stays findable with `hidden="until-found"` while collapsed. Overrides the tree's. */
-  hiddenUntilFound?: boolean
+  hiddenUntilFound?: boolean | Unset
 }
 
 /**

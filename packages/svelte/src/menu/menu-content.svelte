@@ -40,7 +40,7 @@ The popup that holds the items, positioned against the trigger that opened it.
       /** Renders the popup into this element instead of in place. Submenus stay inside their parent's popup. */
       container?: PopupContainer
       /** @internal The content a data menu renders itself, which doesn't count as the app's. */
-      fromRoot?: boolean
+      fromRoot?: boolean | undefined
     } = $props()
 
   const menu = useHandle(menuPrimitive)

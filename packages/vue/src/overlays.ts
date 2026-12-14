@@ -31,11 +31,11 @@ import { HostedToastRegion, type ToastContent } from "./toast-parts"
  * @stable
  */
 type OverlayHostToastProps = {
-  side?: "top" | "bottom"
-  align?: "start" | "center" | "end"
-  max?: number
-  expanded?: boolean
-  shortcut?: string | null
+  side?: "top" | "bottom" | undefined
+  align?: "start" | "center" | "end" | undefined
+  max?: number | undefined
+  expanded?: boolean | undefined
+  shortcut?: string | null | undefined
   [attribute: string]: unknown
 }
 
@@ -112,9 +112,9 @@ const OverlayHost = defineComponent({
   name: "OverlayHost",
   props: {
     // The registry it renders. Defaults to the shared `overlays`, which toast() and confirm() open into.
-    overlays: Object as PropType<Overlays>,
+    overlays: Object as PropType<Overlays | undefined>,
     // Props for the toast regions it renders, like `side` and `class`.
-    toast: Object as PropType<OverlayHostToastProps>,
+    toast: Object as PropType<OverlayHostToastProps | undefined>,
   },
   slots: Object as SlotsType<{
     /** Renders each toast of the regions it renders, like a `ToastRegion`'s default slot: `#toast="{ toast }"`. */

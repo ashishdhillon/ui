@@ -39,25 +39,25 @@ Toggles that share one value, with one tab stop and arrow keys between them.
     ...rest
   }: PartProps<"div", ToggleGroupState> & {
     /** The pressed toggles' values. Bind it with `bind:value` to control the group. */
-    value?: T[]
+    value?: T[] | undefined
     /** The toggles pressed at first, when uncontrolled. */
-    defaultValue?: T[]
+    defaultValue?: T[] | undefined
     /** Whether several toggles can be pressed at once. Otherwise pressing one unpresses the others. */
-    multiple?: boolean
+    multiple?: boolean | undefined
     /** Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is, though `setValue([])` still clears it. Ignored with `multiple`. */
-    deselectable?: boolean
+    deselectable?: boolean | undefined
     /** Stops every toggle from being pressed. They stay focusable with `aria-disabled`, so the group keeps its tab stop and stays discoverable. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Which arrow keys move between toggles: left and right, or up and down. */
-    orientation?: ToggleGroupOrientation
+    orientation?: ToggleGroupOrientation | undefined
     /** Whether arrow keys wrap from the last toggle to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Presses toggles from anywhere. Create one with `createToggleGroupController()`. */
-    controller?: ToggleGroupController<T>
+    controller?: ToggleGroupController<T> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when a toggle wants to be pressed or unpressed. `details.reason` says why, and `details.cancel()` stops it. */
-    onValueChange?: (value: T[], details: Details) => void
+    onValueChange?: ((value: T[], details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

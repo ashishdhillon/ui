@@ -39,7 +39,7 @@ function useTokenId(part: string) {
 type TokenInputProps = TokenInputOptions & {
   children?: React.ReactNode
   /** Renders a token's content, usually a TokenInputToken. Without it, tokens show their label. */
-  renderToken?: (token: Token) => React.ReactNode
+  renderToken?: ((token: Token) => React.ReactNode) | undefined
 }
 
 /**

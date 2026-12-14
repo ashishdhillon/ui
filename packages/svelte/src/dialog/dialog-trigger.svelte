@@ -36,7 +36,8 @@ The button that opens the dialog. A trigger outside the dialog, like one per tab
   }: PartProps<"button", DialogTriggerState> &
     Omit<DialogTriggerProps, "controller"> & {
       /** Connects a trigger outside the dialog to the dialog with this controller. */
-      controller?: DialogController<any, any> | AlertDialogController<any, any>
+      controller?:
+        DialogController<any, any> | AlertDialogController<any, any> | undefined
     } = $props()
 
   const id = $props.id()

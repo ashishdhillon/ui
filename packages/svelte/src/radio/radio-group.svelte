@@ -41,27 +41,27 @@ Radios that share one value, with one tab stop and arrow keys between them.
     ...rest
   }: PartProps<"div", RadioGroupState> & {
     /** The checked value, or null. Bind it with `bind:value` to control the group. */
-    value?: T | null
+    value?: T | null | undefined
     /** The checked value at first, when uncontrolled. A form reset returns to it. */
-    defaultValue?: T | null
+    defaultValue?: T | null | undefined
     /** Disables every radio in the group. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the radios focusable and submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until a radio is checked. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the value submits under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when it isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Whether arrow keys wrap around at the ends. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Drives the group from anywhere. Create one with `createRadioGroupController()`. */
-    controller?: RadioGroupController<T>
+    controller?: RadioGroupController<T> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when a radio or a form reset wants to change the value. `details.cancel()` stops it. */
-    onValueChange?: (value: T | null, details: Details) => void
+    onValueChange?: ((value: T | null, details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

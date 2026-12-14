@@ -18,7 +18,7 @@ keys move between items, and Backspace or Delete removes the focused one.
     ...rest
   }: PartProps<"div", FileInputItemState> & {
     /** The file this item shows. The list passes it to the items it renders. */
-    file?: File
+    file?: File | undefined
   } = $props()
 
   const fileOf = useItemFile("FileInputItem", () => file)

@@ -14,6 +14,7 @@ import {
 } from "@ui-sdk/angular/dialog"
 import { Field, FieldLabel } from "@ui-sdk/angular/field"
 import { Input } from "@ui-sdk/angular/input"
+import { OverlayHost } from "@ui-sdk/angular/overlays"
 import {
   Pagination,
   PaginationItem,
@@ -46,6 +47,7 @@ type Plan = "free" | "pro"
     Field,
     FieldLabel,
     Input,
+    OverlayHost,
     Pagination,
     PaginationItem,
     PaginationLink,
@@ -87,8 +89,10 @@ type Plan = "free" | "pro"
 
     <div uiField name="plan">
       <label uiFieldLabel>Plan</label>
-      <input uiInput />
+      <input uiInput [value]="undefined" />
     </div>
+
+    <div uiOverlayHost [toast]="{ class: undefined, side: undefined }"></div>
 
     <ng-container uiSelect [(value)]="plan">
       <button uiSelectTrigger><span uiSelectValue></span></button>

@@ -14,6 +14,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { selects } from "../../foundation/kernel/selects"
 
@@ -58,27 +59,27 @@ type TimelineOptions = {
    * Which arrow keys move between events: up and down, or left and right.
    * @defaultValue "vertical"
    */
-  orientation?: TimelineOrientation
+  orientation?: TimelineOrientation | Unset
   /**
    * Whether arrow keys wrap from the last event to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Whether the events are a feed that loads more as people scroll, rather
    * than a list. Each event becomes an article with its position, and Page
    * Down and Page Up move between them from anywhere inside one.
    * @defaultValue false
    */
-  feed?: boolean
+  feed?: boolean | Unset
   /**
    * Whether a feed is loading or changing events, which sets `aria-busy` so
    * screen readers wait until it's done. Only a feed reads it.
    * @defaultValue false
    */
-  busy?: boolean
+  busy?: boolean | Unset
   /** Focuses an event from anywhere. Create one with `createTimelineController()`. */
-  controller?: TimelineController
+  controller?: TimelineController | Unset
 } & PrimitiveOptions
 
 /**
@@ -87,16 +88,16 @@ type TimelineOptions = {
  */
 type TimelineItemProps = {
   /** Names the event for the controller's `focus()`. Generated when left out. */
-  value?: string
+  value?: string | Unset
   /** Where the event stands in a process. The `"current"` one sets `aria-current="step"` and takes the tab stop first. */
-  status?: TimelineStatus
+  status?: TimelineStatus | Unset
 }
 
 type PartProps = {
   /** @internal The event's value, from the item it sits in. */
-  value?: string
+  value?: string | Unset
   /** @internal The event's status, from the item it sits in. */
-  status?: TimelineStatus
+  status?: TimelineStatus | Unset
 }
 
 /**

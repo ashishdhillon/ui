@@ -45,15 +45,16 @@ The control and the hidden native input that takes part in the form.
   }: PartProps<"button", CheckboxState> &
     ToggleProps & {
       /** Whether it's checked. Bind it with `bind:checked` to control the checkbox. */
-      checked?: CheckedState
+      checked?: CheckedState | undefined
       /** Whether it's checked at first, when uncontrolled. A form reset returns to it. */
-      defaultChecked?: CheckedState
+      defaultChecked?: CheckedState | undefined
       /** Makes it the parent of its group: checked when every value is, indeterminate for some. */
-      parent?: boolean
+      parent?: boolean | undefined
       /** Toggles it from anywhere. Create one with `createCheckboxController()`. */
-      controller?: CheckboxController
+      controller?: CheckboxController | undefined
       /** Runs when a user or a form reset wants to change it. `details.cancel()` stops it. */
-      onCheckedChange?: (checked: CheckedState, details: Details) => void
+      onCheckedChange?:
+        ((checked: CheckedState, details: Details) => void) | undefined
     } = $props()
 
   const id = $props.id()

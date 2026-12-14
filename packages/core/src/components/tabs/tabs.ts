@@ -41,6 +41,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
   WithFeatures,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
@@ -113,44 +114,43 @@ type TabsDirection = Direction
  */
 type TabsOptions<T extends string = string> = {
   /** The selected tab's value. Pass it to control the tabs. `null` selects nothing. */
-  value?: T | null
+  value?: T | null | Unset
   /** The tab selected at first, when uncontrolled. Defaults to the first enabled tab, which never calls `onValueChange`. */
-  defaultValue?: T | null
+  defaultValue?: T | null | Unset
   /** Runs when the selection wants to change. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T | null,
-    details: ChangeDetails<TabsValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((value: T | null, details: ChangeDetails<TabsValueChangeReason>) => void)
+    | Unset
   /**
    * Which arrow keys move between tabs: left and right, or up and down.
    * @defaultValue "horizontal"
    */
-  orientation?: TabsOrientation
+  orientation?: TabsOrientation | Unset
   /**
    * `"automatic"` selects a tab as soon as arrow keys focus it. `"manual"` waits for Enter or Space.
    * @defaultValue "automatic"
    */
-  activation?: "automatic" | "manual"
+  activation?: "automatic" | "manual" | Unset
   /**
    * Whether arrow keys wrap from the last tab to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Keeps hidden panels in the page as `hidden="until-found"`, so the browser's
    * find in page can match their text and select their tab. Implies `keepMounted`.
    * @defaultValue false
    */
-  hiddenUntilFound?: boolean
+  hiddenUntilFound?: boolean | Unset
   /** Selects tabs from anywhere. Create one with `createTabsController()`. */
-  controller?: TabsController<T>
+  controller?: TabsController<T> | Unset
 } & PrimitiveOptions
 
 type TabProps = {
   /** Identifies the tab and pairs it with the panel of the same value. */
   value: string
   /** Keeps the tab focusable but stops it from being selected, as the tabs pattern asks. */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 type PanelProps = {
@@ -160,9 +160,9 @@ type PanelProps = {
    * Whether the panel stays in the page, hidden, while its tab isn't selected.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
   /** Whether the panel stays findable with `hidden="until-found"` while its tab isn't selected. Overrides the tabs'. */
-  hiddenUntilFound?: boolean
+  hiddenUntilFound?: boolean | Unset
 }
 
 /**
@@ -235,7 +235,7 @@ type TabsTabIconState = ItemIconState
  */
 type TabsIndicatorProps = {
   /** Whether it follows the tab under the pointer, and goes back to the selected one when the pointer leaves the list. */
-  followHover?: boolean
+  followHover?: boolean | Unset
 }
 
 /**

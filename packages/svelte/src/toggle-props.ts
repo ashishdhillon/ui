@@ -1,19 +1,19 @@
 /** Props a checkbox and a switch share. */
 type ToggleProps = {
   /** Disables it like a native control: it can't be focused or changed, and isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | undefined
   /** Keeps it focusable and submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | undefined
   /** Blocks form submission until it's checked, with the browser's own message. */
-  required?: boolean
+  required?: boolean | undefined
   /** The name it submits under. Without one, it submits nothing. */
-  name?: string
+  name?: string | undefined
   /** What it submits while checked. */
-  value?: string
+  value?: string | undefined
   /** The id of a form to belong to, when it isn't inside that form. */
-  form?: string
+  form?: string | undefined
   /** Logs every state change with its reason. */
-  debug?: boolean
+  debug?: boolean | undefined
 }
 
 export { type ToggleProps }

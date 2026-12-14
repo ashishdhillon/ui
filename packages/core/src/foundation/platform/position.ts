@@ -5,6 +5,7 @@ import {
   nameAnchor,
   unnameAnchor,
 } from "./anchoring"
+import type { Unset } from "../kernel/primitive-types"
 import { shadowRootsAround, watchMoves, watchShadowRoots } from "./moves"
 import { opposite, physicalSide, type PhysicalSide, type Side } from "./sides"
 import { ahead, entering, registerUninherited } from "./style"
@@ -44,29 +45,29 @@ type Anchor = HTMLElement | VirtualAnchor
  */
 type PositionProps = {
   /** Which side of the anchor the popup opens on. Flips to the other side when there isn't room. */
-  side?: Side
+  side?: Side | Unset
   /** How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. */
-  align?: Align
+  align?: Align | Unset
   /** Gap between the anchor and the popup, in pixels. */
-  sideOffset?: number
+  sideOffset?: number | Unset
   /** Shift along the anchor, in pixels. */
-  alignOffset?: number
+  alignOffset?: number | Unset
   /**
    * Space to keep from the viewport edges, in pixels.
    * @defaultValue 8
    */
-  collisionPadding?: number
+  collisionPadding?: number | Unset
   /**
    * Space to keep between the arrow and the popup's corners, in pixels.
    * @defaultValue 6
    */
-  arrowPadding?: number
+  arrowPadding?: number | Unset
   /**
    * Positions the popup against this instead of its trigger: an element, a CSS selector, a point
    * like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can
    * move. A controller's `open({ anchor })` wins for that open.
    */
-  anchor?: Anchor | string | null
+  anchor?: Anchor | string | null | Unset
 }
 
 /**
@@ -79,7 +80,7 @@ type PortalProps = {
    * inside a shadow root or an iframe. On web components, a CSS selector.
    * Nested popups render into it too, unless they set their own.
    */
-  container?: Element | DocumentFragment | null
+  container?: Element | DocumentFragment | null | Unset
 }
 
 // The box an element renders, or nothing when it renders none. One with

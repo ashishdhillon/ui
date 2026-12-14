@@ -12,6 +12,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { imageCropperApi, initialState, syncState } from "./image-cropper-api"
 import { imageCropperSlots } from "./image-cropper-parts"
@@ -117,62 +118,66 @@ type ImageCropperController = ReturnType<typeof createImageCropperController>
  */
 type ImageCropperOptions = {
   /** The image's URL, like an object URL for a file someone picked. */
-  src?: string
+  src?: string | Unset
   /**
    * The crop, in the image's own pixels, from the top left of the image as
    * it shows once turned and flipped, with its `rotation`, `flipX` and
    * `flipY`. Pass it straight to `cropImage`. Pass it to control the cropper.
    */
-  crop?: ImageCrop
+  crop?: ImageCrop | Unset
   /**
    * The crop at first, when uncontrolled.
    * @defaultValue once the image loads, a crop at `aspectRatio` in the middle: four fifths of the largest in a box, the largest in a frame
    */
-  defaultCrop?: ImageCrop
+  defaultCrop?: ImageCrop | Unset
   /** Runs while the crop changes: on every step of a drag, a key or the wheel, and once an image loads. `details.cancel()` stops it. */
-  onCropChange?: (
-    crop: Required<ImageCrop>,
-    details: ImageCropperCropChangeDetails
-  ) => void
+  onCropChange?:
+    | ((
+        crop: Required<ImageCrop>,
+        details: ImageCropperCropChangeDetails
+      ) => void)
+    | Unset
   /** Runs once an interaction that changed the crop ends: the pointer lifts, a key is pressed, the wheel pauses. For saving. */
-  onCropCommit?: (
-    crop: Required<ImageCrop>,
-    details: ImageCropperCropCommitDetails
-  ) => void
+  onCropCommit?:
+    | ((
+        crop: Required<ImageCrop>,
+        details: ImageCropperCropCommitDetails
+      ) => void)
+    | Unset
   /**
    * `"box"` moves and resizes a selection over the whole image. `"frame"`
    * keeps the selection still and as large as it fits, and pans and zooms
    * the image under it, like an avatar editor.
    * @defaultValue "box"
    */
-  mode?: ImageCropperMode
+  mode?: ImageCropperMode | Unset
   /** Keeps the crop's width over its height, like `1` for a square or `16 / 9`. Changing it fits the crop to the new ratio. */
-  aspectRatio?: number
+  aspectRatio?: number | Unset
   /**
    * The selection's shape, as `data-shape`. A circle is still a box to the
    * crop, so pass `shape: "circle"` to `cropImage` too.
    * @defaultValue "rectangle"
    */
-  shape?: ImageCropperShape
+  shape?: ImageCropperShape | Unset
   /**
    * The narrowest the crop gets, in image pixels.
    * @defaultValue 1
    */
-  minWidth?: number
+  minWidth?: number | Unset
   /**
    * The shortest the crop gets, in image pixels.
    * @defaultValue 1
    */
-  minHeight?: number
+  minHeight?: number | Unset
   /**
    * How far the crop magnifies the image, where 1 is the largest crop the image allows.
    * @defaultValue 10
    */
-  maxZoom?: number
+  maxZoom?: number | Unset
   /** Stops every change: the selection can't be focused, and the buttons and zoom are disabled. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Sets the crop from anywhere. Create one with `createImageCropperController()`. */
-  controller?: ImageCropperController
+  controller?: ImageCropperController | Unset
 } & PrimitiveOptions
 
 /**
@@ -193,7 +198,7 @@ type ImageCropperFlipProps = {
    * Which way it mirrors the image.
    * @defaultValue "horizontal"
    */
-  direction?: ImageCropperFlipDirection
+  direction?: ImageCropperFlipDirection | Unset
 }
 
 /**

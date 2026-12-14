@@ -35,7 +35,9 @@ A button, or a link or any element that acts as one through `render`.
        * The event's element is whatever `render` renders, like a link.
        * `details.source` says how it was pressed, for changes made after an `await`.
        */
-      onclick?: (event: MouseEvent, details: ButtonActionDetails) => unknown
+      onclick?:
+        | ((event: MouseEvent, details: ButtonActionDetails) => unknown)
+        | undefined
     } = $props()
 
   const id = $props.id()

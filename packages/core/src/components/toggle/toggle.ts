@@ -23,6 +23,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import type { ToggleGroupApi, ToggleGroupOrientation } from "./toggle-group"
 import {
@@ -83,38 +84,40 @@ type ToggleOptions = {
    * partly pressed, like Bold over text that's only partly bold, and a press
    * asks for `true`. Inside a group, the group's value decides.
    */
-  pressed?: TogglePressedState
+  pressed?: TogglePressedState | Unset
   /**
    * Whether it's pressed at first, when uncontrolled.
    * @defaultValue false
    */
-  defaultPressed?: TogglePressedState
+  defaultPressed?: TogglePressedState | Unset
   /**
    * Runs when a press wants to change it. `details.reason` says why, and
    * `details.cancel()` stops it. Inside a group, it runs before the group's
    * `onValueChange`, and canceling it cancels the group's change too.
    */
-  onPressedChange?: (
-    pressed: boolean,
-    details: ChangeDetails<TogglePressedChangeReason>
-  ) => void
+  onPressedChange?:
+    | ((
+        pressed: boolean,
+        details: ChangeDetails<TogglePressedChangeReason>
+      ) => void)
+    | Unset
   /** Identifies the toggle inside a group, whose value lists the pressed toggles' values. Defaults to a generated id. */
-  value?: string
+  value?: string | Unset
   /**
    * Stops presses. Alone, the toggle is natively disabled, unless
    * `focusableWhenDisabled` is set. Inside a group or a toolbar, it stays
    * focusable with `aria-disabled`, so arrow keys still reach it.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Keeps a disabled toggle in the tab order with `aria-disabled` instead of
    * the native attribute. Toggles in a group or a toolbar always are.
    * @defaultValue false
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /** Presses it from anywhere. Create one with `createToggleController()`. */
-  controller?: ToggleController
+  controller?: ToggleController | Unset
 } & PrimitiveOptions
 
 /**

@@ -22,6 +22,7 @@ import type {
   PrimitiveContext,
   PrimitiveGeneric,
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import { createChange } from "../../foundation/kernel/input-source"
@@ -85,34 +86,36 @@ type CheckboxGroupController<T extends string = string> = ReturnType<
  */
 type CheckboxGroupOptions<T extends string = string> = {
   /** The checked checkboxes' values. Pass it to control the group. */
-  value?: T[]
+  value?: T[] | Unset
   /**
    * The values checked at first, when uncontrolled. A form reset returns to them.
    * @defaultValue []
    */
-  defaultValue?: T[]
+  defaultValue?: T[] | Unset
   /** Runs when a user or a form reset wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T[],
-    details: ChangeDetails<CheckboxGroupValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: T[],
+        details: ChangeDetails<CheckboxGroupValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * Every value a parent checkbox checks. Without it, the parent checks the
    * checkboxes in the group. Pass it to render the parent right on the server.
    */
-  allValues?: T[]
+  allValues?: T[] | Unset
   /** Disables every checkbox in the group, and leaves them out of the form. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Makes every checkbox in the group read-only: focusable and submitted, but presses don't change it. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until at least one checkbox is checked, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name every checkbox in the group submits under. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the group isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Checks values from anywhere. Create one with `createCheckboxGroupController()`. */
-  controller?: CheckboxGroupController<T>
+  controller?: CheckboxGroupController<T> | Unset
 } & PrimitiveOptions
 
 /**

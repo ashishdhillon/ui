@@ -16,6 +16,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import {
   focusFromSurroundings,
@@ -86,12 +87,12 @@ type PasswordInputController = ReturnType<typeof createPasswordInputController>
  */
 type PasswordInputOptions = TextFieldOptions & {
   /** Whether the password is shown. Pass it to control it. */
-  visible?: boolean
+  visible?: boolean | Unset
   /**
    * Whether the password is shown at first, when uncontrolled.
    * @defaultValue false
    */
-  defaultVisible?: boolean
+  defaultVisible?: boolean | Unset
   /**
    * Runs when the password wants to be shown or hidden: the toggle
    * (`"toggle-press"`), submitting or resetting its form (`"form-submit"`,
@@ -99,28 +100,31 @@ type PasswordInputOptions = TextFieldOptions & {
    * (`"imperative"`). `details.cancel()` keeps it as it was; the field is a
    * password field while the browser reads a submitted form either way.
    */
-  onVisibleChange?: (
-    visible: boolean,
-    details: ChangeDetails<PasswordInputVisibleChangeReason>
-  ) => void
+  onVisibleChange?:
+    | ((
+        visible: boolean,
+        details: ChangeDetails<PasswordInputVisibleChangeReason>
+      ) => void)
+    | Unset
   /**
    * What the browser and password managers fill in: `"current-password"` for
    * signing in, `"new-password"` for signing up or changing it.
    * @defaultValue "current-password"
    */
-  autoComplete?: "current-password" | "new-password" | "off" | (string & {})
+  autoComplete?:
+    "current-password" | "new-password" | "off" | (string & {}) | Unset
   /** The name the password submits under. Inside a Field, the Field's name. */
-  name?: string
+  name?: string | Unset
   /** The id of the form the field belongs to, when it isn't inside it. */
-  form?: string
+  form?: string | Unset
   /** Whether a password is required to submit the form. */
-  required?: boolean
+  required?: boolean | Unset
   /** Disables the field and the toggle. Inside a Field or a disabled `<fieldset>`, they follow it. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Makes the field read-only. The toggle still shows and hides it. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Reads, writes, shows and hides it from anywhere. Create one with `createPasswordInputController()`. */
-  controller?: PasswordInputController
+  controller?: PasswordInputController | Unset
 } & PrimitiveOptions
 
 /** What adapters pass on top: the id the field already has, like in web component markup. */

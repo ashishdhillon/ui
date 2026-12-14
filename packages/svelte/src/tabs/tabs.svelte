@@ -35,23 +35,23 @@ Layered sections of content, one shown at a time.
     ...rest
   }: PartProps<"div", TabsState> & {
     /** The selected tab's value. Bind it with `bind:value` to control the tabs. `null` selects nothing. */
-    value?: T | null
+    value?: T | null | undefined
     /** The tab selected at first, when uncontrolled. Defaults to the first enabled tab. */
-    defaultValue?: T | null
+    defaultValue?: T | null | undefined
     /** Which arrow keys move between tabs: left and right, or up and down. */
-    orientation?: "horizontal" | "vertical"
+    orientation?: "horizontal" | "vertical" | undefined
     /** `"automatic"` selects a tab as soon as arrow keys focus it. `"manual"` waits for Enter or Space. */
-    activation?: "automatic" | "manual"
+    activation?: "automatic" | "manual" | undefined
     /** Whether arrow keys wrap from the last tab to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Keeps hidden panels in the page as `hidden="until-found"`, so find in page can select their tab. */
-    hiddenUntilFound?: boolean
+    hiddenUntilFound?: boolean | undefined
     /** Selects tabs from anywhere. Create one with `createTabsController()`. */
-    controller?: TabsController<T>
+    controller?: TabsController<T> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when the selection wants to change. `details.reason` says why, and `details.cancel()` stops it. */
-    onValueChange?: (value: T | null, details: Details) => void
+    onValueChange?: ((value: T | null, details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

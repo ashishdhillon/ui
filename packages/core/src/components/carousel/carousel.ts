@@ -17,6 +17,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { orientationOf } from "../../foundation/focus/collection"
 import { live } from "../../foundation/kernel/live"
@@ -132,78 +133,79 @@ function slidesPerPageAttribute(attribute: string | null) {
  */
 type CarouselOptions = {
   /** The current page, from 1. Pass it to control the carousel. */
-  page?: number
+  page?: number | Unset
   /**
    * The page it starts on, from 1, when uncontrolled.
    * @defaultValue 1
    */
-  defaultPage?: number
+  defaultPage?: number | Unset
   /** Runs when the page wants to change. `details.reason` says why, and `details.cancel()` stays on the page. */
-  onPageChange?: (
-    page: number,
-    details: ChangeDetails<CarouselPageChangeReason>
-  ) => void
+  onPageChange?:
+    | ((page: number, details: ChangeDetails<CarouselPageChangeReason>) => void)
+    | Unset
   /** Runs once the slides come to rest on a page, after a spring, a drag or a scroll, with that page. Start work there that would stutter the motion. */
-  onPageChangeComplete?: (page: number) => void
+  onPageChangeComplete?: ((page: number) => void) | Unset
   /** Whether it rotates through the pages on its own. Pass it to control rotation. */
-  playing?: boolean
+  playing?: boolean | Unset
   /**
    * Whether it starts rotating, when uncontrolled. It doesn't when the user prefers reduced motion; the play toggle still starts it.
    * @defaultValue false
    */
-  defaultPlaying?: boolean
+  defaultPlaying?: boolean | Unset
   /** Runs when rotation wants to start or stop. Keyboard focus moving in and the user paging stop it, as the carousel pattern asks. */
-  onPlayingChange?: (
-    playing: boolean,
-    details: ChangeDetails<CarouselPlayingChangeReason>
-  ) => void
+  onPlayingChange?:
+    | ((
+        playing: boolean,
+        details: ChangeDetails<CarouselPlayingChangeReason>
+      ) => void)
+    | Unset
   /**
    * How long each page shows while rotating, in ms. Hovering, a hidden tab and scrolling the carousel out of view pause it.
    * @defaultValue 5000
    */
-  interval?: number
+  interval?: number | Unset
   /**
    * Which way the slides scroll, and which arrow keys page.
    * @defaultValue "horizontal"
    */
-  orientation?: CarouselOrientation
+  orientation?: CarouselOrientation | Unset
   /**
    * Where a page lines up in the viewport.
    * @defaultValue "start"
    */
-  align?: CarouselAlign
+  align?: CarouselAlign | Unset
   /**
    * How many slides one page holds: Next moves this many, and each indicator stands for this many. `"auto"` fits as many as the viewport shows.
    * @defaultValue 1
    */
-  slidesPerPage?: CarouselSlidesPerPage
+  slidesPerPage?: CarouselSlidesPerPage | Unset
   /**
    * Whether the slides go round: Next on the last page goes to the first, which comes in after the last, and a swipe back from the first page reaches the last. With fewer than a page of slides to either side, Next on the last page scrolls back to the first instead.
    * @defaultValue false
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Whether a fast swipe can pass over pages. Without it, one swipe moves one page.
    * @defaultValue false
    */
-  skipSnaps?: boolean
+  skipSnaps?: boolean | Unset
   /**
    * Whether swipes and drags coast to wherever they stop instead of a page. The nearest page becomes the current one.
    * @defaultValue false
    */
-  dragFree?: boolean
+  dragFree?: boolean | Unset
   /**
    * Whether swiping, dragging and scrolling move the slides. Without it, only the parts, keys and controllers do.
    * @defaultValue true
    */
-  drag?: boolean
+  drag?: boolean | Unset
   /**
    * Whether it stops being a carousel for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Pages the carousel from anywhere. Create one with `createCarouselController()`. */
-  controller?: CarouselController
+  controller?: CarouselController | Unset
 } & PrimitiveOptions
 
 /**
@@ -212,7 +214,7 @@ type CarouselOptions = {
  */
 type CarouselIndicatorProps = {
   /** The page it shows and selects, from 1. Inferred from the indicators' order when left out. */
-  page?: number
+  page?: number | Unset
 }
 
 /**
@@ -221,7 +223,7 @@ type CarouselIndicatorProps = {
  */
 type CarouselControlProps = {
   /** The carousel this part drives when it isn't inside one, like buttons in a page header. */
-  controller?: CarouselController
+  controller?: CarouselController | Unset
 }
 
 /**

@@ -745,12 +745,14 @@ type PartProps<
   State = {},
 > = Omit<React.ComponentProps<Tag>, "className" | "style" | "children"> & {
   /** Class names, or a function of the part's state that returns them. */
-  className?: string | ((state: State) => string | undefined)
+  className?: string | ((state: State) => string | undefined) | undefined
   /** Styles, or a function of the part's state that returns them. */
   style?:
-    React.CSSProperties | ((state: State) => React.CSSProperties | undefined)
+    | React.CSSProperties
+    | ((state: State) => React.CSSProperties | undefined)
+    | undefined
   /** Renders your own element: one that receives the part's props, or a function of the props and the state. */
-  render?: RenderProp<State>
+  render?: RenderProp<State> | undefined
   /** Content, or a function of the part's state that returns it. */
   children?: React.ReactNode | ((state: State) => React.ReactNode)
 }

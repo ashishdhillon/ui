@@ -18,6 +18,7 @@ import type {
   Part,
   PrimitiveOptions,
   SlotFactory,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import type { ActionDetails } from "../../foundation/kernel/action"
 import { openAttrs } from "../../foundation/kernel/attrs"
@@ -190,35 +191,35 @@ type DialogFinalFocus = PopupFocusTarget
  */
 type DialogSharedOptions = PortalProps & {
   /** Whether the dialog is open. Pass it to control the dialog. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the dialog starts open, when uncontrolled. Focus moves into it once it's on the page.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs once the dialog has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Whether Escape, an outside press and Android's back gesture can close the dialog. Close parts,
    * triggers and the controller always can. Pass `false` while a form has unsaved changes, and ask
    * in `onDismissAttempt`.
    * @defaultValue true
    */
-  dismissible?: boolean
+  dismissible?: boolean | Unset
   /** Runs when a dismissal was refused, because `dismissible` is false, an outside press doesn't close it, or a Close part's action is running. Ask "Discard changes?" here. */
-  onDismissAttempt?: (details: DialogDismissAttemptDetails) => void
+  onDismissAttempt?: ((details: DialogDismissAttemptDetails) => void) | Unset
   /**
    * Elements that stay usable while the dialog makes the page inert, like a chat launcher or a
    * password manager's button. Elements, CSS selectors, or a function that returns elements, read
    * when the dialog opens. Presses on them never close it.
    */
-  persistentElements?: (Element | string)[] | (() => Element[])
+  persistentElements?: (Element | string)[] | (() => Element[]) | Unset
   /**
    * What screen readers hear once a Close part's action has been running for a second, so a slow
    * action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
 } & PrimitiveOptions
 
 /**
@@ -227,33 +228,36 @@ type DialogSharedOptions = PortalProps & {
  */
 type DialogOptions = DialogSharedOptions & {
   /** Runs when the dialog wants to open or close. `details.reason` says why, `details.cancel()` stops it, and `details.returnValue` carries what closed it. */
-  onOpenChange?: (open: boolean, details: DialogOpenChangeDetails) => void
+  onOpenChange?:
+    ((open: boolean, details: DialogOpenChangeDetails) => void) | Unset
   /**
    * Runs when the payload the content shows changes: a trigger with another payload opens the
    * dialog, or takes a non-modal dialog over while it's open, which fires no `onOpenChange`, and so
    * does a controller's `open({ payload })` on the open dialog. `details.cancel()` keeps the previous payload.
    */
-  onPayloadChange?: (
-    payload: unknown,
-    details: ChangeDetails<DialogPayloadChangeReason>
-  ) => void
+  onPayloadChange?:
+    | ((
+        payload: unknown,
+        details: ChangeDetails<DialogPayloadChangeReason>
+      ) => void)
+    | Unset
   /**
    * `true`: the rest of the page is inert and doesn't scroll, focus is trapped, and an outside press only closes the dialog. `"trap-focus"`: traps focus, and leaves the page scrollable and clickable. `false`: a dialog beside the page, which Tab can leave and outside presses don't close.
    * @defaultValue true
    */
-  modal?: Extract<Modal, boolean | "trap-focus">
+  modal?: Extract<Modal, boolean | "trap-focus"> | Unset
   /**
    * Whether pressing outside the dialog, like on its backdrop, closes it. The press counts once it's released outside too, so dragging a text selection out of a field doesn't close it.
    * @defaultValue true, or false when `modal` is false
    */
-  closeOnOutsidePress?: boolean
+  closeOnOutsidePress?: boolean | Unset
   /**
    * How the dialog presents. `"sheet"` slides it up from the bottom of the screen, where it can be swiped away, and `"auto"` does that on small touch screens. Decided each time it opens; the server renders `"dialog"` for `"auto"`.
    * @defaultValue "dialog"
    */
-  presentation?: PresentationSetting<"dialog">
+  presentation?: PresentationSetting<"dialog"> | Unset
   /** Opens, closes and inspects the dialog from anywhere, and connects triggers outside it. Create one with `createDialogController()`. */
-  controller?: DialogController<any, any>
+  controller?: DialogController<any, any> | Unset
 }
 
 /**
@@ -263,21 +267,25 @@ type DialogOptions = DialogSharedOptions & {
  */
 type AlertDialogOptions = DialogSharedOptions & {
   /** Runs when the alert dialog wants to open or close. `details.reason` says why, `details.cancel()` stops it, and `details.returnValue` is the `value` of the Close part that closed it. */
-  onOpenChange?: (
-    open: boolean,
-    details: DialogOpenChangeDetails<AlertDialogOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: DialogOpenChangeDetails<AlertDialogOpenChangeReason>
+      ) => void)
+    | Unset
   /**
    * Runs when a trigger or a controller with another payload opens the alert dialog, before
    * `onOpenChange`, or a controller's `open({ payload })` gives the open one another payload.
    * `details.cancel()` keeps the previous payload.
    */
-  onPayloadChange?: (
-    payload: unknown,
-    details: ChangeDetails<AlertDialogPayloadChangeReason>
-  ) => void
+  onPayloadChange?:
+    | ((
+        payload: unknown,
+        details: ChangeDetails<AlertDialogPayloadChangeReason>
+      ) => void)
+    | Unset
   /** Opens, closes and inspects the alert dialog from anywhere. Create one with `createAlertDialogController()` or `createConfirm()`. */
-  controller?: AlertDialogController<any, any>
+  controller?: AlertDialogController<any, any> | Unset
 }
 
 type TriggerProps = {
@@ -285,12 +293,12 @@ type TriggerProps = {
    * Stops the trigger from opening the dialog. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.
    * @defaultValue false
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /** Data for the content to render when this trigger opens the dialog, like the row it belongs to. */
   payload?: unknown
   /**
@@ -298,7 +306,7 @@ type TriggerProps = {
    * and Control elsewhere. Sets `aria-keyshortcuts`, and a Shortcut part inside shows it. A modal
    * dialog pauses the page's shortcuts while it's open.
    */
-  shortcut?: string
+  shortcut?: string | Unset
 }
 
 type ContentProps = PortalProps & {
@@ -306,27 +314,27 @@ type ContentProps = PortalProps & {
    * Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
    * @defaultValue "auto"
    */
-  initialFocus?: DialogInitialFocus
+  initialFocus?: DialogInitialFocus | Unset
   /**
    * Where focus goes when the dialog closes while focus is inside it.
    * @defaultValue "trigger"
    */
-  finalFocus?: DialogFinalFocus
+  finalFocus?: DialogFinalFocus | Unset
   /**
    * Whether the dialog stays in the page, hidden, while closed. Its content keeps its state between opens.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
   /**
    * Renders the dialog and its backdrop where they are in the page instead of above it, so it can stay inside a frame, like an app preview. Pair it with `modal="trap-focus"` to keep the rest of the page usable. A `container` on the dialog still moves its backdrop, so leave it off.
    * @defaultValue false
    */
-  inline?: boolean
+  inline?: boolean | Unset
 }
 
 type CloseProps = {
   /** Reported as `returnValue` in `onOpenChange` and by the controller's `open()`. `createConfirm()` resolves `true` for `"confirm"`. */
-  value?: string
+  value?: string | Unset
   /**
    * Runs when the part is pressed, before the dialog closes. A returned Promise keeps the dialog
    * open while it runs: the part gets `data-pending`, `aria-busy` and `aria-disabled`, screen readers
@@ -335,12 +343,13 @@ type CloseProps = {
    * it open and puts the reason in the part's `error` state until the next press, or until the
    * dialog opens again. `details.source` says how the part was pressed, for changes made after an `await`.
    */
-  action?: (event: Event | undefined, details: ActionDetails) => unknown
+  action?:
+    ((event: Event | undefined, details: ActionDetails) => unknown) | Unset
 }
 
 type ShortcutProps = {
   /** The keys to show. Inside a trigger, its `shortcut`. */
-  shortcut?: string
+  shortcut?: string | Unset
 }
 
 /**
@@ -349,7 +358,7 @@ type ShortcutProps = {
  */
 type DialogTriggerProps = TriggerProps & {
   /** Connects a trigger outside the dialog, like one per table row, to the dialog with this controller. */
-  controller?: DialogController<any, any>
+  controller?: DialogController<any, any> | Unset
 }
 /**
  * The props the `content` slot of `dialog` takes.
@@ -377,7 +386,7 @@ type DialogShortcutProps = ShortcutProps
  */
 type AlertDialogTriggerProps = TriggerProps & {
   /** Connects a trigger outside the alert dialog to the alert dialog with this controller. */
-  controller?: AlertDialogController<any, any>
+  controller?: AlertDialogController<any, any> | Unset
 }
 /**
  * The props the `content` slot of `alertDialog` takes.
@@ -459,7 +468,7 @@ type DialogViewportProps = {
    * Whether it stays in the page, hidden, while the dialog is closed, with the content and the backdrop.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 /**
  * The state the `viewport` slot of `dialog` hands `render` functions and

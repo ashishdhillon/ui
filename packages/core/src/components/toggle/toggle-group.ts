@@ -21,6 +21,7 @@ import type {
   PrimitiveContext,
   PrimitiveGeneric,
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import { createChange } from "../../foundation/kernel/input-source"
@@ -80,47 +81,49 @@ type ToggleGroupOrientation = "horizontal" | "vertical"
  */
 type ToggleGroupOptions<T extends string = string> = {
   /** The pressed toggles' values. Pass it to control the group. */
-  value?: T[]
+  value?: T[] | Unset
   /**
    * The toggles pressed at first, when uncontrolled.
    * @defaultValue []
    */
-  defaultValue?: T[]
+  defaultValue?: T[] | Unset
   /** Runs when a toggle wants to be pressed or unpressed. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T[],
-    details: ChangeDetails<ToggleGroupValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: T[],
+        details: ChangeDetails<ToggleGroupValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * Whether several toggles can be pressed at once. Otherwise pressing one unpresses the others.
    * @defaultValue false
    */
-  multiple?: boolean
+  multiple?: boolean | Unset
   /**
    * Whether the pressed toggle can be unpressed when only one may be pressed.
    * With `false`, one toggle stays pressed once any is, though `setValue([])`
    * still clears it. Ignored with `multiple`.
    * @defaultValue true
    */
-  deselectable?: boolean
+  deselectable?: boolean | Unset
   /**
    * Stops every toggle from being pressed. They stay focusable with
    * `aria-disabled`, so the group keeps its tab stop and stays discoverable.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Which arrow keys move between toggles: left and right, or up and down.
    * @defaultValue "horizontal"
    */
-  orientation?: ToggleGroupOrientation
+  orientation?: ToggleGroupOrientation | Unset
   /**
    * Whether arrow keys wrap from the last toggle to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /** Presses toggles from anywhere. Create one with `createToggleGroupController()`. */
-  controller?: ToggleGroupController<T>
+  controller?: ToggleGroupController<T> | Unset
 } & PrimitiveOptions
 
 /**

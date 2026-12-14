@@ -39,6 +39,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithFeatures,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
@@ -256,19 +257,21 @@ type ComboboxSingleOptions<T, Multiple> = {
    * Whether several items can be selected. The value is then a list, the list stays open as items toggle, and the input empties after each choice.
    * @defaultValue false
    */
-  multiple?: false
+  multiple?: false | Unset
   /** The selected value. Pass it to control the combobox. `null` selects nothing. */
-  value?: T | ItemsOf<T> | null
+  value?: T | ItemsOf<T> | null | Unset
   /** The value selected at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | ItemsOf<T> | null
+  defaultValue?: T | ItemsOf<T> | null | Unset
   // TypeScript infers `T` from both sides of the union, so a multiple one's
   // state setter would make `T` a list here. `NoInfer` leaves `T` to the
   // value, the items and the multiple side's callback.
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: NoInfer<T> | null,
-    details: ChangeDetails<ComboboxValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: NoInfer<T> | null,
+        details: ChangeDetails<ComboboxValueChangeReason>
+      ) => void)
+    | Unset
 } & (boolean extends Multiple
   ? never
   : [Multiple] extends [true]
@@ -280,14 +283,13 @@ type ComboboxMultipleOptions<T, Multiple> = {
   /** Whether several items can be selected. The value is then a list, the list stays open as items toggle, and the input empties after each choice. */
   multiple: true
   /** The selected values. Pass it to control the combobox. */
-  value?: T[]
+  value?: T[] | Unset
   /** The values selected at first, when uncontrolled. A form reset returns to them. */
-  defaultValue?: T[]
+  defaultValue?: T[] | Unset
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T[],
-    details: ChangeDetails<ComboboxValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((value: T[], details: ChangeDetails<ComboboxValueChangeReason>) => void)
+    | Unset
 } & (boolean extends Multiple ? never : unknown)
 
 // Only when `Multiple` is `boolean`, like `<Combobox<string, boolean>>`, so
@@ -298,16 +300,18 @@ type ComboboxEitherOptions<T, Multiple> = {
    * Whether several items can be selected.
    * @defaultValue false
    */
-  multiple?: boolean
+  multiple?: boolean | Unset
   /** The selected value, or values with `multiple`. Pass it to control the combobox. */
-  value?: T | T[] | null
+  value?: T | T[] | null | Unset
   /** The value or values selected at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | T[] | null
+  defaultValue?: T | T[] | null | Unset
   /** Runs when a user, a form reset or a controller wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: NoInfer<T> | NoInfer<T>[] | null,
-    details: ChangeDetails<ComboboxValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: NoInfer<T> | NoInfer<T>[] | null,
+        details: ChangeDetails<ComboboxValueChangeReason>
+      ) => void)
+    | Unset
 } & (boolean extends Multiple ? unknown : never)
 
 /**
@@ -316,107 +320,113 @@ type ComboboxEitherOptions<T, Multiple> = {
  */
 type ComboboxSharedOptions<T = string> = PortalProps & {
   /** The input's text, which filters the list. Pass it to control it. Choosing an item sets it to the item's label, or empties it with `multiple`. */
-  query?: string
+  query?: string | Unset
   /** The input's text at first, when uncontrolled. Defaults to the selected item's label. */
-  defaultQuery?: string
+  defaultQuery?: string | Unset
   /** Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen. While an input method composes, `details.composing` is `true`; search once it's `false`. */
-  onQueryChange?: (
-    query: string,
-    details: TextChangeDetails<ComboboxQueryChangeReason>
-  ) => void
+  onQueryChange?:
+    | ((
+        query: string,
+        details: TextChangeDetails<ComboboxQueryChangeReason>
+      ) => void)
+    | Unset
   /** Whether the list is open. Pass it to control it. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the list starts open, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the list wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<ComboboxOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: ChangeDetails<ComboboxOpenChangeReason>
+      ) => void)
+    | Unset
   /** Runs once the list has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /** With `multiple`, how many items can be selected. Once reached, the other items are disabled. */
-  maxSelected?: number
+  maxSelected?: number | Unset
   /** The items as data. Renders the list for you, and filters it without rendering every item. */
-  items?: ListData<T>
+  items?: ListData<T> | Unset
   /** Items shown instead of `items` while the input is empty, like recent choices or suggestions. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items`. */
-  emptyItems?: ListData<T>
+  emptyItems?: ListData<T> | Unset
   /**
    * How typing narrows the list: `"contains"`, `"startsWith"`, a function of the item and the text, whose numeric result also sorts data items, or `false` to keep every item, for results a server already filtered.
    * @defaultValue "contains"
    */
-  filter?: ListFilter<T>
+  filter?: ListFilter<T> | Unset
   /** The string an item's value submits as and is identified by, for object values. Strings pass through, and objects use their `value` or `id`. */
-  itemToValue?: (value: T) => string
+  itemToValue?: ((value: T) => string) | Unset
   /** The text a value shows, for values whose item isn't rendered, like async results. */
-  itemToLabel?: (value: T) => string
+  itemToLabel?: ((value: T) => string) | Unset
   /** Whether an item's value is the selected value, for object values that aren't the same object. */
-  isItemEqualToValue?: (itemValue: T, value: T) => boolean
+  isItemEqualToValue?: ((itemValue: T, value: T) => boolean) | Unset
   /**
    * Whether the first matching item is highlighted while typing, so Enter chooses it. `"always"` also highlights the selected item, or the first, when the list opens, so arrows move from there. `"selected"` highlights only the selected item when the list opens, and nothing when none is.
    * @defaultValue false
    */
-  autoHighlight?: boolean | "always" | "selected"
+  autoHighlight?: boolean | "always" | "selected" | Unset
   /**
    * With `multiple`, whether the input keeps its text after an item is chosen.
    * @defaultValue false
    */
-  keepQuery?: boolean
+  keepQuery?: boolean | Unset
   /**
    * What screen readers hear once the Create part's `onCreate` has been pending for a second, so a
    * slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
   /**
    * Whether text that matches no item becomes the value, when Enter is pressed with nothing highlighted, or, without `multiple`, when the list closes. The value is the text itself.
    * @defaultValue false
    */
-  allowCustomValue?: boolean
+  allowCustomValue?: boolean | Unset
   /**
    * Whether results are loading or failed, for the status and empty parts. Sets `aria-busy` on the list while loading.
    * @defaultValue "idle"
    */
-  status?: AsyncOptionsStatus
+  status?: AsyncOptionsStatus | Unset
   /** Runs when the highlight moves, with the item's index among the visible items, so a virtualized list can scroll to it. */
-  onHighlight?: (value: T | null, details: ListHighlightDetails) => void
+  onHighlight?:
+    ((value: T | null, details: ListHighlightDetails) => void) | Unset
   /** Runs when the highlight or scrolling reaches the last item, so the next page can load, like `createAsyncOptions`'s `loadMore`. Not again for the same items, unless the last load failed. */
-  onLoadMore?: () => void
+  onLoadMore?: (() => void) | Unset
   /**
    * What screen readers hear after typing pauses, when no `ComboboxStatus` is rendered, and when a chip is removed. Return null for nothing.
    * @defaultValue "3 results", "No results", "Loading", or "France removed"
    */
-  announcement?: (change: ListAnnouncement) => string | null | undefined
+  announcement?:
+    ((change: ListAnnouncement) => string | null | undefined) | Unset
   /**
    * Whether arrow keys wrap from the last item to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * `false`: the page stays usable while the list is open. `"pointer"`: an outside press only closes the list. `true`: also locks scroll and makes the rest of the page inert.
    * @defaultValue false, or true while it presents as a sheet
    */
-  modal?: Extract<Modal, boolean | "pointer">
+  modal?: Extract<Modal, boolean | "pointer"> | Unset
   /**
    * How the list presents. `"sheet"` slides it up from the bottom of the screen with the input in its header, where it can be swiped away, and `"auto"` does that on small touch screens. A tap that opens a sheet leaves the keyboard closed until the input in the header is tapped. Decided each time it opens; the server renders `"popover"` for `"auto"`.
    * @defaultValue "popover"
    */
-  presentation?: PresentationSetting<"popover">
+  presentation?: PresentationSetting<"popover"> | Unset
   /** Disables the combobox like a native input: it can't be focused or changed, and the value isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the combobox focusable and its value submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until a value is selected, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. Without one, the combobox submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the combobox isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Opens, closes, reads and sets the combobox from anywhere. Create one with `createComboboxController()`. */
-  controller?: ComboboxController<any, any>
+  controller?: ComboboxController<any, any> | Unset
 } & DismissOptions<ComboboxOpenChangeReason> &
   PrimitiveOptions
 
@@ -440,17 +450,17 @@ type ComboboxContentProps = PositionProps &
      * Gap between the input and the list, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the input, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Whether the list stays in the page, hidden, while closed.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 /**
@@ -459,13 +469,13 @@ type ComboboxContentProps = PositionProps &
  */
 type ComboboxItemProps<T = string> = {
   /** The text the input shows once chosen, and filtering matches, when the content isn't plain text. Not the accessible name: use `aria-label` for that. */
-  label?: string
+  label?: string | Unset
   /** More words filtering matches. */
-  keywords?: string[]
+  keywords?: string[] | Unset
   /** Keeps the item from being chosen. The keyboard and the pointer skip it. Sets `data-disabled` and `aria-disabled`. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** The item's position among all visible items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`. */
-  index?: number
+  index?: number | Unset
   /** What the value becomes when the item is chosen. A string, or any value with `itemToValue`. */
   value: T
 }
@@ -476,12 +486,12 @@ type ComboboxItemProps<T = string> = {
  */
 type ComboboxCreateProps = {
   /** Runs with the input's text when the create option is chosen. It doesn't change the value by itself. Return a Promise to mark the option pending until it settles; the list closes (or the input empties, with `multiple`) once it resolves. */
-  onCreate?: (query: string) => unknown
+  onCreate?: ((query: string) => unknown) | Unset
   /**
    * How many characters the text needs before the option shows.
    * @defaultValue 1
    */
-  minLength?: number
+  minLength?: number | Unset
 }
 
 /**
@@ -502,7 +512,7 @@ type ComboboxClearProps = {
    * Whether the clear button stays in the page while there's nothing to clear.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**
@@ -511,12 +521,12 @@ type ComboboxClearProps = {
  */
 type ComboboxValueProps = {
   /** With `multiple`, how many labels the `label` in its state shows before the rest are counted, as in "France, Chile and 2 more", joined the way the page's language joins lists, or in English with the default `getMoreLabel`. */
-  maxLabels?: number
+  maxLabels?: number | Unset
   /**
    * The words for the labels past `maxLabels`.
    * @defaultValue (count) => `${count} more`
    */
-  getMoreLabel?: (count: number) => string
+  getMoreLabel?: ((count: number) => string) | Unset
 }
 
 /**
@@ -528,7 +538,7 @@ type ComboboxItemIndicatorProps = {
    * Whether the indicator stays in the page while its item isn't selected.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**

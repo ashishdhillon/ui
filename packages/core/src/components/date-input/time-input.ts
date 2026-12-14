@@ -17,6 +17,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -69,42 +70,44 @@ type TimeInputController = ReturnType<typeof createTimeInputController>
  */
 type TimeInputOptions = {
   /** The value: a time like `"14:30"`, or `"14:30:15"` with seconds, or `null`. Pass it to control the input. */
-  value?: string | null
+  value?: string | null | Unset
   /** The value it starts with, when uncontrolled, and goes back to when its form resets. */
-  defaultValue?: string | null
+  defaultValue?: string | null | Unset
   /**
    * Runs when the value wants to change: once every segment holds something,
    * and again with `null` when one is emptied. `details.cancel()` keeps the value.
    */
-  onValueChange?: (
-    value: string | null,
-    details: ChangeDetails<TimeInputValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: string | null,
+        details: ChangeDetails<TimeInputValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * The smallest unit it shows.
    * @defaultValue "minute"
    */
-  granularity?: TimeInputGranularity
+  granularity?: TimeInputGranularity | Unset
   /** A 12 or 24 hour clock. Defaults to the locale's. */
-  hourCycle?: HourCycle
+  hourCycle?: HourCycle | Unset
   /** The earliest time, like `"09:00"`. A time before it is invalid. */
-  min?: string
+  min?: string | Unset
   /** The latest time, like `"17:30"`. A time after it is invalid. */
-  max?: string
+  max?: string | Unset
   /** The language whose separators and clock it shows. Defaults to the page's. */
-  locale?: string
+  locale?: string | Unset
   /** Whether it can't be used. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Whether the value can be seen but not changed. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Whether a time must be entered before its form submits. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. */
-  name?: string
+  name?: string | Unset
   /** The id of the form it belongs to, when it isn't inside it. */
-  form?: string
+  form?: string | Unset
   /** Drives it from anywhere. Create one with `createTimeInputController()`. */
-  controller?: TimeInputController
+  controller?: TimeInputController | Unset
 } & PrimitiveOptions
 
 const { unavailable: _, ...timeOptionKinds } = optionKinds

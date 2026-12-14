@@ -23,7 +23,7 @@ render `state.segments`.
   }: PartProps<"div", TimeInputState> &
     Omit<TimeInputOptions, "value"> & {
       /** The time, like `14:30`, or null while empty. Bind it with `bind:value` to control the input. */
-      value?: string | null
+      value?: string | null | undefined
     } = $props()
 
   const primitive = timeInput as unknown as typeof dateInput

@@ -44,29 +44,29 @@ buttons, with an indicator that slides to the checked item.
     ...rest
   }: PartProps<"div", SegmentedControlState> & {
     /** The checked item's value. Bind it with `bind:value` to control it. `null` checks nothing. */
-    value?: T | null
+    value?: T | null | undefined
     /** The item checked at first, when uncontrolled. A form reset returns to it. */
-    defaultValue?: T | null
+    defaultValue?: T | null | undefined
     /** Disables every item: they can't be focused or changed, and the value isn't submitted. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the items focusable and the value submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until an item is checked. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the value submits under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when it isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Which way the items run, for styling and for screen readers. */
-    orientation?: SegmentedControlOrientation
+    orientation?: SegmentedControlOrientation | undefined
     /** Checks items from anywhere. Create one with `createSegmentedControlController()`. */
-    controller?: SegmentedControlController<T>
+    controller?: SegmentedControlController<T> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when an item or a form reset wants to change the value. `details.cancel()` stops it. */
-    onValueChange?: (value: T | null, details: Details) => void
+    onValueChange?: ((value: T | null, details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

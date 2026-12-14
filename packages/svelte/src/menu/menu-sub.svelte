@@ -29,22 +29,22 @@ A submenu. Put its `MenuSubTrigger` and `MenuSubContent` inside, in a menu's con
     children,
   }: {
     /** Whether the submenu is open. Bind it with `bind:open` to control the submenu. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the submenu starts open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** Milliseconds the pointer rests on a submenu trigger inside before its submenu opens. */
-    delay?: number
+    delay?: number | undefined
     /** Whether arrow keys wrap from the last item to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Opens, closes and inspects the submenu. Create one with `createMenuController()`. Triggers outside the menu can't connect to it. */
-    controller?: MenuController<any>
+    controller?: MenuController<any> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when the submenu wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the submenu has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
-    children?: Snippet
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const parent = useHandle(menuPrimitive)

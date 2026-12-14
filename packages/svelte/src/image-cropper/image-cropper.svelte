@@ -41,39 +41,43 @@ The root: a group around the image and its controls, busy until the image loads.
     ...rest
   }: PartProps<"div", ImageCropperState> & {
     /** The image's URL, like an object URL for a file someone picked. */
-    src?: string
+    src?: string | undefined
     /** The crop, in the image's own pixels, with its `rotation`, `flipX` and `flipY`. Bind it with `bind:crop` to control the cropper. */
-    crop?: ImageCrop
+    crop?: ImageCrop | undefined
     /** The crop at first, when uncontrolled. Without one, a crop at `aspectRatio` in the middle: four fifths of the largest in a box, the largest in a frame. */
-    defaultCrop?: ImageCrop
+    defaultCrop?: ImageCrop | undefined
     /** `"box"` moves and resizes a selection over the image; `"frame"` pans and zooms the image under a still one. */
-    mode?: ImageCropperMode
+    mode?: ImageCropperMode | undefined
     /** Keeps the crop's width over its height, like `1` for a square. */
-    aspectRatio?: number
+    aspectRatio?: number | undefined
     /** The selection's shape, as `data-shape`. Pass the same shape to `cropImage`. */
-    shape?: ImageCropperShape
+    shape?: ImageCropperShape | undefined
     /** The narrowest the crop gets, in image pixels. */
-    minWidth?: number
+    minWidth?: number | undefined
     /** The shortest the crop gets, in image pixels. */
-    minHeight?: number
+    minHeight?: number | undefined
     /** How far the crop magnifies the image, where 1 is the largest crop. */
-    maxZoom?: number
+    maxZoom?: number | undefined
     /** Stops every change. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Sets the crop from anywhere. Create one with `createImageCropperController()`. */
-    controller?: ImageCropperController
+    controller?: ImageCropperController | undefined
     /** Logs every crop change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs while the crop changes: on every step of a drag, a key or the wheel. `details.cancel()` keeps the crop. */
-    onCropChange?: (
-      crop: Required<ImageCrop>,
-      details: ImageCropperCropChangeDetails
-    ) => void
+    onCropChange?:
+      | ((
+          crop: Required<ImageCrop>,
+          details: ImageCropperCropChangeDetails
+        ) => void)
+      | undefined
     /** Runs once an interaction that changed the crop ends. For saving. */
-    onCropCommit?: (
-      crop: Required<ImageCrop>,
-      details: ImageCropperCropCommitDetails
-    ) => void
+    onCropCommit?:
+      | ((
+          crop: Required<ImageCrop>,
+          details: ImageCropperCropCommitDetails
+        ) => void)
+      | undefined
   } = $props()
 
   const id = $props.id()

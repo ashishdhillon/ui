@@ -50,7 +50,7 @@ The root, and the hidden input that submits the number as is.
   }: PartProps<"div", NumberInputState> &
     Omit<NumberInputOptions, "value"> & {
       /** The value, or null for an empty field. Bind it with `bind:value` to control the field. */
-      value?: Value
+      value?: Value | undefined
     } = $props()
 
   const id = $props.id()

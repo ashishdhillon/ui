@@ -37,21 +37,21 @@ A button that stays pressed. Inside a ToggleGroup, the group decides whether it'
     ...rest
   }: PartProps<"button", ToggleState> & {
     /** Whether it's pressed. Bind it with `bind:pressed` to control the toggle. Inside a group, the group's value decides. */
-    pressed?: TogglePressedState
+    pressed?: TogglePressedState | undefined
     /** Whether it's pressed at first, when uncontrolled. */
-    defaultPressed?: TogglePressedState
+    defaultPressed?: TogglePressedState | undefined
     /** Identifies the toggle inside a group, whose value lists the pressed toggles' values. Defaults to a generated id. */
-    value?: string
+    value?: string | undefined
     /** Stops presses. Alone, the toggle is natively disabled, unless `focusableWhenDisabled` is set. Inside a group or a toolbar, it stays focusable with `aria-disabled`, so arrow keys still reach it. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps a disabled toggle in the tab order with `aria-disabled` instead of the native attribute. Toggles in a group or a toolbar always are. */
-    focusableWhenDisabled?: boolean
+    focusableWhenDisabled?: boolean | undefined
     /** Presses it from anywhere. Create one with `createToggleController()`. */
-    controller?: ToggleController
+    controller?: ToggleController | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when a press wants to change it. `details.reason` says why, and `details.cancel()` stops it. Inside a group, it runs before the group's `onValueChange`, and canceling it cancels the group's change too. */
-    onPressedChange?: (pressed: boolean, details: Details) => void
+    onPressedChange?: ((pressed: boolean, details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

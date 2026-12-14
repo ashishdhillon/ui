@@ -7,7 +7,7 @@ import {
   type FileInputState,
   type FileInputTriggerProps,
 } from "@ui-sdk/core/file-input"
-import { fileKey } from "@ui-sdk/core/renderer"
+import { fileKey, type InferredProps } from "@ui-sdk/core/renderer"
 import * as React from "react"
 import { useControllerEntry } from "./controller-target"
 import { controlRender, useFieldControl } from "./field-context"
@@ -191,7 +191,7 @@ function FileInputList({
 function FileInputItem({
   file: own,
   ...props
-}: DivProps<FileInputItemState> & Partial<FileInputItemProps>) {
+}: DivProps<FileInputItemState> & InferredProps<FileInputItemProps>) {
   const file = useItemFile("FileInputItem", own)
   const element = usePart(
     fileInput,
@@ -210,7 +210,7 @@ function FileInputItem({
 function FileInputItemRemove({
   file: own,
   ...props
-}: ButtonProps<FileInputItemRemoveState> & Partial<FileInputItemProps>) {
+}: ButtonProps<FileInputItemRemoveState> & InferredProps<FileInputItemProps>) {
   const file = useItemFile("FileInputItemRemove", own)
   return usePart(
     fileInput,

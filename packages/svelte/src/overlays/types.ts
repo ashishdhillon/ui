@@ -3,11 +3,11 @@
  * @stable
  */
 type OverlayHostToastProps = {
-  side?: "top" | "bottom"
-  align?: "start" | "center" | "end"
-  max?: number
-  expanded?: boolean
-  shortcut?: string | null
+  side?: "top" | "bottom" | undefined
+  align?: "start" | "center" | "end" | undefined
+  max?: number | undefined
+  expanded?: boolean | undefined
+  shortcut?: string | null | undefined
   [attribute: string]: unknown
 }
 

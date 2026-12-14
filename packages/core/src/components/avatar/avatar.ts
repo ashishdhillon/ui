@@ -8,6 +8,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { changeFrom } from "../../foundation/kernel/change"
 import { imageStatus } from "./image-status"
@@ -45,17 +46,19 @@ type AvatarOptions = {
    * `error` event, or undefined when the status was known at once, like for a
    * cached image.
    */
-  onLoadingStatusChange?: (
-    status: AvatarLoadingStatus,
-    details: ChangeDetails<AvatarLoadingStatusChangeReason>
-  ) => void
+  onLoadingStatusChange?:
+    | ((
+        status: AvatarLoadingStatus,
+        details: ChangeDetails<AvatarLoadingStatusChangeReason>
+      ) => void)
+    | Unset
 } & PrimitiveOptions
 
 // Options only adapters pass.
 type AvatarInternalOptions = AvatarOptions & {
   // The fallback's delay, for adapters whose fallback may register after the
   // avatar binds, like web components upgrading in any order.
-  fallbackDelay?: number
+  fallbackDelay?: number | Unset
 }
 
 /**
@@ -69,7 +72,7 @@ type AvatarFallbackProps = {
    * fallback shows at once, server markup included.
    * @defaultValue 0
    */
-  delay?: number
+  delay?: number | Unset
 }
 
 /**

@@ -13,6 +13,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import {
@@ -103,76 +104,78 @@ type SliderController<Value extends number | number[] = number | number[]> =
  */
 type SliderOptions<Value extends number | number[] = number | number[]> = {
   /** The value: a number for one thumb, or an array with one number per thumb, like `[20, 80]` for a range. Pass it to control the slider. */
-  value?: Value
+  value?: Value | Unset
   /**
    * The value at first, when uncontrolled. A form reset returns to it.
    * @defaultValue min
    */
-  defaultValue?: Value
+  defaultValue?: Value | Unset
   /** Runs while the value changes: on every step of a drag or a key. `details.thumb` says which thumb moved, and `details.cancel()` stops it. */
-  onValueChange?: (value: Value, details: SliderValueChangeDetails) => void
+  onValueChange?:
+    ((value: Value, details: SliderValueChangeDetails) => void) | Unset
   /** Runs once an interaction that changed the value ends: the pointer lifts, the key comes up, or a screen reader adjusts it. For saving. */
-  onValueCommit?: (value: Value, details: SliderValueCommitDetails) => void
+  onValueCommit?:
+    ((value: Value, details: SliderValueCommitDetails) => void) | Unset
   /**
    * The lowest value.
    * @defaultValue 0
    */
-  min?: number
+  min?: number | Unset
   /**
    * The highest value. When the steps from `min` don't land on it, the highest step below it is the end.
    * @defaultValue 100
    */
-  max?: number
+  max?: number | Unset
   /**
    * How far one step moves, from `min`.
    * @defaultValue 1
    */
-  step?: number
+  step?: number | Unset
   /**
    * How far Page Up, Page Down and Shift with an arrow key move.
    * @defaultValue 10 steps
    */
-  largeStep?: number
+  largeStep?: number | Unset
   /**
    * How many steps apart neighbouring thumbs stay. Thumbs never pass each other.
    * @defaultValue 0
    */
-  minStepsBetweenThumbs?: number
+  minStepsBetweenThumbs?: number | Unset
   /**
    * The slider's axis. Vertical sliders grow upward.
    * @defaultValue "horizontal"
    */
-  orientation?: "horizontal" | "vertical"
+  orientation?: "horizontal" | "vertical" | Unset
   /**
    * Where a thumb sits on its value. `center` centers it there, so at the ends half of it hangs past
    * the track. `edge` keeps it inside: at `min` its start edge meets the track's start, at `max` its
    * end edge meets the track's end, and its center moves evenly between.
    * @defaultValue "center"
    */
-  thumbAlignment?: "center" | "edge"
+  thumbAlignment?: "center" | "edge" | Unset
   /** Disables it like a native control: thumbs can't be focused or moved, and nothing is submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps it focusable and submitted, but stops drags, keys and screen reader adjustments from changing it. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Marks it required, with `data-required`. A slider always has a value, so it never blocks a form. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name it submits under: the number, or a range as `"start/end"`. Without one, it submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when it isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /**
    * How values read, for screen readers and `SliderValue`: `Intl.NumberFormat`
    * options, like `{ style: "currency", currency: "EUR" }`, or a function of the value.
    */
-  format?: NumberFormat
+  format?: NumberFormat | Unset
   /**
    * The locale values are formatted in. Defaults to the page's `lang`, or the
    * browser's language without one, once the page is interactive. Server
    * markup uses English until then, so it never disagrees with the client.
    */
-  locale?: string
+  locale?: string | Unset
   /** Moves the slider from anywhere. Create one with `createSliderController()`. */
-  controller?: SliderController<Value>
+  controller?: SliderController<Value> | Unset
 } & PrimitiveOptions
 
 /** What adapters pass on top: the id the field around it gives its first thumb's input. */
@@ -197,7 +200,7 @@ type SliderThumbProps = {
    * Which value the thumb shows, from 0. Give each thumb of a range its own.
    * @defaultValue 0
    */
-  index?: number
+  index?: number | Unset
 }
 
 /**

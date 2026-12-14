@@ -4,6 +4,7 @@ import { descriptionId } from "./field-attrs"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 // A field set groups related fields under a legend. It renders a native
@@ -20,7 +21,7 @@ type FieldSetOptions = {
    * Disables every control inside it, except those in its legend, and leaves
    * them out of the form.
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
 } & PrimitiveOptions
 
 /**

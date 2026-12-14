@@ -30,17 +30,17 @@ triggers and between open menus. Each `Menu` inside joins it.
     ...rest
   }: PartProps<"div", MenubarState> & {
     /** Which arrow keys move between menus: left and right, or up and down. A vertical menubar opens its menus to the side. */
-    orientation?: MenubarOrientation
+    orientation?: MenubarOrientation | undefined
     /** Whether arrow keys wrap from the last menu to the first, between triggers and between open menus. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Stops every menu from opening. Triggers stay focusable with `aria-disabled`, so the menubar keeps its tab stop. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** The `modal` setting of every menu in the menubar that doesn't set its own. */
-    modal?: boolean | "pointer"
+    modal?: boolean | "pointer" | undefined
     /** Opens, closes and focuses the menubar from anywhere. Create one with `createMenubarController()`. */
-    controller?: MenubarController
+    controller?: MenubarController | undefined
     /** Logs every state change. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

@@ -46,6 +46,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { type DismissOptions } from "../../foundation/popups/dismissal"
 
@@ -194,106 +195,109 @@ type AutocompleteController = ReturnType<typeof createAutocompleteController>
  */
 type AutocompleteOptions = PortalProps & {
   /** The text. Pass it to control it. */
-  value?: string
+  value?: string | Unset
   /** The text at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: string
+  defaultValue?: string | Unset
   /** Runs when the text wants to change: typing, choosing a suggestion, a Clear part, a form reset or a controller. `details.cancel()` keeps it as it was. */
-  onValueChange?: (
-    value: string,
-    details: AutocompleteValueChangeDetails
-  ) => void
+  onValueChange?:
+    ((value: string, details: AutocompleteValueChangeDetails) => void) | Unset
   /** Whether the suggestions are open. Pass it to control them. */
-  open?: boolean
+  open?: boolean | Unset
   /**
    * Whether the suggestions start open, when uncontrolled.
    * @defaultValue false
    */
-  defaultOpen?: boolean
+  defaultOpen?: boolean | Unset
   /** Runs when the suggestions want to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<AutocompleteOpenChangeReason>
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: ChangeDetails<AutocompleteOpenChangeReason>
+      ) => void)
+    | Unset
   /** Runs once the suggestions have finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Runs with the text when Enter is pressed with no suggestion highlighted, or after choosing one
    * with `submitOnSelect`. The surrounding form submits next, unless the event's `preventDefault()` is called.
    */
-  onSubmit?: (value: string, details: AutocompleteSubmitDetails) => void
+  onSubmit?:
+    ((value: string, details: AutocompleteSubmitDetails) => void) | Unset
   /** The suggestions as data. Renders them for you, and filters them without rendering every one. */
-  items?: ListData<string>
+  items?: ListData<string> | Unset
   /** Suggestions shown instead of `items` while the field is empty, like recent searches, with `openOnFocus`. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items`. */
-  emptyItems?: ListData<string>
+  emptyItems?: ListData<string> | Unset
   /**
    * How typing narrows the suggestions: `"contains"`, `"startsWith"`, `"fuzzy"`, a function of the
    * item and the text, or `false` to keep every one, for results a server already filtered.
    * @defaultValue "contains"
    */
-  filter?: SearchFilter<string>
+  filter?: SearchFilter<string> | Unset
   /**
    * Whether typing completes the text with the first suggestion that starts with it, with the rest
    * selected after the caret: ArrowRight or End accepts it, Backspace and Escape take it back out,
    * and arrow keys fill in the suggestion they highlight.
    * @defaultValue false
    */
-  inlineComplete?: boolean
+  inlineComplete?: boolean | Unset
   /**
    * Whether the first suggestion is highlighted while typing, so Enter chooses it.
    * @defaultValue false
    */
-  autoHighlight?: boolean
+  autoHighlight?: boolean | Unset
   /**
    * Whether the suggestions open when the field gets focus, like recent searches, even before anything is typed.
    * @defaultValue false
    */
-  openOnFocus?: boolean
+  openOnFocus?: boolean | Unset
   /**
    * Whether choosing a suggestion submits, like a search box: `onSubmit` runs, then the form submits.
    * @defaultValue false
    */
-  submitOnSelect?: boolean
+  submitOnSelect?: boolean | Unset
   /**
    * Whether results are loading or failed, for the empty and status parts. Sets `aria-busy` on the list while loading.
    * @defaultValue "idle"
    */
-  status?: AsyncOptionsStatus
+  status?: AsyncOptionsStatus | Unset
   /** Runs when the highlight moves, with the suggestion's index among the visible ones, so a virtualized list can scroll to it. */
-  onHighlight?: (value: string | null, details: ListHighlightDetails) => void
+  onHighlight?:
+    ((value: string | null, details: ListHighlightDetails) => void) | Unset
   /** Runs when the highlight or scrolling reaches the last suggestion, so the next page can load, like `createAsyncOptions`'s `loadMore`. Not again for the same suggestions, unless the last load failed. */
-  onLoadMore?: () => void
+  onLoadMore?: (() => void) | Unset
   /**
    * What screen readers hear after typing pauses, when no `AutocompleteStatus` is rendered. Return null for nothing.
    * @defaultValue "3 results", "No results" or "Loading"
    */
-  announcement?: (change: ListAnnouncement) => string | null | undefined
+  announcement?:
+    ((change: ListAnnouncement) => string | null | undefined) | Unset
   /**
    * Whether arrow keys wrap from the last suggestion to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * `false`: the page stays usable while the suggestions are open. `"pointer"`: an outside press only closes them. `true`: also locks scroll and makes the rest of the page inert.
    * @defaultValue false, or true while it presents as a sheet
    */
-  modal?: Extract<Modal, boolean | "pointer">
+  modal?: Extract<Modal, boolean | "pointer"> | Unset
   /**
    * How the suggestions present. `"sheet"` slides them up from the bottom of the screen with the field in its header, where they can be swiped away, and `"auto"` does that on small touch screens. A tap that opens a sheet leaves the keyboard closed until the field in the header is tapped. Decided each time they open; the server renders `"popover"` for `"auto"`.
    * @defaultValue "popover"
    */
-  presentation?: PresentationSetting<"popover">
+  presentation?: PresentationSetting<"popover"> | Unset
   /** Disables the field like a native input: it can't be focused or changed, and its text isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the field focusable and its text submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission while the field is empty, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the text submits under. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the field isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Opens, closes, reads and sets the autocomplete from anywhere. Create one with `createAutocompleteController()`. */
-  controller?: AutocompleteController
+  controller?: AutocompleteController | Unset
 } & DismissOptions<AutocompleteOpenChangeReason> &
   PrimitiveOptions
 
@@ -317,17 +321,17 @@ type AutocompleteContentProps = PositionProps &
      * Gap between the field and the suggestions, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the field, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Whether the suggestions stay in the page, hidden, while closed.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 /**
@@ -338,13 +342,13 @@ type AutocompleteItemProps = {
   /** Identifies the suggestion. Choosing it fills the field with its `label`, or with this when there's none. */
   value: string
   /** The text the field gets and filtering matches, when the content isn't plain text. Not the accessible name: use `aria-label` for that. */
-  label?: string
+  label?: string | Unset
   /** More words filtering matches. */
-  keywords?: string[]
+  keywords?: string[] | Unset
   /** Keeps the suggestion from being chosen. Sets `data-disabled` and `aria-disabled`. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** The suggestion's position among all visible ones, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`. */
-  index?: number
+  index?: number | Unset
 }
 
 /**
@@ -356,7 +360,7 @@ type AutocompleteClearProps = {
    * Whether the clear button stays in the page while the field is empty.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**

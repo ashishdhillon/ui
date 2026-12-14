@@ -68,72 +68,76 @@ A text field that suggests as you type. The text is the value. Renders no elemen
     children,
   }: {
     /** The text. Bind it with `bind:value` to control it. */
-    value?: string
+    value?: string | undefined
     /** The text at first, when uncontrolled. A form reset returns to it. */
-    defaultValue?: string
+    defaultValue?: string | undefined
     /** Whether the suggestions are open. Bind it with `bind:open` to control them. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the suggestions start open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** The suggestions as data. Renders them for you, and filters them without rendering every one. */
-    items?: ListData<string>
+    items?: ListData<string> | undefined
     /** Suggestions shown instead of `items` while the field is empty, like recent searches, with `openOnFocus`. Needs `items`. */
-    emptyItems?: ListData<string>
+    emptyItems?: ListData<string> | undefined
     /** What screen readers hear after typing pauses, when no `AutocompleteStatus` is rendered. Return null for nothing. */
-    announcement?: (change: ListAnnouncement) => string | null | undefined
+    announcement?:
+      ((change: ListAnnouncement) => string | null | undefined) | undefined
     /** How typing narrows the suggestions: `"contains"`, `"startsWith"`, `"fuzzy"`, a function of the item and the text, or `false` to keep every one, for results a server already filtered. */
-    filter?: SearchFilter<string>
+    filter?: SearchFilter<string> | undefined
     /** Whether typing completes the text with the first suggestion that starts with it, with the rest selected after the caret. */
-    inlineComplete?: boolean
+    inlineComplete?: boolean | undefined
     /** Whether the first suggestion is highlighted while typing, so Enter chooses it. */
-    autoHighlight?: boolean
+    autoHighlight?: boolean | undefined
     /** Whether the suggestions open when the field gets focus, even before anything is typed. */
-    openOnFocus?: boolean
+    openOnFocus?: boolean | undefined
     /** Whether choosing a suggestion submits, like a search box: `onSubmit` runs, then the form submits. */
-    submitOnSelect?: boolean
+    submitOnSelect?: boolean | undefined
     /** Whether results are loading or failed, for the empty and status parts. */
-    status?: AsyncOptionsStatus
+    status?: AsyncOptionsStatus | undefined
     /** Whether arrow keys wrap from the last suggestion to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** `false`: the page stays usable while the suggestions are open. `"pointer"`: an outside press only closes them. `true`: also locks scroll and makes the rest of the page inert. */
-    modal?: boolean | "pointer"
+    modal?: boolean | "pointer" | undefined
     /** How the suggestions present: a popover, a sheet with the field in its header, or `"auto"` for a sheet on small touch screens. */
-    presentation?: "auto" | "popover" | "sheet"
+    presentation?: "auto" | "popover" | "sheet" | undefined
     /** Disables the field like a native input. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the field focusable and its text submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until there's text. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the text submits under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when the field isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Opens, closes, reads and sets the autocomplete from anywhere. Create one with `createAutocompleteController()`. */
-    controller?: AutocompleteController
+    controller?: AutocompleteController | undefined
     /** Whether Escape, an outside press, focus or the window leaving, Android's back gesture, the screen reader's escape gesture and a swipe on a sheet can close the suggestions. Typing, the trigger, suggestions and the controller always can. */
-    dismissible?: boolean
+    dismissible?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the suggestions into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the text wants to change: typing, choosing a suggestion, a Clear part, a form reset or a controller. `details.cancel()` keeps it as it was. */
-    onValueChange?: (value: string, details: ValueDetails) => void
+    onValueChange?: ((value: string, details: ValueDetails) => void) | undefined
     /** Runs when the suggestions want to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the suggestions have finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs with the text when Enter is pressed with no suggestion highlighted, or after choosing one with `submitOnSelect`. The surrounding form submits next, unless the event's `preventDefault()` is called. */
-    onSubmit?: (value: string, details: AutocompleteSubmitDetails) => void
+    onSubmit?:
+      ((value: string, details: AutocompleteSubmitDetails) => void) | undefined
     /** Runs when the highlight moves, with the suggestion's index among the visible ones. */
-    onHighlight?: (value: string | null, details: ListHighlightDetails) => void
+    onHighlight?:
+      | ((value: string | null, details: ListHighlightDetails) => void)
+      | undefined
     /** Runs when the highlight or scrolling reaches the last suggestion, so the next page can load. */
-    onLoadMore?: () => void
+    onLoadMore?: (() => void) | undefined
     /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back, the screen reader's escape or a swipe. Focus or the window leaving is refused without it. */
-    onDismissAttempt?: (
-      details: DismissAttemptDetails<AutocompleteDismissReason>
-    ) => void
-    children?: Snippet
+    onDismissAttempt?:
+      | ((details: DismissAttemptDetails<AutocompleteDismissReason>) => void)
+      | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const id = $props.id()

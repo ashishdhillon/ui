@@ -30,17 +30,17 @@ articles that loads more as people scroll.
     ...rest
   }: PartProps<"div", TimelineState> & {
     /** Which arrow keys move between events: up and down, or left and right. */
-    orientation?: TimelineOrientation
+    orientation?: TimelineOrientation | undefined
     /** Whether arrow keys wrap from the last event to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Whether the events are a feed that loads more as people scroll, rather than a list. Each event becomes an article with its position, and Page Down and Page Up move between them from anywhere inside one. */
-    feed?: boolean
+    feed?: boolean | undefined
     /** Whether a feed is loading or changing events, which sets `aria-busy` so screen readers wait until it's done. Only a feed reads it. */
-    busy?: boolean
+    busy?: boolean | undefined
     /** Focuses an event from anywhere. Create one with `createTimelineController()`. */
-    controller?: TimelineController
+    controller?: TimelineController | undefined
     /** Logs every state change. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

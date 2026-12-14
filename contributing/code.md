@@ -40,6 +40,7 @@ Write code a highly skilled team would be glad to read, review and extend. Reada
 - **Non-null assertions (`!`) and casts only with a reason** the code makes obvious, or a comment. No `as never`.
 - **Public types carry JSDoc on every field.** That's the API reference. Every export of core's public entries and of every adapter entry has a JSDoc comment too, components and hooks included, since agents read the types to build components and people learn a part from its hover in their editor. Say what the part is and anything they must know, like the role it renders or where it goes, in the words of its docs page and the same words in every framework. A Svelte component takes a `<!-- @component -->` comment at the top of its file instead. `pnpm lint` checks it (`public-docs`). Each one but its types and its primitives is named on a docs page too, with what it's for (`public-docs-pages`).
 - **Every public export says how settled it is,** with `@stable` (follows semver) or `@experimental` (may change in any minor release). New blocks start experimental. `pnpm lint` checks it (`stability`).
+- **Optional props accept `undefined`** so wrappers can forward them with `exactOptionalPropertyTypes` on. In core, write `disabled?: boolean | Unset` to keep Vue's `defineProps` runtime checks. In an adapter, write `disabled?: boolean | undefined`. For callbacks, add the union to the function, not its return type.
 - **Avoid `Required<…>` on option types that grow.** Adding an option becomes a breaking type change for every caller.
 
 ## Performance

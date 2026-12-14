@@ -25,6 +25,7 @@ import type {
   Part,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { onProps } from "../../foundation/kernel/part"
 import { selects } from "../../foundation/kernel/selects"
@@ -64,20 +65,20 @@ type ToolbarOptions = {
    * Which arrow keys move between items: left and right, or up and down.
    * @defaultValue "horizontal"
    */
-  orientation?: ToolbarOrientation
+  orientation?: ToolbarOrientation | Unset
   /**
    * Whether arrow keys wrap from the last item to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Stops every item from being used. Items stay focusable with
    * `aria-disabled`, so the toolbar keeps its tab stop and stays discoverable.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Focuses the toolbar from anywhere. Create one with `createToolbarController()`. */
-  controller?: ToolbarController
+  controller?: ToolbarController | Unset
 } & PrimitiveOptions
 
 type ItemProps = {
@@ -86,15 +87,15 @@ type ItemProps = {
    * so arrow keys still reach it and a tooltip can say why.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Whether a disabled item stays reachable with arrow keys. Turn it off to
    * skip it, natively disabled.
    * @defaultValue true
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /** @internal Whether the group the item sits in is disabled. Set by each framework. */
-  groupDisabled?: boolean
+  groupDisabled?: boolean | Unset
 }
 
 type GroupProps = {
@@ -102,7 +103,7 @@ type GroupProps = {
    * Disables every item in the group. They stay focusable with `aria-disabled`.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 /**

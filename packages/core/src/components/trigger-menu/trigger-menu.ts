@@ -35,6 +35,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import type {
@@ -278,66 +279,73 @@ type TriggerMenuOptions<T = string> = PortalProps & {
   /** The texts that open the menu, and what each one lists. */
   triggers: TriggerDefinition<T>[]
   /** The editor the menu reads and writes, for editors without a part of their own, like Tiptap. TriggerMenuInput and a surrounding TokenInput set it for you. */
-  editor?: TextEditorAdapter
+  editor?: TextEditorAdapter | Unset
   /** Whether the menu is open. Pass it to control it; it shows only while there's a match. */
-  open?: boolean
+  open?: boolean | Unset
   /** Runs when the menu wants to open or close. `details.reason` says why, `details.trigger` which trigger, and `details.cancel()` stops it. */
-  onOpenChange?: (
-    open: boolean,
-    details: ChangeDetails<TriggerMenuOpenChangeReason> & {
-      trigger: string | null
-    }
-  ) => void
+  onOpenChange?:
+    | ((
+        open: boolean,
+        details: ChangeDetails<TriggerMenuOpenChangeReason> & {
+          trigger: string | null
+        }
+      ) => void)
+    | Unset
   /** Runs once the menu has finished opening or closing, after any animation. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /** Runs when the text after the trigger changes. Read-only: it's the editor's text. `details.argument` names the argument being typed. */
-  onQueryChange?: (
-    query: string,
-    details: ChangeDetails<TriggerMenuQueryChangeReason> & {
-      trigger: string
-      argument?: string
-    }
-  ) => void
+  onQueryChange?:
+    | ((
+        query: string,
+        details: ChangeDetails<TriggerMenuQueryChangeReason> & {
+          trigger: string
+          argument?: string
+        }
+      ) => void)
+    | Unset
   /**
    * Runs when an item, with every required argument, is chosen. The default insertion follows
    * unless `details.preventDefault()`. Return a Promise and a token is inserted at once as pending,
    * updated with what it resolves to and removed if it rejects; the menu closes either way.
    */
-  onSelect?: (
-    value: T,
-    details: TriggerMenuSelectDetails<T>
-  ) => void | Promise<void | Partial<TokenInsert>>
+  onSelect?:
+    | ((
+        value: T,
+        details: TriggerMenuSelectDetails<T>
+      ) => void | Promise<void | Partial<TokenInsert>>)
+    | Unset
   /**
    * What screen readers hear once an `onSelect` Promise has been pending for a second, so a slow action
    * doesn't pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
   /**
    * Whether items that come from outside are loading or failed, for the status and empty parts. Loaders report their own.
    * @defaultValue "idle"
    */
-  status?: AsyncOptionsStatus
+  status?: AsyncOptionsStatus | Unset
   /**
    * Whether the first match is highlighted so Enter and Tab choose it. Visual only: screen readers
    * hear about it once an arrow key moves the highlight, so typed characters keep being echoed.
    * @defaultValue true
    */
-  autoHighlight?: boolean
+  autoHighlight?: boolean | Unset
   /** Runs when the highlight moves, with the item's index among the visible items, so a virtualized list can scroll to it. */
-  onHighlight?: (value: T | null, details: ListHighlightDetails) => void
+  onHighlight?:
+    ((value: T | null, details: ListHighlightDetails) => void) | Unset
   /**
    * Whether arrow keys wrap from the last item to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Reopens a match dismissed with Escape, with the caret in it.
    * @defaultValue "ctrl+space"
    */
-  shortcut?: string
+  shortcut?: string | Unset
   /** Opens, closes and inserts from anywhere. Create one with `createTriggerMenuController()`. */
-  controller?: TriggerMenuController
+  controller?: TriggerMenuController | Unset
 } & DismissOptions<TriggerMenuOpenChangeReason> &
   PrimitiveOptions
 
@@ -361,17 +369,17 @@ type TriggerMenuContentProps = PositionProps &
      * Gap between the line of text and the list, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the text, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Whether the list stays in the page, hidden, while closed.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 /**
@@ -382,18 +390,20 @@ type TriggerMenuItemProps<T = string> = {
   /** What `onSelect` receives when the item is chosen. */
   value: T
   /** The text inserted and matched, when the content isn't plain text. */
-  label?: string
+  label?: string | Unset
   /** More words filtering matches. */
-  keywords?: string[]
+  keywords?: string[] | Unset
   /** Keeps the item from being chosen. It can still be highlighted, as the listbox pattern asks. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`. */
-  index?: number
+  index?: number | Unset
   /** Runs before the menu's `onSelect`. `details.preventDefault()` skips the default insertion. */
-  onSelect?: (
-    value: T,
-    details: TriggerMenuSelectDetails<T>
-  ) => void | Promise<void | Partial<TokenInsert>>
+  onSelect?:
+    | ((
+        value: T,
+        details: TriggerMenuSelectDetails<T>
+      ) => void | Promise<void | Partial<TokenInsert>>)
+    | Unset
 }
 
 /**

@@ -13,6 +13,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import {
   checkedAttribute,
@@ -63,13 +64,13 @@ type CheckboxController = ReturnType<typeof createCheckboxController>
  */
 type CheckboxOptions = ToggleOptions<CheckedState> & {
   /** Toggles it from anywhere. Create one with `createCheckboxController()`. */
-  controller?: CheckboxController
+  controller?: CheckboxController | Unset
   /**
    * Makes it the parent of its group: it checks or unchecks every checkbox in
    * the group, and shows checked, unchecked or indeterminate from them.
    * @defaultValue false
    */
-  parent?: boolean
+  parent?: boolean | Unset
 } & PrimitiveOptions
 
 /** What adapters pass on top: the group a checkbox belongs to, found from context. */
@@ -90,7 +91,7 @@ type CheckboxIndicatorProps = {
    * or animated in both states.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 /**

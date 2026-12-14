@@ -41,6 +41,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -192,52 +193,54 @@ type CommandController = ReturnType<typeof createCommandController>
  */
 type CommandOptions = {
   /** The highlighted command's value. Pass it to control the highlight. `null` highlights nothing. */
-  value?: string | null
+  value?: string | null | Unset
   /** The command highlighted at first, when uncontrolled. Without it, the first command is, with `autoHighlight`. */
-  defaultValue?: string | null
+  defaultValue?: string | null | Unset
   /** Runs when the highlight moves: arrow keys, the pointer, typing, a page change or a controller. `details.index` says where the command is, for virtualized lists. */
-  onValueChange?: (
-    value: string | null,
-    details: CommandValueChangeDetails
-  ) => void
+  onValueChange?:
+    ((value: string | null, details: CommandValueChangeDetails) => void) | Unset
   /** The search text, which filters the commands. Pass it to control it. */
-  query?: string
+  query?: string | Unset
   /** The search text at first, when uncontrolled. */
-  defaultQuery?: string
+  defaultQuery?: string | Unset
   /** Runs when the search text wants to change: typing, opening a page, going back, or a controller. */
-  onQueryChange?: (
-    query: string,
-    details: TextChangeDetails<CommandQueryChangeReason>
-  ) => void
+  onQueryChange?:
+    | ((
+        query: string,
+        details: TextChangeDetails<CommandQueryChangeReason>
+      ) => void)
+    | Unset
   /** The stack of open pages, from the first page opened to the current one. Pass it to control it. */
-  pages?: string[]
+  pages?: string[] | Unset
   /**
    * The pages open at first, when uncontrolled.
    * @defaultValue []
    */
-  defaultPages?: string[]
+  defaultPages?: string[] | Unset
   /** Runs when a page opens or Backspace or Escape goes back. */
-  onPagesChange?: (
-    pages: string[],
-    details: ChangeDetails<CommandPagesChangeReason>
-  ) => void
+  onPagesChange?:
+    | ((
+        pages: string[],
+        details: ChangeDetails<CommandPagesChangeReason>
+      ) => void)
+    | Unset
   /**
    * Runs when a command runs, with its value: Enter, a click, or its shortcut. Return a Promise to
    * mark the command pending until it settles: it gets `data-pending`, `aria-busy` and
    * `aria-disabled`, and running it again waits. A rejection puts the reason in its `error` state
    * until the next run.
    */
-  onAction?: (value: string, details: CommandActionDetails) => unknown
+  onAction?: ((value: string, details: CommandActionDetails) => unknown) | Unset
   /**
    * What screen readers hear once a command has been pending for a second, so a slow action
    * doesn't pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
   /** The commands as data. Renders them for you, ranked as the user types, with pages for commands that have `items`. */
-  items?: CommandData
+  items?: CommandData | Unset
   /** Commands shown instead of `items` on the first page while the search is empty, like recent or suggested ones. Groups work, like `{ type: "group", label: "Suggestions", items }`. Needs `items`. */
-  emptyItems?: CommandData
+  emptyItems?: CommandData | Unset
   /**
    * How typing narrows the list: `"fuzzy"` keeps commands with the text's letters in order, best
    * matches first; `"contains"` and `"startsWith"` match the text itself. A function returns a score
@@ -245,32 +248,33 @@ type CommandOptions = {
    * Composed commands keep their order, and data commands are ranked by score.
    * @defaultValue "fuzzy"
    */
-  filter?: SearchFilter<string>
+  filter?: SearchFilter<string> | Unset
   /**
    * Whether the first command is highlighted while nothing else is, and the best match as the user
    * types, so Enter runs it.
    * @defaultValue true
    */
-  autoHighlight?: boolean
+  autoHighlight?: boolean | Unset
   /**
    * Whether arrow keys wrap from the last command to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Whether results are loading or failed, for the empty and status parts. Sets `aria-busy` on the list while loading.
    * @defaultValue "idle"
    */
-  status?: AsyncOptionsStatus
+  status?: AsyncOptionsStatus | Unset
   /** Runs when the highlight or scrolling reaches the last command, so the next page can load, like `createAsyncOptions`'s `loadMore`. Not again for the same commands, unless the last load failed. */
-  onLoadMore?: () => void
+  onLoadMore?: (() => void) | Unset
   /**
    * What screen readers hear after typing pauses, when no `CommandStatus` is rendered. Return null for nothing.
    * @defaultValue "3 results", "No results" or "Loading"
    */
-  announcement?: (change: ListAnnouncement) => string | null | undefined
+  announcement?:
+    ((change: ListAnnouncement) => string | null | undefined) | Unset
   /** Reads and drives the list from anywhere. Create one with `createCommandController()`. */
-  controller?: CommandController
+  controller?: CommandController | Unset
 } & PrimitiveOptions
 
 /**
@@ -279,26 +283,26 @@ type CommandOptions = {
  */
 type CommandItemProps = {
   /** Passed to `onAction` and `onValueChange`, and identifies the command. Without it, one is generated. */
-  value?: string
+  value?: string | Unset
   /** The text the search matches, when the content isn't plain text. Not the accessible name: use `aria-label` for that. */
-  label?: string
+  label?: string | Unset
   /** More words the search matches. */
-  keywords?: string[]
+  keywords?: string[] | Unset
   /** Keeps the command from running. Arrow keys and the pointer skip it. Sets `data-disabled` and `aria-disabled`. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** A keyboard shortcut that runs the command while it's in the page, like `"mod+p"`. Sets `aria-keyshortcuts`, and a `CommandShortcut` inside shows it. */
-  shortcut?: string
+  shortcut?: string | Unset
   /** The page choosing this command opens, by the `value` of a `CommandPage`. */
-  page?: string
+  page?: string | Unset
   /** The command's position among all visible commands, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`. */
-  index?: number
+  index?: number | Unset
   /**
    * Runs when the command runs, before `onAction`, with the click or key press that ran it, or a
    * new `select` Event for a shortcut or a controller's `run()`. Call `event.preventDefault()` to
    * skip `onAction` and the page. Return a Promise to mark the command pending until it settles,
    * like `onAction`. `details.source` says how it was chosen, like `"agent"`.
    */
-  onSelect?: (event: Event, details: ActionDetails) => unknown
+  onSelect?: ((event: Event, details: ActionDetails) => unknown) | Unset
 }
 
 /**
@@ -307,7 +311,7 @@ type CommandItemProps = {
  */
 type CommandPageProps = {
   /** The page's name, which a command's `page` opens. Leave it out for the first page. */
-  value?: string
+  value?: string | Unset
 }
 
 /**
@@ -316,7 +320,7 @@ type CommandPageProps = {
  */
 type CommandShortcutProps = {
   /** The keys to show, like `"mod+p"`. Inside a command, its `shortcut`. */
-  shortcut?: string
+  shortcut?: string | Unset
 }
 
 /**

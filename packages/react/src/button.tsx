@@ -26,10 +26,12 @@ type ButtonProps = Omit<PartProps<"button", ButtonState>, "type" | "onClick"> &
      * The event's element is whatever `render` renders, like a link.
      * `details.source` says how it was pressed, for changes made after an `await`.
      */
-    onClick?: (
-      event: React.MouseEvent<HTMLElement>,
-      details: ButtonActionDetails
-    ) => unknown
+    onClick?:
+      | ((
+          event: React.MouseEvent<HTMLElement>,
+          details: ButtonActionDetails
+        ) => unknown)
+      | undefined
   }
 
 /**

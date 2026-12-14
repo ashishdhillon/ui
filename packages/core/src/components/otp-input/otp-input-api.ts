@@ -26,6 +26,7 @@ import { isComposing, on, onDocument } from "../../foundation/kernel/events"
 import type {
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import {
   createChange,
@@ -56,70 +57,74 @@ type OTPInputChangeOptions = ChangeOptions<OTPInputValueChangeReason>
 /** The options the one-time code model takes, before the `controller` option. */
 type OTPInputOptions = {
   /** The code, for a controlled input. */
-  value?: string
+  value?: string | Unset
   /**
    * The code it starts with, when uncontrolled. A form reset returns here.
    * @defaultValue ""
    */
-  defaultValue?: string
+  defaultValue?: string | Unset
   /**
    * Runs when the code changes: typing or deleting (`"input-change"`), a
    * paste (`"paste"`), the browser's undo and redo, a form reset, or a
    * controller. Autofill and codes from the keyboard's suggestions are
    * `"input-change"`. `details.cancel()` keeps the code as it was.
    */
-  onValueChange?: (
-    value: string,
-    details: ChangeDetails<OTPInputValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: string,
+        details: ChangeDetails<OTPInputValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * Runs when a change fills every slot, with the whole code, like to verify
    * it. A controller filling it counts, so does a code that changes while full.
    */
-  onValueCommit?: (
-    value: string,
-    details: CommitDetails<OTPInputValueChangeReason>
-  ) => void
+  onValueCommit?:
+    | ((
+        value: string,
+        details: CommitDetails<OTPInputValueChangeReason>
+      ) => void)
+    | Unset
   /**
    * How many characters the code has, one slot each.
    * @defaultValue 6
    */
-  maxLength?: number
+  maxLength?: number | Unset
   /**
    * Which characters it accepts: `"digits"`, `"letters"`, `"alphanumeric"`,
    * or a regular expression each character must match, like `/[A-F0-9]/i`.
    * Anything else typed, pasted or dropped is ignored.
    * @defaultValue "digits"
    */
-  pattern?: OTPInputPattern
+  pattern?: OTPInputPattern | Unset
   /**
    * The keyboard touch screens show.
    * @defaultValue "numeric" for digits, "text" otherwise
    */
-  inputMode?: "numeric" | "text" | "decimal" | "tel" | "none"
+  inputMode?: "numeric" | "text" | "decimal" | "tel" | "none" | Unset
   /**
    * Where the invisible input keeps its text and caret. It decides where the
    * browser puts its own popups, like the paste menu on phones.
    * `"start"` and `"end"` follow the reading direction.
    * @defaultValue "start"
    */
-  textAlign?: "start" | "center" | "end"
+  textAlign?: "start" | "center" | "end" | Unset
   /**
    * The input's `autocomplete`. `"one-time-code"` lets phones offer a code
    * from a message, and password managers fill it.
    * @defaultValue "one-time-code"
    */
-  autoComplete?: string
+  autoComplete?: string | Unset
   /** Disables it like a native input: it can't be focused, and isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Makes it read-only: focusable and submitted, but the code can't change. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Requires a code before the form submits. A partial code is too short either way. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name it submits the code under. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when it isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /** Reads and writes the code from anywhere. Create one with `createOTPInputController()`. */
   controller?: unknown
 } & PrimitiveOptions

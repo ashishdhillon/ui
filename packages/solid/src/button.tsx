@@ -47,6 +47,7 @@ type ButtonProps = Omit<PartProps<"button", ButtonState>, "type" | "onClick"> &
     onClick?:
       | ButtonClickHandlers["handler"]
       | { 0: ButtonClickHandlers["bound"]; 1: any }
+      | undefined
   }
 
 /**

@@ -27,6 +27,7 @@ import type {
   BaseSlotProps,
   RoleFields,
   SlotDefinition,
+  Unset,
 } from "../kernel/primitive-types"
 import type { Store } from "../kernel/store"
 import { type ValueSelection } from "./listbox-value"
@@ -274,7 +275,7 @@ function optionSeparatorPart<
 
 type EmptyProps = {
   /** @internal Hides the message while the list has items, for web components that can't skip rendering it. */
-  stash?: boolean
+  stash?: boolean | Unset
 }
 
 // Shown while no item matches. It stays in the page, so its message is announced when it appears.
@@ -493,7 +494,12 @@ function groupLabelPart<State extends GroupLabelsState, Api>() {
     }),
     bind: (el, { store, props }) =>
       keyWhileBound(store, "groupLabels", props.group!),
-  } satisfies SlotDefinition<State, Api, { group?: string } & BaseSlotProps, {}>
+  } satisfies SlotDefinition<
+    State,
+    Api,
+    { group?: string | Unset } & BaseSlotProps,
+    {}
+  >
 }
 
 function arrowPart<

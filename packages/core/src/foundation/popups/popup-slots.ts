@@ -7,7 +7,7 @@ import { checkName } from "#name-check"
 import { flagWhileBound, later, settleFlag } from "../kernel/bound-keys"
 import { openAttrs } from "../kernel/attrs"
 import { onProps } from "../kernel/part"
-import type { Part, SlotFactory } from "../kernel/primitive-types"
+import type { Part, SlotFactory, Unset } from "../kernel/primitive-types"
 import type { Store } from "../kernel/store"
 import { bindButtonElement } from "../platform/button"
 import type { PortalProps, PositionProps } from "../platform/position"
@@ -29,12 +29,12 @@ type PopupTriggerProps = {
    * Stops the trigger from opening the popup. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.
    * @defaultValue false
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /** Data for the content to render when this trigger opens the popup, like the row it belongs to. */
   payload?: unknown
 }
@@ -59,12 +59,12 @@ type PopupContentProps = PositionProps &
      * Gap between the trigger and the popup, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the trigger, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Where focus goes when the popup opens. `"auto"` picks the first focusable element, or the
      * popup itself when it has none, `"content"` focuses the popup and `"none"` leaves focus where
@@ -80,17 +80,18 @@ type PopupContentProps = PositionProps &
       | (string & {})
       | HTMLElement
       | (() => HTMLElement | null | undefined)
+      | Unset
     /**
      * Where focus goes when the popup closes while focus is inside it. `"trigger"` returns it to
      * the trigger and `"none"` leaves it.
      * @defaultValue "trigger"
      */
-    finalFocus?: PopupFocusTarget
+    finalFocus?: PopupFocusTarget | Unset
     /**
      * Whether the popup stays in the page, hidden, while closed. Its content keeps its state between opens.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 /**

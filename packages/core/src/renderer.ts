@@ -124,8 +124,10 @@ export { renderVersion, schemaOf } from "./foundation/kernel/primitive"
 export type {
   BaseSlotProps,
   Feature,
+  InferredProps,
   PrimitiveGeneric,
   PrimitiveSchema,
+  Unset,
   WithFeatures,
   WithGeneric,
 } from "./foundation/kernel/primitive-types"

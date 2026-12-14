@@ -39,29 +39,29 @@ A navigation landmark around the page links. Name it with `aria-label`.
     ...rest
   }: PartProps<"nav", PaginationState> & {
     /** The current page, from 1. Bind it with `bind:page` to control the pagination. */
-    page?: number
+    page?: number | undefined
     /** The page it starts on, when uncontrolled. */
-    defaultPage?: number
+    defaultPage?: number | undefined
     /** How many pages there are. Or pass `total` and `pageSize`. */
-    pageCount?: number
+    pageCount?: number | undefined
     /** How many items there are, for `pageCount` from `pageSize`. */
-    total?: number
+    total?: number | undefined
     /** How many items fit on a page, with `total`. */
-    pageSize?: number
+    pageSize?: number | undefined
     /** How many pages show on each side of the current one. */
-    siblings?: number
+    siblings?: number | undefined
     /** How many pages always show at each end. */
-    boundaries?: number
+    boundaries?: number | undefined
     /** The URL of a page. With it, parts are links that work before JavaScript loads. Without it, they're buttons. */
-    getHref?: (page: number) => string
+    getHref?: ((page: number) => string) | undefined
     /** Whether every page and step does nothing, like a step at its end. A controller still pages it. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Pages it from anywhere. Create one with `createPaginationController()`. */
-    controller?: PaginationController
+    controller?: PaginationController | undefined
     /** Logs every change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when the page wants to change. `details.cancel()` keeps the page, and stops a link from navigating. */
-    onPageChange?: (page: number, details: Details) => void
+    onPageChange?: ((page: number, details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

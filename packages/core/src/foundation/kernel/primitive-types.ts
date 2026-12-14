@@ -25,11 +25,21 @@ import type { Store } from "./store"
  */
 type Attrs = Record<string, string | undefined>
 
+// Vue's `defineProps` drops the runtime validator for `string | undefined`.
+// It skips unknown types inside intersections, so it keeps `String` here
+// while TypeScript still sees `Unset` as exactly `undefined`.
+type Unset = undefined & unknown
+
 /**
  * Props every slot accepts. `id` identifies one element among many in the same slot.
  * @stable
  */
-type BaseSlotProps = { id?: string }
+type BaseSlotProps = { id?: string | Unset }
+
+/** Props a part can leave to the item around it. */
+type InferredProps<Props> = {
+  [Key in keyof Props]?: Props[Key] | undefined
+}
 
 /**
  * The kind of value an option or a slot prop takes, which renderers read at
@@ -89,7 +99,7 @@ type PropSchema<Props> = {
  */
 type PrimitiveOptions = {
   /** Logs every state change with its reason to the console, in development builds. */
-  debug?: boolean
+  debug?: boolean | Unset
 }
 
 /** What adapters read about a primitive at runtime: its options and each slot's props, with their kinds. */
@@ -432,10 +442,12 @@ type ReasonFor<
   Key extends string,
   Kind extends string = "Change",
 > = Options extends {
-  [Callback in `on${Capitalize<Key>}${Kind}`]?: (
-    value: never,
-    details: infer Details extends { reason: string }
-  ) => unknown
+  [Callback in `on${Capitalize<Key>}${Kind}`]?:
+    | ((
+        value: never,
+        details: infer Details extends { reason: string }
+      ) => unknown)
+    | undefined
 }
   ? Details["reason"]
   : string
@@ -705,6 +717,7 @@ export {
   type ControlledBy,
   type EventMap,
   type Feature,
+  type InferredProps,
   type Named,
   type OptionsOf,
   type OptionsSchema,
@@ -727,6 +740,7 @@ export {
   type SlotProps,
   type StateOf,
   type TypesOf,
+  type Unset,
   type WithFeatures,
   type WithGeneric,
 }

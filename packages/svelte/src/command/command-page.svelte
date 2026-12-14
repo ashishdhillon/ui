@@ -13,7 +13,10 @@ Commands shown while this page is on top. Without `value`, it's the first page. 
   import { useHandlePart } from "../use-primitive.svelte"
   import { PageKey, type PageContext } from "./context"
 
-  let { value, children }: CommandPageProps & { children?: Snippet } = $props()
+  let {
+    value,
+    children,
+  }: CommandPageProps & { children?: Snippet | undefined } = $props()
 
   const command = useHandle(commandPrimitive)
   setContext<PageContext>(PageKey, () => value ?? null)

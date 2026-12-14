@@ -53,10 +53,12 @@ type ToastRegionProps = Omit<
 > &
   ToastRegionOptions & {
     /** Renders each toast, usually with `Toast` and its parts. Without it, each toast renders its title, description, action and cancel button. */
-    children?: (
-      toast: ToastData<React.ReactNode>,
-      item: ToastItem<React.ReactNode>
-    ) => React.ReactNode
+    children?:
+      | ((
+          toast: ToastData<React.ReactNode>,
+          item: ToastItem<React.ReactNode>
+        ) => React.ReactNode)
+      | undefined
     /** Where the region renders. Without top layer support, the body. */
     container?: PopupContainer
   }

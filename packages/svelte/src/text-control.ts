@@ -14,28 +14,27 @@ import type { SlotAttributes } from "./use-primitive.svelte"
  */
 type TextControlProps = {
   /** The text. Bind it with `bind:value` to control the field. */
-  value?: string
+  value?: string | undefined
   /** The text at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: string
+  defaultValue?: string | undefined
   /** Disables the field. Inside a Field, the Field's `disabled` applies too. */
-  disabled?: boolean
+  disabled?: boolean | undefined
   /** Makes the field read-only. A native `readonly` attribute does the same. */
-  readOnly?: boolean
+  readOnly?: boolean | undefined
   /** Makes the field required. */
-  required?: boolean
+  required?: boolean | undefined
   /** Reads and writes the field from anywhere. Create one with `createInputController()`. */
-  controller?: InputController
+  controller?: InputController | undefined
   /** Logs every change with its reason. */
-  debug?: boolean
+  debug?: boolean | undefined
   /**
    * Runs when the user types (`"input-change"`), a Clear part empties the
    * field (`"clear-press"`), a form resets (`"reset"`) or a controller writes
    * (`"imperative"`). `details.cancel()` keeps the text as it was.
    */
-  onValueChange?: (
-    value: string,
-    details: ChangeDetails<InputValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((value: string, details: ChangeDetails<InputValueChangeReason>) => void)
+    | undefined
 }
 
 /**
@@ -48,11 +47,13 @@ type TextPartProps<Tag extends "input" | "textarea", State> = Omit<
   "children" | "value" | "defaultValue" | "defaultvalue"
 > & { [attribute: string]: unknown } & {
   /** Renders your own element. Receives the props to spread on it and the part's state. */
-  render?: Snippet<
-    [{ props: SlotAttributes; state: State; children?: Snippet<[State]> }]
-  >
+  render?:
+    | Snippet<
+        [{ props: SlotAttributes; state: State; children?: Snippet<[State]> }]
+      >
+    | undefined
   /** Content. Receives the part's state. */
-  children?: Snippet<[State]>
+  children?: Snippet<[State]> | undefined
 }
 
 type Field = ReturnType<typeof useJoinField>

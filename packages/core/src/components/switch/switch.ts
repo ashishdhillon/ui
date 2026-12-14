@@ -16,6 +16,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -58,7 +59,7 @@ type SwitchController = ReturnType<typeof createSwitchController>
  */
 type SwitchOptions = ToggleOptions<boolean> & {
   /** Toggles it from anywhere. Create one with `createSwitchController()`. */
-  controller?: SwitchController
+  controller?: SwitchController | Unset
 } & PrimitiveOptions
 
 /**

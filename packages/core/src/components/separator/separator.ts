@@ -2,6 +2,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 
 /**
@@ -19,14 +20,14 @@ type SeparatorOptions = {
    * Which way the line runs. A vertical separator divides items in a row.
    * @defaultValue "horizontal"
    */
-  orientation?: SeparatorOrientation
+  orientation?: SeparatorOrientation | Unset
   /**
    * Hides the separator from assistive technology with `role="none"`, for a
    * line that's only visual. Leave it off when the separator divides content
    * a screen reader should hear as separate, like groups of menu items.
    * @defaultValue false
    */
-  decorative?: boolean
+  decorative?: boolean | Unset
 } & PrimitiveOptions
 
 /**

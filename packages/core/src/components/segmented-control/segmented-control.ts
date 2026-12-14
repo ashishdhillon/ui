@@ -11,6 +11,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import {
@@ -82,37 +83,39 @@ type SegmentedControlController<T extends string = string> = ReturnType<
  */
 type SegmentedControlOptions<T extends string = string> = {
   /** The checked item's value. Pass it to control the segmented control. `null` checks nothing. */
-  value?: T | null
+  value?: T | null | Unset
   /** The item checked at first, when uncontrolled. A form reset returns to it. */
-  defaultValue?: T | null
+  defaultValue?: T | null | Unset
   /** Runs when a user or a form reset wants to change the value. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T | null,
-    details: ChangeDetails<SegmentedControlValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: T | null,
+        details: ChangeDetails<SegmentedControlValueChangeReason>
+      ) => void)
+    | Unset
   /** Disables every item: they can't be focused or changed, and the value isn't submitted. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Keeps the items focusable and the value submitted, but stops changes. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Blocks form submission until an item is checked, with the browser's own message. */
-  required?: boolean
+  required?: boolean | Unset
   /** The name the value submits under. Without one, the segmented control submits nothing. */
-  name?: string
+  name?: string | Unset
   /** The id of a form to belong to, when the segmented control isn't inside that form. */
-  form?: string
+  form?: string | Unset
   /**
    * Whether arrow keys wrap from the last item to the first.
    * @defaultValue true
    */
-  loop?: boolean
+  loop?: boolean | Unset
   /**
    * Which way the items run, for styling and for screen readers. Arrow keys
    * on both axes move between items either way, as in any radio group.
    * @defaultValue "horizontal"
    */
-  orientation?: SegmentedControlOrientation
+  orientation?: SegmentedControlOrientation | Unset
   /** Checks items from anywhere. Create one with `createSegmentedControlController()`. */
-  controller?: SegmentedControlController<T>
+  controller?: SegmentedControlController<T> | Unset
 } & PrimitiveOptions
 
 /**
@@ -123,7 +126,7 @@ type SegmentedControlItemProps = {
   /** What the value becomes when this item is checked. */
   value: string
   /** Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked. */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 /**
@@ -164,7 +167,7 @@ type SegmentedControlItemState = {
  */
 type SegmentedControlIndicatorProps = {
   /** Whether it follows the item under the pointer, and goes back to the checked one when the pointer leaves the control. */
-  followHover?: boolean
+  followHover?: boolean | Unset
 }
 
 /**

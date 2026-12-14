@@ -17,7 +17,7 @@ be a snippet of the column's index that renders it, with a CalendarWeekday.
     ...rest
   }: Omit<HTMLAttributes<HTMLTableSectionElement>, "children"> & {
     /** Renders a column's header from its index, from 0, with a CalendarWeekday. */
-    children?: Snippet<[number]>
+    children?: Snippet<[number]> | undefined
   } = $props()
 
   const grid = useCalendarGrid("CalendarWeekdays")

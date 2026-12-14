@@ -909,11 +909,13 @@ type PartProps<
    * state, and its content, like a slider thumb's range input, which
    * `{@render children?.(state)}` renders inside.
    */
-  render?: Snippet<
-    [{ props: SlotAttributes; state: State; children?: Snippet<[State]> }]
-  >
+  render?:
+    | Snippet<
+        [{ props: SlotAttributes; state: State; children?: Snippet<[State]> }]
+      >
+    | undefined
   /** Content. Receives the part's state. */
-  children?: Snippet<[State]>
+  children?: Snippet<[State]> | undefined
 }
 
 export {

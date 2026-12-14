@@ -246,7 +246,7 @@ type SelectProps<T, Multiple extends boolean | undefined> = SelectOptions<
   T,
   Multiple
 > & {
-  multiple?: Multiple
+  multiple?: Multiple | undefined
 }
 type SelectComponent = {
   new <T = string>(

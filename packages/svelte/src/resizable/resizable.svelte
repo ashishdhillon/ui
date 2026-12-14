@@ -37,35 +37,33 @@ The group: lays its panels out along its orientation. `bind:layout` controls it.
     ...rest
   }: PartProps<"div", ResizableState> & {
     /** Each panel's size in percent, in panel order, like `[25, 75]`. Bind it with `bind:layout` to control the group. */
-    layout?: number[]
+    layout?: number[] | undefined
     /** The layout at first, when uncontrolled. Panels' own `defaultSize` is what a server renders, so prefer that with server rendering. */
-    defaultLayout?: number[]
+    defaultLayout?: number[] | undefined
     /** The direction panels are laid out in. Horizontal panels sit side by side, vertical ones stack. */
-    orientation?: "horizontal" | "vertical"
+    orientation?: "horizontal" | "vertical" | undefined
     /** Stops every handle: no drags, no keys, and handles leave the tab order. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** How far an arrow key moves a handle, in percent. */
-    step?: number
+    step?: number | undefined
     /** How far Shift with an arrow key moves a handle, in percent. */
-    largeStep?: number
+    largeStep?: number | undefined
     /** Saves the layout when an interaction completes and restores it on the next visit, under this key. */
-    autoSaveId?: string
+    autoSaveId?: string | undefined
     /** Where `autoSaveId` saves: anything with `getItem` and `setItem`, like a cookie store a server can read. */
-    storage?: ResizableStorage
+    storage?: ResizableStorage | undefined
     /** Resizes the group from anywhere. Create one with `createResizableController()`. */
-    controller?: ResizableController
+    controller?: ResizableController | undefined
     /** Logs every layout change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs while the layout changes: on every frame of a drag and every key. `details.cancel()` keeps the layout. */
-    onLayoutChange?: (
-      layout: number[],
-      details: ResizableLayoutChangeDetails
-    ) => void
+    onLayoutChange?:
+      | ((layout: number[], details: ResizableLayoutChangeDetails) => void)
+      | undefined
     /** Runs once an interaction that changed the layout ends: the pointer lifts, the key comes up, or a panel collapses. For saving. */
-    onLayoutCommit?: (
-      layout: number[],
-      details: ResizableLayoutCommitDetails
-    ) => void
+    onLayoutCommit?:
+      | ((layout: number[], details: ResizableLayoutCommitDetails) => void)
+      | undefined
   } = $props()
 
   const id = $props.id()

@@ -42,33 +42,36 @@ is always modal and never a sheet.
     children,
   }: {
     /** Whether the alert dialog is open. Bind it with `bind:open` to control the alert dialog. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the alert dialog starts open, when uncontrolled. Focus moves into it once it's on the page. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** Opens, closes and inspects the alert dialog from anywhere. Create one with `createAlertDialogController()` or `createConfirm()`. */
-    controller?: AlertDialogController<any, any>
+    controller?: AlertDialogController<any, any> | undefined
     /** Whether Escape, Android's back gesture and the screen reader's escape gesture can close the alert dialog. Close parts, triggers and the controller always can. */
-    dismissible?: boolean
+    dismissible?: boolean | undefined
     /** Elements that stay usable while the alert dialog makes the page inert. Elements, CSS selectors, or a function that returns elements, read when it opens. */
-    persistentElements?: (Element | string)[] | (() => Element[])
+    persistentElements?: (Element | string)[] | (() => Element[]) | undefined
     /** What screen readers hear once a Close part's action has been running for a second. Set it in the page's language. An empty string says nothing. */
-    pendingAnnouncement?: string
+    pendingAnnouncement?: string | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the popup into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the alert dialog wants to open or close. `details.reason` says why, `details.cancel()` stops it, and `details.returnValue` is the `value` of the Close part that closed it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the alert dialog has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when a trigger or a controller with another payload opens the alert dialog, before `onOpenChange`. `details.cancel()` keeps the previous payload. */
-    onPayloadChange?: (
-      payload: unknown,
-      details: ChangeDetails<AlertDialogPayloadChangeReason>
-    ) => void
+    onPayloadChange?:
+      | ((
+          payload: unknown,
+          details: ChangeDetails<AlertDialogPayloadChangeReason>
+        ) => void)
+      | undefined
     /** Runs when a dismissal was refused, because `dismissible` is false or a Close part's action is running. */
-    onDismissAttempt?: (details: DialogDismissAttemptDetails) => void
-    children?: Snippet
+    onDismissAttempt?:
+      ((details: DialogDismissAttemptDetails) => void) | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const id = $props.id()

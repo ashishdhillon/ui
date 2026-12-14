@@ -15,6 +15,7 @@ import type {
   Named,
   PrimitiveContext,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import { log } from "../../foundation/kernel/change"
 import type { ChangeSource } from "../../foundation/kernel/details"
@@ -31,26 +32,26 @@ type ButtonOptions = {
    * and its form doesn't submit through it, unless `focusableWhenDisabled` is set.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Keeps a disabled button in the tab order with `aria-disabled` instead of
    * the native attribute, so it can hold focus while it becomes disabled and
    * host a tooltip that says why. Presses still do nothing.
    * @defaultValue false
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /**
    * What a native button does in a form: `"submit"` submits it and `"reset"`
    * resets it. Ignored when the button renders as something else.
    * @defaultValue "button"
    */
-  type?: "button" | "submit" | "reset"
+  type?: "button" | "submit" | "reset" | Unset
   /**
    * What screen readers hear once the button has been pending for a second, so a slow action
    * doesn't pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
 } & PrimitiveOptions
 
 /**

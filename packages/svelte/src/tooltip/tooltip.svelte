@@ -29,36 +29,37 @@ A short label or hint that appears when the pointer rests on its trigger or keyb
     ...options
   }: {
     /** Whether the tooltip is open. Bind it with `bind:open` to control the tooltip. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the tooltip starts open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** Milliseconds the pointer rests on the trigger before the tooltip opens. While another tooltip is open, or was a moment ago, the next one opens at once. */
-    delay?: number
+    delay?: number | undefined
     /** Milliseconds before the tooltip closes once the pointer leaves the trigger and the tooltip. */
-    closeDelay?: number
+    closeDelay?: number | undefined
     /** Stops the tooltip from opening. The trigger keeps working. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Whether pressing the trigger opens and closes the tooltip, so touch screens can show it too. */
-    toggleable?: boolean
+    toggleable?: boolean | undefined
     /** Whether pressing the trigger closes the tooltip. */
-    closeOnPress?: boolean
+    closeOnPress?: boolean | undefined
     /** Whether the tooltip names its trigger (`"label"`) or adds a description to it (`"description"`). By default it names a trigger that has no name of its own. */
-    type?: "label" | "description"
+    type?: "label" | "description" | undefined
     /** The keyboard shortcut of what the trigger does, like `"mod+s"`, as a hint. A `TooltipShortcut` shows it. */
-    shortcut?: string
+    shortcut?: string | undefined
     /** Opens, closes and inspects the tooltip from anywhere, and connects triggers outside it. Create one with `createTooltipController()`. */
-    controller?: TooltipController<any>
+    controller?: TooltipController<any> | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the popup into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the tooltip wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the tooltip has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when the payload the content shows changes. `details.cancel()` keeps the previous one. */
-    onPayloadChange?: (payload: unknown, details: PayloadDetails) => void
-    children?: Snippet
+    onPayloadChange?:
+      ((payload: unknown, details: PayloadDetails) => void) | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const id = $props.id()

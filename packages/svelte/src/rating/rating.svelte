@@ -49,37 +49,38 @@ preview while a pointer moves over them. Its content renders once per star.
     ...rest
   }: PartProps<"div", RatingState> & {
     /** The score. Bind it with `bind:value` to control the rating. `null` means no score yet. */
-    value?: number | null
+    value?: number | null | undefined
     /** The score at first, when uncontrolled. A form reset returns to it. */
-    defaultValue?: number | null
+    defaultValue?: number | null | undefined
     /** How many stars there are. */
-    max?: number
+    max?: number | undefined
     /** The smallest change, as a fraction of a star: `0.5` makes half stars. */
-    step?: number
+    step?: number | undefined
     /** Lets a press on the checked star clear the score. */
-    deselectable?: boolean
+    deselectable?: boolean | undefined
     /** Disables every star: they can't be focused or changed, and the score isn't submitted. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Shows the score as an image, named by `getValueLabel`, that can't be changed. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Blocks form submission until there's a score. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the score submits under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when it isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Whether arrow keys wrap from the last star to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Whether a pointer over the stars previews the score it would pick. Defaults to `true`. */
-    previewOnHover?: boolean
+    previewOnHover?: boolean | undefined
     /** Names a score, for each star's radio and for a read-only rating. */
-    getValueLabel?: (value: number, max: number) => string
+    getValueLabel?: ((value: number, max: number) => string) | undefined
     /** Sets the score from anywhere. Create one with `createRatingController()`. */
-    controller?: RatingController
+    controller?: RatingController | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when a star or a form reset wants to change the score. `details.cancel()` stops it. */
-    onValueChange?: (value: number | null, details: Details) => void
+    onValueChange?:
+      ((value: number | null, details: Details) => void) | undefined
   } = $props()
 
   const id = $props.id()

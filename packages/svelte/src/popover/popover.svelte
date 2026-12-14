@@ -41,38 +41,39 @@ Rich content in a floating panel, opened from a button. Put its trigger and cont
     children,
   }: {
     /** Whether the popover is open. Bind it with `bind:open` to control the popover. */
-    open?: boolean
+    open?: boolean | undefined
     /** Whether the popover starts open, when uncontrolled. */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** `false` keeps the page usable, `true` traps focus and makes the page inert, `"trap-focus"` only traps focus. */
-    modal?: boolean | "trap-focus"
+    modal?: boolean | "trap-focus" | undefined
     /** Whether resting the pointer on the trigger opens the popover. */
-    openOnHover?: boolean
+    openOnHover?: boolean | undefined
     /** Milliseconds the pointer rests on the trigger before the popover opens, with `openOnHover`. */
-    delay?: number
+    delay?: number | undefined
     /** Milliseconds before the popover closes once the pointer leaves it, with `openOnHover`. */
-    closeDelay?: number
+    closeDelay?: number | undefined
     /** How the popover presents: a popover, a sheet, or `"auto"` for a sheet on small touch screens. */
-    presentation?: "auto" | "popover" | "sheet"
+    presentation?: "auto" | "popover" | "sheet" | undefined
     /** Opens, closes and inspects the popover from anywhere. Create one with `createPopoverController()`. */
-    controller?: PopoverController<any>
+    controller?: PopoverController<any> | undefined
     /** Whether Escape, an outside press, focus or the window leaving, Android's back gesture, the screen reader's escape gesture and a swipe on a sheet can close the popover. Triggers, Close parts and the controller always can. */
-    dismissible?: boolean
+    dismissible?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Renders the popup into this element instead of in place. */
     container?: PopupContainer
     /** Runs when the popover wants to open or close. `details.cancel()` stops it. */
-    onOpenChange?: (open: boolean, details: OpenDetails) => void
+    onOpenChange?: ((open: boolean, details: OpenDetails) => void) | undefined
     /** Runs once the popover has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | undefined
     /** Runs when the payload the content shows changes. `details.cancel()` keeps the previous one. */
-    onPayloadChange?: (payload: unknown, details: PayloadDetails) => void
+    onPayloadChange?:
+      ((payload: unknown, details: PayloadDetails) => void) | undefined
     /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back, the screen reader's escape or a swipe. Focus or the window leaving is refused without it. */
-    onDismissAttempt?: (
-      details: DismissAttemptDetails<PopoverDismissReason>
-    ) => void
-    children?: Snippet
+    onDismissAttempt?:
+      | ((details: DismissAttemptDetails<PopoverDismissReason>) => void)
+      | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const id = $props.id()

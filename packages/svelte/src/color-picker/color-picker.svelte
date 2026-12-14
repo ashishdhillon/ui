@@ -43,39 +43,37 @@ The root: a group around the picker's parts, and the hidden input the form submi
     ...rest
   }: PartProps<"div", ColorPickerState> & {
     /** The value, as a CSS color. Bind it with `bind:value` to control it. */
-    value?: string
+    value?: string | undefined
     /** The value at first, when uncontrolled. A form reset returns to it. */
-    defaultValue?: string
+    defaultValue?: string | undefined
     /** The space the parts edit in, which decides their channels. */
-    space?: ColorPickerSpace
+    space?: ColorPickerSpace | undefined
     /** How the value is written: `"hex"`, or a space in its CSS syntax. */
-    format?: ColorFormat
+    format?: ColorFormat | undefined
     /** The colors the value can hold: `"srgb"`, `"p3"`, or `false` for any. */
-    gamut?: ColorGamut | false
+    gamut?: ColorGamut | false | undefined
     /** Disables every part: they can't be focused or changed, and the value isn't submitted. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Keeps the parts focusable and the value submitted, but stops changes. */
-    readOnly?: boolean
+    readOnly?: boolean | undefined
     /** Marks it required, with `data-required`. */
-    required?: boolean
+    required?: boolean | undefined
     /** The name the value submits under. */
-    name?: string
+    name?: string | undefined
     /** The id of a form to belong to, when it isn't inside that form. */
-    form?: string
+    form?: string | undefined
     /** Sets the value from anywhere. Create one with `createColorPickerController()`. */
-    controller?: ColorPickerController
+    controller?: ColorPickerController | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs while the value changes. `details.cancel()` stops it. */
-    onValueChange?: (
-      value: string,
-      details: ColorPickerValueChangeDetails
-    ) => void
+    onValueChange?:
+      | ((value: string, details: ColorPickerValueChangeDetails) => void)
+      | undefined
     /** Runs once an interaction that changed the value ends. For saving. */
-    onValueCommit?: (
-      value: string,
-      details: ColorPickerValueCommitDetails
-    ) => void
+    onValueCommit?:
+      | ((value: string, details: ColorPickerValueCommitDetails) => void)
+      | undefined
   } = $props()
 
   const id = $props.id()

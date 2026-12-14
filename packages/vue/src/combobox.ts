@@ -120,7 +120,7 @@ type ComboboxProps<T, Multiple extends boolean | undefined> = ComboboxOptions<
   T,
   Multiple
 > & {
-  multiple?: Multiple
+  multiple?: Multiple | undefined
 }
 type ComboboxComponent = {
   new <T = string>(

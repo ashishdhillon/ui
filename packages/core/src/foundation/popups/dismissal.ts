@@ -6,6 +6,7 @@ import {
   type DismissAttemptDetails,
   type DismissAttemptReason,
 } from "../kernel/details"
+import type { Unset } from "../kernel/primitive-types"
 
 /** The options a dismissable layer takes, for the dismissals its `Reason` lists. */
 type DismissOptions<Reason extends string> = {
@@ -15,14 +16,16 @@ type DismissOptions<Reason extends string> = {
    * while it holds unsaved work, and ask in `onDismissAttempt`.
    * @defaultValue true
    */
-  dismissible?: boolean
+  dismissible?: boolean | Unset
   /**
    * Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back or
    * a swipe. Focus or the window leaving is refused without it. Ask "Discard changes?" here.
    */
-  onDismissAttempt?: (
-    details: DismissAttemptDetails<Extract<Reason, DismissAttemptReason>>
-  ) => void
+  onDismissAttempt?:
+    | ((
+        details: DismissAttemptDetails<Extract<Reason, DismissAttemptReason>>
+      ) => void)
+    | Unset
 }
 
 /**

@@ -27,7 +27,7 @@ import type {
 } from "../../foundation/kernel/details"
 import { createController } from "../../foundation/kernel/controller"
 import { definePrimitive } from "../../foundation/kernel/primitive"
-import type { Named } from "../../foundation/kernel/primitive-types"
+import type { Named, Unset } from "../../foundation/kernel/primitive-types"
 import {
   datePickerApi,
   initialDatePickerState,
@@ -197,62 +197,68 @@ type DatePickerOptions = Omit<
      * How many dates it selects: one, or a range from a start to an end, with an input for each.
      * @defaultValue "single"
      */
-    mode?: DatePickerMode
+    mode?: DatePickerMode | Unset
     /** The selected value: an ISO date, `[start, end]` in range mode, or `null`. Pass it to control the date picker. */
-    value?: DatePickerValue
+    value?: DatePickerValue | Unset
     /** The value it starts with, when uncontrolled, and goes back to when its form resets. */
-    defaultValue?: DatePickerValue
+    defaultValue?: DatePickerValue | Unset
     /**
      * Runs when a date is picked in the calendar (`"item-press"`), a typed date
      * is committed on Enter or blur (`"input-commit"`), a preset or Clear is
      * pressed, the form resets, or a controller sets it. A range changes once
      * both ends are set. `details.cancel()` keeps the value.
      */
-    onValueChange?: (
-      value: DatePickerValue,
-      details: ChangeDetails<DatePickerValueChangeReason>
-    ) => void
+    onValueChange?:
+      | ((
+          value: DatePickerValue,
+          details: ChangeDetails<DatePickerValueChangeReason>
+        ) => void)
+      | Unset
     /** Runs when the months the calendar shows want to change, as in Calendar, or a typed date or a preset turns them. */
-    onMonthChange?: (
-      month: ISOMonth,
-      details: ChangeDetails<DatePickerMonthChangeReason>
-    ) => void
+    onMonthChange?:
+      | ((
+          month: ISOMonth,
+          details: ChangeDetails<DatePickerMonthChangeReason>
+        ) => void)
+      | Unset
     /** Whether the popup is open. Pass it to control the popup. */
-    open?: boolean
+    open?: boolean | Unset
     /**
      * Whether the popup starts open, when uncontrolled.
      * @defaultValue false
      */
-    defaultOpen?: boolean
+    defaultOpen?: boolean | Unset
     /** Runs when the popup wants to open or close. `details.reason` says why, and `details.cancel()` stops it. */
-    onOpenChange?: (
-      open: boolean,
-      details: ChangeDetails<DatePickerOpenChangeReason>
-    ) => void
+    onOpenChange?:
+      | ((
+          open: boolean,
+          details: ChangeDetails<DatePickerOpenChangeReason>
+        ) => void)
+      | Unset
     /** Runs once the popup has finished opening or closing, after any animation. */
-    onOpenChangeComplete?: (open: boolean) => void
+    onOpenChangeComplete?: ((open: boolean) => void) | Unset
     /**
      * Whether picking a date, or a range's end, or pressing a preset closes the popup.
      * @defaultValue true
      */
-    closeOnSelect?: boolean
+    closeOnSelect?: boolean | Unset
     /**
      * How the popup presents. `"sheet"` slides it up from the bottom of the screen, and `"auto"` does that on small touch screens.
      * @defaultValue "popover"
      */
-    presentation?: PresentationSetting<"popover">
+    presentation?: PresentationSetting<"popover"> | Unset
     /** The name the date submits under, as an ISO date. In range mode, both ends submit under it unless `startName` and `endName` are set. */
-    name?: string
+    name?: string | Unset
     /** The name a range's start submits under. */
-    startName?: string
+    startName?: string | Unset
     /** The name a range's end submits under. */
-    endName?: string
+    endName?: string | Unset
     /** The id of the form it belongs to, when it isn't inside it. */
-    form?: string
+    form?: string | Unset
     /** Whether a date must be entered before its form submits. */
-    required?: boolean
+    required?: boolean | Unset
     /** Drives it from anywhere. Create one with `createDatePickerController()`. */
-    controller?: DatePickerController
+    controller?: DatePickerController | Unset
   } & DismissOptions<DatePickerOpenChangeReason>
 
 /**
@@ -351,7 +357,7 @@ type DatePickerInputProps = {
    * Whether it's a range's end. The input without it holds the start, or the date.
    * @defaultValue false
    */
-  end?: boolean
+  end?: boolean | Unset
 }
 
 /**
@@ -374,22 +380,22 @@ type DatePickerContentProps = PositionProps &
      * Gap between the input and the popup, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /**
      * Shift along the input, in pixels.
      * @defaultValue 0
      */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Where focus goes when the popup closes while focus is inside it.
      * @defaultValue "trigger"
      */
-    finalFocus?: PopupFocusTarget
+    finalFocus?: PopupFocusTarget | Unset
     /**
      * Whether the popup stays in the page, hidden, while closed. Its content keeps its state between opens.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 /**

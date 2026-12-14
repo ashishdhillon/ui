@@ -53,7 +53,7 @@ type RootProps<
   T extends Tag | undefined,
 > = T extends Tag
   ? Props<Options & PropsOf<P, RootSlot<P>>, State, T>
-  : Options & { children?: Snippet }
+  : Options & { children?: Snippet | undefined }
 
 // A generic primitive's types for parameters `T` and `U`, or the primitive's own without one.
 type GenericOf<P> = P extends { generic?: infer G extends PrimitiveGeneric }

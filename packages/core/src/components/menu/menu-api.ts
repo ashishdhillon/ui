@@ -45,7 +45,10 @@ import {
   withSource,
 } from "../../foundation/kernel/details"
 import { on } from "../../foundation/kernel/events"
-import type { PrimitiveContext } from "../../foundation/kernel/primitive-types"
+import type {
+  PrimitiveContext,
+  Unset,
+} from "../../foundation/kernel/primitive-types"
 import type { Store } from "../../foundation/kernel/store"
 import { shortcuts as shortcutManager } from "../../foundation/shortcuts/shortcuts"
 import { changeSource } from "../../foundation/kernel/input-source"
@@ -82,29 +85,29 @@ type Entry = {
 
 type ItemProps = {
   /** Passed to `onAction` when the item runs. */
-  value?: string
+  value?: string | Unset
   /**
    * The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.
    */
-  label?: string
+  label?: string | Unset
   /** Keeps the item focusable but stops it from running, as the menu pattern asks. Sets `data-disabled` and `aria-disabled`. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Styles the item as dangerous, like Delete. Sets `data-destructive`. */
-  destructive?: boolean
+  destructive?: boolean | Unset
   /** A keyboard shortcut like `"mod+n"`. Shows `⌘N` on Apple platforms and `Ctrl+N` elsewhere, and sets `aria-keyshortcuts`. */
-  shortcut?: string
+  shortcut?: string | Unset
   /**
    * Whether running the item closes the menu.
    * @defaultValue true
    */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | Unset
   /**
    * Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a
    * new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open
    * and skip `onAction`. Return a Promise to mark the item pending until it settles, like `onAction`.
    * `details.source` says how it was chosen, like `"agent"`.
    */
-  onSelect?: (event: Event, details: ActionDetails) => unknown
+  onSelect?: ((event: Event, details: ActionDetails) => unknown) | Unset
 }
 
 type TriggerProps = {
@@ -112,21 +115,21 @@ type TriggerProps = {
    * Stops the trigger from opening the menu. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.
    * @defaultValue false
    */
-  focusableWhenDisabled?: boolean
+  focusableWhenDisabled?: boolean | Unset
   /** Data for the content to render when this trigger opens the menu, like the row it belongs to. */
   payload?: unknown
   /** A keyboard shortcut that opens the menu from anywhere, like `"mod+j"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`. */
-  shortcut?: string
+  shortcut?: string | Unset
 }
 
 type SubTriggerProps = {
   /** Keeps the submenu trigger focusable but stops it from opening its submenu, as the menu pattern asks. Sets `data-disabled` and `aria-disabled`. */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 type ContextTriggerProps = {
@@ -134,7 +137,7 @@ type ContextTriggerProps = {
    * Stops a right-click, a long press or Shift+F10 from opening the menu here. The browser's own menu shows instead.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Data for the content to render when this area opens the menu, like the row it belongs to. */
   payload?: unknown
 }
@@ -145,26 +148,28 @@ type CheckboxProps = {
   /**
    * The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.
    */
-  label?: string
+  label?: string | Unset
   /** Keeps the item focusable but stops it from toggling, as the menu pattern asks. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Whether the item is checked. Pass it to control the item. */
-  checked?: boolean
+  checked?: boolean | Unset
   /**
    * Whether the item starts checked, when uncontrolled.
    * @defaultValue false
    */
-  defaultChecked?: boolean
+  defaultChecked?: boolean | Unset
   /** Runs when the item wants to toggle. `details.reason` says why, and `details.cancel()` stops it. */
-  onCheckedChange?: (
-    checked: boolean,
-    details: ChangeDetails<MenuCheckedChangeReason>
-  ) => void
+  onCheckedChange?:
+    | ((
+        checked: boolean,
+        details: ChangeDetails<MenuCheckedChangeReason>
+      ) => void)
+    | Unset
   /**
    * Whether toggling closes the menu.
    * @defaultValue false
    */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | Unset
 }
 
 type RadioGroupProps<T extends string = string> = {
@@ -173,14 +178,12 @@ type RadioGroupProps<T extends string = string> = {
   /** @internal Set by each framework when the group's `name` is generated. */
   unnamed?: boolean
   /** The selected value. Pass it to control the group. `null` selects nothing. */
-  value?: T | null
+  value?: T | null | Unset
   /** The value selected at first, when uncontrolled. */
-  defaultValue?: T | null
+  defaultValue?: T | null | Unset
   /** Runs when the selection wants to change. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T,
-    details: ChangeDetails<MenuValueChangeReason>
-  ) => void
+  onValueChange?:
+    ((value: T, details: ChangeDetails<MenuValueChangeReason>) => void) | Unset
 }
 
 type RadioProps = {
@@ -191,14 +194,14 @@ type RadioProps = {
   /**
    * The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.
    */
-  label?: string
+  label?: string | Unset
   /** Keeps the item focusable but stops it from being chosen, as the menu pattern asks. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /**
    * Whether choosing the item closes the menu.
    * @defaultValue false
    */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | Unset
 }
 
 type IndicatorProps = {
@@ -212,7 +215,7 @@ type IndicatorProps = {
    * Whether the indicator stays in the page while its item is unchecked, so it can be styled or animated in both states.
    * @defaultValue false
    */
-  keepMounted?: boolean
+  keepMounted?: boolean | Unset
 }
 
 type ContentProps = PositionProps &
@@ -231,19 +234,19 @@ type ContentProps = PositionProps &
      * Gap between the trigger and the menu, in pixels.
      * @defaultValue 4
      */
-    sideOffset?: number
+    sideOffset?: number | Unset
     /** Shift along the trigger, in pixels. Submenus default to lining up their first item with the trigger. */
-    alignOffset?: number
+    alignOffset?: number | Unset
     /**
      * Where focus goes when the menu closes while focus is inside it. `"trigger"` returns it to the trigger and `"none"` leaves it. A CSS selector, an element or a function picks a specific element.
      * @defaultValue "trigger"
      */
-    finalFocus?: MenuFinalFocus
+    finalFocus?: MenuFinalFocus | Unset
     /**
      * Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
   }
 
 const itemSelector =

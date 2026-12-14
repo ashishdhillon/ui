@@ -89,6 +89,8 @@
 //   never `type ComboboxApi = ReturnType<…>`. A `type` is only another name for
 //   the inferred object, so declaration files spell the whole api out again at
 //   every slot that uses it, which made core's types ten times their size.
+// - optional-props: optional fields of public prop types and primitive options
+//   accept `undefined` so wrappers can forward them with exactOptionalPropertyTypes.
 // - entry-types: each renderer's entry for a component re-exports every type
 //   core's entry for it exports, and no other type of core's, by name in an
 //   `export type { } from "@ui-sdk/core/<name>"`, so `@ui-sdk/vue/accordion`
@@ -261,6 +263,7 @@ checkNuxtImports()
 checkApiFiles()
 checkNamedApi()
 checkInternalExports()
+checkOptionalProps()
 checkEntryTypes()
 
 for (const allowance of allowances) {
@@ -1261,6 +1264,59 @@ function checkInternalExports() {
       line: lineOf(declaration),
       rule: "internal-exports",
       message: `\`${name}\` is public but says \`@internal\`: export it from a module that isn't an entry, or drop the tag.`,
+    })
+  }
+}
+
+function checkOptionalProps() {
+  const checker = surface.program.getTypeChecker()
+  const seen = new Set()
+  for (const { name, declaration } of surface.declarations) {
+    if (!/(Options|Props)$/.test(name)) {
+      continue
+    }
+    const type = checker.getTypeAtLocation(declaration)
+    // Only primitive options include `debug`, from PrimitiveOptions.
+    if (name.endsWith("Options") && !type.getProperty("debug")) {
+      continue
+    }
+    for (const branch of type.isUnion() ? type.types : [type]) {
+      for (const prop of branch.getProperties()) {
+        for (const field of prop.declarations ?? []) {
+          if (
+            ts.isPropertySignature(field) &&
+            field.questionToken &&
+            !seen.has(field)
+          ) {
+            seen.add(field)
+            check(field)
+          }
+        }
+      }
+    }
+  }
+
+  function check(field) {
+    const source = field.getSourceFile()
+    if (source.isDeclarationFile || !field.type) {
+      return
+    }
+    // Reading an optional property always adds `undefined`. Check its declared
+    // type instead, including aliases and callbacks that return `undefined`.
+    const value = checker.getTypeFromTypeNode(field.type)
+    if (
+      value.flags & ts.TypeFlags.Never ||
+      checker.isTypeAssignableTo(checker.getUndefinedType(), value)
+    ) {
+      return
+    }
+    const file = path.relative(root, source.fileName)
+    const absent = file.startsWith("packages/core/") ? "Unset" : "undefined"
+    violations.push({
+      file,
+      line: lineOf(field),
+      rule: "optional-props",
+      message: `add \`| ${absent}\` to the optional prop \`${field.name.getText()}\`.`,
     })
   }
 }

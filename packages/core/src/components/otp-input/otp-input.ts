@@ -19,7 +19,7 @@ import {
 } from "./otp-input-model"
 import { createController } from "../../foundation/kernel/controller"
 import { definePrimitive } from "../../foundation/kernel/primitive"
-import type { Named } from "../../foundation/kernel/primitive-types"
+import type { Named, Unset } from "../../foundation/kernel/primitive-types"
 
 /**
  * Reads and writes the code from anywhere. Pass it as the `controller` option.
@@ -82,7 +82,7 @@ function readPattern(attribute: string | null) {
  */
 type OTPInputOptions = Omit<Options, "controller"> & {
   /** Reads and writes the code from anywhere. Create one with `createOTPInputController()`. */
-  controller?: OTPInputController
+  controller?: OTPInputController | Unset
 }
 
 /**

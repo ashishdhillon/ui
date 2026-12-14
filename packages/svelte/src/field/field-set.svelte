@@ -23,9 +23,9 @@ A native <fieldset>, so `disabled` disables every control inside it.
     ...rest
   }: PartProps<"fieldset", FieldSetState> & {
     /** Disables every control inside the set. */
-    disabled?: boolean
+    disabled?: boolean | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

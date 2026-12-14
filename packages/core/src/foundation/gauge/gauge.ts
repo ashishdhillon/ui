@@ -2,6 +2,7 @@
 // where the value sits, how it reads, and the attributes and inline styles of
 // their track, indicator, label and value parts. Pure, so it runs on the server.
 import { css } from "../kernel/inline-style"
+import type { Unset } from "../kernel/primitive-types"
 import { localeOf } from "../text/locale"
 import { formatNumber, type NumberFormat } from "../../foundation/number/format"
 import { clamp } from "../../foundation/number/steps"
@@ -28,12 +29,12 @@ type GaugeOptions<Value extends number | null = number | null> = {
    * The lowest value.
    * @defaultValue 0
    */
-  min?: number
+  min?: number | Unset
   /**
    * The highest value.
    * @defaultValue 100
    */
-  max?: number
+  max?: number | Unset
   /**
    * How the value reads, for screen readers and the Value part:
    * `Intl.NumberFormat` options, or a function of the value. A percent style
@@ -41,20 +42,21 @@ type GaugeOptions<Value extends number | null = number | null> = {
    * the value itself, like `{ style: "unit", unit: "gigabyte" }`.
    * @defaultValue { style: "percent" }
    */
-  format?: NumberFormat
+  format?: NumberFormat | Unset
   /**
    * The locale the value is formatted in. Defaults to the page's `lang`, or
    * the browser's language without one, once the page is interactive. Server
    * markup uses English until then, so it never disagrees with the client.
    */
-  locale?: string
+  locale?: string | Unset
   /**
    * The text screen readers announce for the value, when the formatted value
    * says too little, like "3 of 12 files". It receives the value, null while
    * a progress bar is indeterminate, and details: the `formatted` value, its
    * `percent`, `min` and `max`.
    */
-  getValueLabel?: (value: Value, details: GaugeLabelDetails<Value>) => string
+  getValueLabel?:
+    ((value: Value, details: GaugeLabelDetails<Value>) => string) | Unset
 }
 
 // The settings parts render from, kept in state so a change re-renders them.

@@ -6,7 +6,7 @@ import {
 } from "./value"
 import type { ChangeDetails, ChangeOptions } from "../kernel/details"
 import { on } from "../kernel/events"
-import type { PrimitiveContext } from "../kernel/primitive-types"
+import type { PrimitiveContext, Unset } from "../kernel/primitive-types"
 
 // What every native text field shares: Input, Textarea and the control of a
 // composite like PasswordInput. It reports changes with reasons, follows
@@ -22,18 +22,17 @@ type InputValueChangeReason =
 /** The options every text field takes. */
 type TextFieldOptions = {
   /** The value, for a controlled field. */
-  value?: string
+  value?: string | Unset
   /** The value it starts with. A form reset returns here. */
-  defaultValue?: string
+  defaultValue?: string | Unset
   /**
    * Called when the user changes the value: typing (`"input-change"`), a Clear
    * part (`"clear-press"`), a form reset (`"reset"`) or a controller
    * (`"imperative"`). `details.cancel()` keeps the value as it was.
    */
-  onValueChange?: (
-    value: string,
-    details: ChangeDetails<InputValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((value: string, details: ChangeDetails<InputValueChangeReason>) => void)
+    | Unset
 }
 
 type TextState = {

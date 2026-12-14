@@ -31,17 +31,18 @@ The root, which is the meter.
     /** The reading, between `min` and `max`. Values outside them are clamped. A meter always has a value, since there's no busy state. */
     value: number
     /** The lowest value. */
-    min?: number
+    min?: number | undefined
     /** The highest value. */
-    max?: number
+    max?: number | undefined
     /** How the value reads, for screen readers and the Value part: `Intl.NumberFormat` options, or a function of the value. A percent style shows where the value sits between `min` and `max`; any other style shows the value itself. */
-    format?: NumberFormat
+    format?: NumberFormat | undefined
     /** The locale the value is formatted in. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. */
-    locale?: string
+    locale?: string | undefined
     /** The text screen readers announce for the value, when the formatted value says too little, like "750 of 1,000 requests". */
-    getValueLabel?: (value: number, details: MeterLabelDetails) => string
+    getValueLabel?:
+      ((value: number, details: MeterLabelDetails) => string) | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
   } = $props()
 
   const id = $props.id()

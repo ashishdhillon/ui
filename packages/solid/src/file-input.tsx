@@ -7,7 +7,7 @@ import {
   type FileInputState,
   type FileInputTriggerProps,
 } from "@ui-sdk/core/file-input"
-import { fileKey } from "@ui-sdk/core/renderer"
+import { fileKey, type InferredProps } from "@ui-sdk/core/renderer"
 import type { JSX } from "@solidjs/web"
 import { createContext, For, merge, omit, Show, useContext } from "solid-js"
 import { useControllerEntry, useControllerTarget } from "./controller-target"
@@ -217,7 +217,7 @@ function FileInputList(
  * @stable
  */
 function FileInputItem(
-  props: DivProps<FileInputItemState> & Partial<FileInputItemProps>
+  props: DivProps<FileInputItemState> & InferredProps<FileInputItemProps>
 ) {
   const fileInput = useFileInput("FileInputItem")
   const file = useItemFile("FileInputItem", () => props.file)
@@ -236,7 +236,8 @@ function FileInputItem(
  * @stable
  */
 function FileInputItemRemove(
-  props: ButtonProps<FileInputItemRemoveState> & Partial<FileInputItemProps>
+  props: ButtonProps<FileInputItemRemoveState> &
+    InferredProps<FileInputItemProps>
 ) {
   const fileInput = useFileInput("FileInputItemRemove")
   const file = useItemFile("FileInputItemRemove", () => props.file)

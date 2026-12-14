@@ -60,50 +60,52 @@ A search field over an always-open list of commands. Renders a `div` around them
     ...rest
   }: PartProps<"div", CommandState> & {
     /** The highlighted command's value. Bind it with `bind:value` to control the highlight. `null` highlights nothing. */
-    value?: string | null
+    value?: string | null | undefined
     /** The command highlighted at first, when uncontrolled. Without it, the first command is, with `autoHighlight`. */
-    defaultValue?: string | null
+    defaultValue?: string | null | undefined
     /** The search text, which filters the commands. Bind it with `bind:query` to control it. */
-    query?: string
+    query?: string | undefined
     /** The search text at first, when uncontrolled. */
-    defaultQuery?: string
+    defaultQuery?: string | undefined
     /** The stack of open pages, from the first page opened to the current one. Bind it with `bind:pages` to control it. */
-    pages?: string[]
+    pages?: string[] | undefined
     /** The pages open at first, when uncontrolled. */
-    defaultPages?: string[]
+    defaultPages?: string[] | undefined
     /** Runs when a command runs, with its value: Enter, a click, or its shortcut. Return a Promise to mark the command pending until it settles. */
-    onAction?: (value: string, details: CommandActionDetails) => unknown
+    onAction?:
+      ((value: string, details: CommandActionDetails) => unknown) | undefined
     /** What screen readers hear once a command has been pending for a second. An empty string says nothing. */
-    pendingAnnouncement?: string
+    pendingAnnouncement?: string | undefined
     /** The commands as data. Renders them for you, ranked as the user types, with pages for commands that have `items`. */
-    items?: CommandData
+    items?: CommandData | undefined
     /** Commands shown instead of `items` on the first page while the search is empty, like recent ones. Needs `items`. */
-    emptyItems?: CommandData
+    emptyItems?: CommandData | undefined
     /** How typing narrows the list: `"fuzzy"`, `"contains"`, `"startsWith"`, a scoring function, or `false` to keep every command. */
-    filter?: SearchFilter<string>
+    filter?: SearchFilter<string> | undefined
     /** What screen readers hear after typing pauses, when no `CommandStatus` is rendered. Return null for nothing. */
-    announcement?: (change: ListAnnouncement) => string | null | undefined
+    announcement?:
+      ((change: ListAnnouncement) => string | null | undefined) | undefined
     /** Whether the first command is highlighted while nothing else is, and the best match as the user types. */
-    autoHighlight?: boolean
+    autoHighlight?: boolean | undefined
     /** Whether arrow keys wrap from the last command to the first. */
-    loop?: boolean
+    loop?: boolean | undefined
     /** Whether results are loading or failed, for the empty and status parts. */
-    status?: AsyncOptionsStatus
+    status?: AsyncOptionsStatus | undefined
     /** Reads and drives the list from anywhere. Create one with `createCommandController()`. */
-    controller?: CommandController
+    controller?: CommandController | undefined
     /** Logs every state change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when the highlight moves: arrow keys, the pointer, typing, a page change or a controller. `details.cancel()` stops it. */
-    onValueChange?: (
-      value: string | null,
-      details: CommandValueChangeDetails
-    ) => void
+    onValueChange?:
+      | ((value: string | null, details: CommandValueChangeDetails) => void)
+      | undefined
     /** Runs when the search text wants to change: typing, opening a page, going back, or a controller. `details.cancel()` stops it. */
-    onQueryChange?: (query: string, details: QueryDetails) => void
+    onQueryChange?: ((query: string, details: QueryDetails) => void) | undefined
     /** Runs when a page opens or Backspace or Escape goes back. `details.cancel()` stops it. */
-    onPagesChange?: (pages: string[], details: PagesDetails) => void
+    onPagesChange?:
+      ((pages: string[], details: PagesDetails) => void) | undefined
     /** Runs when the highlight or scrolling reaches the last command, so the next page can load. */
-    onLoadMore?: () => void
+    onLoadMore?: (() => void) | undefined
   } = $props()
 
   const id = $props.id()

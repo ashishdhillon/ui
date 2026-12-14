@@ -11,6 +11,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
 } from "../../foundation/kernel/primitive-types"
 import {
   focusFromSurroundings,
@@ -65,7 +66,7 @@ type InputController = ReturnType<typeof createInputController>
  */
 type InputOptions = TextFieldOptions & {
   /** Reads and writes the field from anywhere. Create one with `createInputController()`. */
-  controller?: InputController
+  controller?: InputController | Unset
 } & PrimitiveOptions
 
 /**
@@ -87,25 +88,25 @@ type TextareaOptions = InputOptions & {
    * `max-height`; past the maximum, it scrolls.
    * @defaultValue false
    */
-  autoResize?: boolean
+  autoResize?: boolean | Unset
   /**
    * Runs on the submit shortcut, unless an input method is composing. Without it, the shortcut submits the form the textarea is in. With neither, the key is left alone, so Enter adds a line.
    */
-  onSubmit?: (value: string, details: TextareaSubmitDetails) => void
+  onSubmit?: ((value: string, details: TextareaSubmitDetails) => void) | Unset
   /**
    * Which keys submit: `"enter"`, with Shift+Enter for a new line, or `"mod+enter"`, with Enter for a new line. Without it, Enter always starts a new line.
    */
-  submitShortcut?: "enter" | "mod+enter"
+  submitShortcut?: "enter" | "mod+enter" | Unset
 }
 
 /** Native attributes the field's state attributes follow. */
 type ControlProps = {
   /** Disables the field. */
-  disabled?: boolean
+  disabled?: boolean | Unset
   /** Makes the field read-only. */
-  readOnly?: boolean
+  readOnly?: boolean | Unset
   /** Makes the field required. */
-  required?: boolean
+  required?: boolean | Unset
 }
 
 /**

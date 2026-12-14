@@ -6,6 +6,7 @@ import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   Named,
   PrimitiveOptions,
+  Unset,
   WithFeatures,
 } from "../../foundation/kernel/primitive-types"
 import { toastSlots, type toastProgress } from "./toast-parts"
@@ -26,38 +27,38 @@ type ToastRegionOptions = {
    * The queue it shows. A second toaster, from `createToaster()`, gives a second region its own toasts.
    * @defaultValue the shared `toast`
    */
-  toaster?: Toaster<any>
+  toaster?: Toaster<any> | Unset
   /**
    * The edge of the viewport it sits on. Swiping toward it dismisses a toast.
    * @defaultValue "bottom"
    */
-  side?: "top" | "bottom"
+  side?: "top" | "bottom" | Unset
   /**
    * Where along that edge. `"start"` and `"end"` follow the writing direction, and swiping toward them dismisses too.
    * @defaultValue "end"
    */
-  align?: "start" | "center" | "end"
+  align?: "start" | "center" | "end" | Unset
   /**
    * How many toasts show at once. Older ones wait, with their timers stopped, until there's room.
    * @defaultValue 3
    */
-  maxVisible?: number
+  maxVisible?: number | Unset
   /**
    * Whether the stack is always expanded. Otherwise it expands while the pointer or keyboard focus is in it.
    * @defaultValue false
    */
-  expanded?: boolean
+  expanded?: boolean | Unset
   /**
    * The key that moves focus into the region and back, like `"F6"` or `"alt+t"`. `null` turns it off.
    * @defaultValue "F6"
    */
-  shortcut?: string | null
+  shortcut?: string | null | Unset
   /**
    * What screen readers hear once a toast's action or close button has been pending for a second,
    * so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
    * @defaultValue "Loading"
    */
-  pendingAnnouncement?: string
+  pendingAnnouncement?: string | Unset
 } & PrimitiveOptions
 
 /**
@@ -185,12 +186,13 @@ type ToastActionProps = {
    * Runs when it's pressed, instead of the toast's own `action.onAction`. A returned Promise marks it pending.
    * `details.source` says how it was pressed, for changes made after an `await`.
    */
-  onAction?: (event: Event | undefined, details: ToastActionDetails) => unknown
+  onAction?:
+    ((event: Event | undefined, details: ToastActionDetails) => unknown) | Unset
   /**
    * Whether pressing it dismisses the toast.
    * @defaultValue the toast's `action.dismiss`, else true
    */
-  dismiss?: boolean
+  dismiss?: boolean | Unset
 }
 
 /**
@@ -202,7 +204,8 @@ type ToastCloseProps = {
    * Runs before the toast closes. A returned Promise keeps it open and the button pending until it settles.
    * `details.source` says how it was pressed, for changes made after an `await`.
    */
-  action?: (event: Event | undefined, details: ToastActionDetails) => unknown
+  action?:
+    ((event: Event | undefined, details: ToastActionDetails) => unknown) | Unset
 }
 
 export {

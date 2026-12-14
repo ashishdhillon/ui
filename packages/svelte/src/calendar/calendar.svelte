@@ -69,9 +69,9 @@ Previous and Next, and a grid for each month.
   }: PartProps<"div", CalendarState> &
     Omit<CalendarOptions, "value" | "month"> & {
       /** The selected value: an ISO date, a list of them, or `[start, end]`. Bind it with `bind:value` to control the calendar. */
-      value?: CalendarValue
+      value?: CalendarValue | undefined
       /** The first month shown, like `"2026-10"`. Bind it with `bind:month` to control the calendar. */
-      month?: ISOMonth
+      month?: ISOMonth | undefined
     } = $props()
 
   const id = $props.id()

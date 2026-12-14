@@ -32,6 +32,7 @@ import type {
 import { definePrimitive } from "../../foundation/kernel/primitive"
 import type {
   PrimitiveOptions,
+  Unset,
   WithGeneric,
 } from "../../foundation/kernel/primitive-types"
 import { orientationOf } from "../../foundation/focus/collection"
@@ -105,61 +106,63 @@ type NavigationMenuOrientation = "horizontal" | "vertical"
  */
 type NavigationMenuOptions<T extends string = string> = PortalProps & {
   /** The open item's value. Pass it to control the menu. `null` closes every panel. */
-  value?: T | null
+  value?: T | null | Unset
   /**
    * The item open at first, when uncontrolled.
    * @defaultValue null
    */
-  defaultValue?: T | null
+  defaultValue?: T | null | Unset
   /** Runs when an item wants to open or the open one to close. `details.reason` says why, and `details.cancel()` stops it. */
-  onValueChange?: (
-    value: T | null,
-    details: ChangeDetails<NavigationMenuValueChangeReason>
-  ) => void
+  onValueChange?:
+    | ((
+        value: T | null,
+        details: ChangeDetails<NavigationMenuValueChangeReason>
+      ) => void)
+    | Unset
   /** Runs once the menu has finished opening or closing, after any animation. Switching items doesn't count. */
-  onOpenChangeComplete?: (open: boolean) => void
+  onOpenChangeComplete?: ((open: boolean) => void) | Unset
   /**
    * Milliseconds the pointer rests on a trigger before its panel opens. Moving to another trigger while one is open switches at once.
    * @defaultValue 50
    */
-  delay?: number
+  delay?: number | Unset
   /**
    * Milliseconds before the open panel closes once the pointer leaves its trigger and the panel.
    * @defaultValue 50
    */
-  closeDelay?: number
+  closeDelay?: number | Unset
   /**
    * Whether resting the pointer on a trigger opens its panel. Pressing a trigger always does, so `false` makes a click-only menu.
    * @defaultValue true
    */
-  openOnHover?: boolean
+  openOnHover?: boolean | Unset
   /**
    * Whether pressing a link closes the menu, like after a client-side route change. A link's own `closeOnSelect` wins. A press with a modifier key, which opens a new tab, never closes it.
    * @defaultValue true
    */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | Unset
   /**
    * Which arrow keys move between the top-level items, and the side panels open on: below a horizontal menu, beside a vertical one.
    * @defaultValue "horizontal"
    */
-  orientation?: NavigationMenuOrientation
+  orientation?: NavigationMenuOrientation | Unset
   /** Opens and closes panels from anywhere. Create one with `createNavigationMenuController()`. */
-  controller?: NavigationMenuController<T>
+  controller?: NavigationMenuController<T> | Unset
 } & PrimitiveOptions
 
 type ItemProps = {
   /** Identifies the item, for `value` and `onValueChange`. Generated when left out. */
-  value?: string
+  value?: string | Unset
 }
 
 type TriggerProps = {
   /** The item the trigger opens. Inferred from the item it's in. */
-  value?: string
+  value?: string | Unset
   /**
    * Stops the trigger from opening its panel. A native button can't be focused or pressed.
    * @defaultValue false
    */
-  disabled?: boolean
+  disabled?: boolean | Unset
 }
 
 type PlacementProps = PositionProps & {
@@ -177,28 +180,28 @@ type PlacementProps = PositionProps & {
    * Gap between the trigger and it, in pixels.
    * @defaultValue 4
    */
-  sideOffset?: number
+  sideOffset?: number | Unset
   /**
    * Shift along the trigger, in pixels.
    * @defaultValue 0
    */
-  alignOffset?: number
+  alignOffset?: number | Unset
 }
 
 type ContentProps = PlacementProps &
   PortalProps & {
     /** The item the content belongs to. Inferred from the item it's in. */
-    value?: string
+    value?: string | Unset
     /**
      * Whether the content stays in the page, hidden, while its item is closed, so crawlers and the server's HTML have it. Closed content stays in its item; it moves into the viewport when it opens.
      * @defaultValue false
      */
-    keepMounted?: boolean
+    keepMounted?: boolean | Unset
     /**
      * Whether closed content stays findable with `hidden="until-found"`, so find in page opens its item. Implies `keepMounted`.
      * @defaultValue false
      */
-    hiddenUntilFound?: boolean
+    hiddenUntilFound?: boolean | Unset
   }
 
 type LinkProps = {
@@ -206,9 +209,9 @@ type LinkProps = {
    * Whether the link is the current page. Sets `aria-current="page"` and `data-current`.
    * @defaultValue false
    */
-  current?: boolean
+  current?: boolean | Unset
   /** Whether pressing the link closes the menu. Overrides the menu's `closeOnSelect`. */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | Unset
 }
 
 type ViewportProps = PlacementProps & PortalProps
@@ -335,7 +338,7 @@ type NavigationMenuViewportState = {
  */
 type NavigationMenuIndicatorProps = {
   /** Whether it follows the top-level trigger or link under the pointer, and goes back to the open or current one when the pointer leaves the list. */
-  followHover?: boolean
+  followHover?: boolean | Unset
 }
 
 /**

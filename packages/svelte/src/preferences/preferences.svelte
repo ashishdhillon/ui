@@ -20,8 +20,8 @@ reads a preference, through `usePreference`, catches up after hydration.
     /** The preferences to show, from `createPreference` or `createColorScheme`. */
     preferences: readonly PreferenceLike[]
     /** The nonce your Content Security Policy gives inline scripts. */
-    nonce?: string
-    children?: Snippet
+    nonce?: string | undefined
+    children?: Snippet | undefined
   } = $props()
 
   let element: HTMLDivElement | undefined = $state()

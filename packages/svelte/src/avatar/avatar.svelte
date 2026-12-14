@@ -25,12 +25,14 @@ The root: a box for the image and its fallback.
     ...rest
   }: PartProps<"span", AvatarState> & {
     /** Logs every status change with its reason. */
-    debug?: boolean
+    debug?: boolean | undefined
     /** Runs when the image's loading status changes: `"loading"` when it gets a source, `"loaded"`, `"error"`, and `"idle"` when it leaves the page. */
-    onLoadingStatusChange?: (
-      status: AvatarLoadingStatus,
-      details: ChangeDetails<AvatarLoadingStatusChangeReason>
-    ) => void
+    onLoadingStatusChange?:
+      | ((
+          status: AvatarLoadingStatus,
+          details: ChangeDetails<AvatarLoadingStatusChangeReason>
+        ) => void)
+      | undefined
   } = $props()
 
   const id = $props.id()
