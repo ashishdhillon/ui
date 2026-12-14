@@ -37,6 +37,7 @@ import {
 import { focusLost } from "../focus/keep-focus"
 import {
   firstUsable,
+  focusableSelector,
   initialFocusPlan,
   modalTriple,
   outsideBox,
@@ -72,9 +73,6 @@ function selectFilled(el: HTMLElement) {
     ;(el as HTMLInputElement).select()
   }
 }
-
-const focusableSelector =
-  "a[href],button,input,select,textarea,summary,[tabindex],[contenteditable]"
 
 function resolveTarget(target: PopupFocusTarget, root: ParentNode) {
   if (typeof target === "function") {
@@ -1257,7 +1255,9 @@ function showPopup<
       clearTimeout(fallback)
       setTimeout(() => {
         const active = activeElement()
-        if (!active || active === el.ownerDocument.body) {
+        // Firefox keeps focus on an element in the closed popup when the
+        // popup kept the press from moving it.
+        if (focusIsLost() || (active && composedContains(el, active))) {
           returnFocus(el, from, false, range, setting)
         }
       })

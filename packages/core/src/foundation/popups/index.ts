@@ -12,6 +12,7 @@ export {
   createPopupController,
   deriveOpen,
   disabledTriggerAttrs,
+  focusableSelector,
   type Modal,
   modalTriple,
   openerOf,

@@ -892,7 +892,11 @@ type Popup<Reason extends string = string> = ReturnType<
   typeof createPopupLayer<{ open: boolean; mounted: boolean }, Reason>
 >
 
+const focusableSelector =
+  "a[href],button,input,select,textarea,summary,[tabindex],[contenteditable]"
+
 export {
+  focusableSelector,
   type AttachConfig,
   createPopupLayer,
   createPopupController,
