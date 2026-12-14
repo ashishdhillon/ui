@@ -200,7 +200,9 @@ function createShortcuts() {
     }
     // Read only once some keys match, so typing that matches nothing allocates nothing.
     let context: ReturnType<typeof contextOf> | undefined
-    let best: { entry: Entry; order: number; matched: string } | undefined
+    let best:
+      | { entry: Entry; order: number; matched: string; steps: number }
+      | undefined
     const apple = isApple()
     const target = event.target as Node | null
     const from = target?.ownerDocument ?? target
@@ -218,13 +220,17 @@ function createShortcuts() {
       if (order === null) {
         continue
       }
-      // The topmost layer's shortcut wins, then the newest registration.
+      // The topmost layer's shortcut wins, then the longest sequence, like
+      // "g then i" over "i", then the newest registration.
+      const steps = stepsOf(matched).length
       if (
         !best ||
         order > best.order ||
-        (order === best.order && entry.id > best.entry.id)
+        (order === best.order &&
+          (steps > best.steps ||
+            (steps === best.steps && entry.id > best.entry.id)))
       ) {
-        best = { entry, order, matched }
+        best = { entry, order, matched, steps }
       }
     }
     // Escape closes the topmost layer first, like an open tooltip, even when
@@ -293,12 +299,7 @@ function createShortcuts() {
     const step = typesStep(event)
     let found = shortcutFor(event)
     // A held shortcut runs once the next press goes on to something else.
-    if (
-      step &&
-      held &&
-      !(found && stepsOf(found.matched).length > 1) &&
-      !startsSequence(event)
-    ) {
+    if (step && held && !(found && found.steps > 1) && !startsSequence(event)) {
       runHeld()
       found = shortcutFor(event)
     }
@@ -313,7 +314,7 @@ function createShortcuts() {
     }
     event.preventDefault()
     // "g" waits while "g then i" may follow, and runs after a second without it.
-    if (starts && stepsOf(found.matched).length === 1) {
+    if (starts && found.steps === 1) {
       held = { entry: found.entry, event }
       follow(event)
       return
@@ -366,6 +367,9 @@ function createShortcuts() {
         if (doc && !entries.some((other) => other.doc === doc)) {
           listening.get(doc)?.()
           listening.delete(doc)
+        }
+        if (!entries.length) {
+          endSequence()
         }
       }
     },
