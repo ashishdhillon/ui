@@ -208,10 +208,12 @@ function ariaKeys(shortcut: string, apple: boolean) {
 /**
  * "mod+shift+n" becomes "Meta+Shift+N" on Apple platforms and "Control+Shift+N" elsewhere.
  * Several shortcuts for one action, like "mod+shift+z mod+y", stay apart by a space.
+ * A sequence, like "g then i", has no `aria-keyshortcuts` form, so it's left out.
  * @stable
  */
 function ariaKeyshortcuts(shortcut: string, apple = isApple()) {
   return eachShortcut(shortcut)
+    .filter((one) => !isSequence(one))
     .map((one) => ariaKeys(one, apple))
     .join(" ")
 }
@@ -258,22 +260,29 @@ const names: Record<string, string> = {
  * What to show next to an item: "⌘N" on Apple platforms, "Ctrl+N" elsewhere.
  * The text is wrapped in a left-to-right isolate, so a right-to-left layout
  * never reorders it into "N⌘". Of several shortcuts for one action, like
- * "mod+shift+z mod+y", it shows the first.
+ * "mod+shift+z mod+y", it shows the first. A sequence shows its steps with a
+ * space between: "G I" for "g then i".
  * @stable
  */
 function formatShortcut(shortcut: string, apple = isApple()) {
-  const aria = ariaKeys(eachShortcut(shortcut)[0] ?? "", apple)
-  if (!aria) {
+  const first = eachShortcut(shortcut)[0]
+  if (!first) {
     return ""
   }
-  const keys = aria.split("+")
-  const text = apple
+  const text = stepsOf(first)
+    .map((step) => formatKeys(step, apple))
+    .join(" ")
+  return `\u2066${text}\u2069`
+}
+
+function formatKeys(shortcut: string, apple: boolean) {
+  const keys = ariaKeys(shortcut, apple).split("+")
+  return apple
     ? keys
         .sort((a, b) => appleRank(a) - appleRank(b))
         .map((key) => appleGlyphs[key] ?? key)
         .join("")
     : keys.map((key) => names[key] ?? key).join("+")
-  return `\u2066${text}\u2069`
 }
 
 // Letters and digits match by physical key, through `event.code`, when the
@@ -323,10 +332,55 @@ function matchesPunctuation(event: KeyboardEvent, key: string) {
 }
 
 const parsed = [new Map<string, string[]>(), new Map<string, string[]>()]
-const alternatives = new Map<string, string[]>()
+const alternatives = new Map<string, { keys: string; steps: string[] }[]>()
 
+// A space separates shortcuts, except around "then", which joins the steps of
+// a sequence: "g then i mod+i" is the sequence "g then i" or "mod+i".
 function eachShortcut(shortcut: string) {
-  return shortcut.split(/\s+/).filter(Boolean)
+  return shortcut
+    .trim()
+    .replace(/\s+/g, " ")
+    .split(/(?<! then) (?!then )/)
+    .filter(Boolean)
+}
+
+function stepsOf(shortcut: string) {
+  return shortcut.split(" then ")
+}
+
+function isSequence(shortcut: string) {
+  return shortcut.includes(" then ")
+}
+
+// Whether a press, after the earlier ones, types the first `count` steps.
+function matchesSteps(
+  event: KeyboardEvent,
+  steps: string[],
+  earlier: readonly KeyboardEvent[],
+  apple: boolean,
+  count = steps.length
+) {
+  const before = count - 1
+  if (earlier.length < before) {
+    return false
+  }
+  for (let step = 0; step < before; step++) {
+    if (
+      !matchesKeys(earlier[earlier.length - before + step], steps[step], apple)
+    ) {
+      return false
+    }
+  }
+  return matchesKeys(event, steps[before], apple)
+}
+
+function alternativesOf(shortcut: string) {
+  let all = alternatives.get(shortcut)
+  if (!all) {
+    all = eachShortcut(shortcut).map((keys) => ({ keys, steps: stepsOf(keys) }))
+    alternatives.set(shortcut, all)
+  }
+  return all
 }
 
 function matchesKeys(event: KeyboardEvent, shortcut: string, apple: boolean) {
@@ -355,20 +409,42 @@ function matchesKeys(event: KeyboardEvent, shortcut: string, apple: boolean) {
 }
 
 // Which of a shortcut's keys a press matches: "mod+y" of "mod+shift+z mod+y".
+// A sequence matches on its last step, when `earlier` holds the presses of
+// the steps before it.
 function matchedShortcut(
   event: KeyboardEvent,
   shortcut: string,
-  apple = isApple()
+  apple = isApple(),
+  earlier: readonly KeyboardEvent[] = []
 ) {
   // Chrome's autofill sends a keydown that isn't a KeyboardEvent, with no key.
   if (typeof event.key !== "string") {
     return undefined
   }
-  let all = alternatives.get(shortcut)
-  if (!all) {
-    alternatives.set(shortcut, (all = eachShortcut(shortcut)))
+  return alternativesOf(shortcut).find(({ steps }) =>
+    matchesSteps(event, steps, earlier, apple)
+  )?.keys
+}
+
+// Which of a shortcut's sequences a press, after `earlier`, types the start of
+// without finishing it, like "g then i" for "g".
+function startedSequence(
+  event: KeyboardEvent,
+  shortcut: string,
+  apple: boolean,
+  earlier: readonly KeyboardEvent[]
+) {
+  if (typeof event.key !== "string") {
+    return undefined
   }
-  return all.find((one) => matchesKeys(event, one, apple))
+  for (const { keys, steps } of alternativesOf(shortcut)) {
+    for (let count = steps.length - 1; count > 0; count--) {
+      if (matchesSteps(event, steps, earlier, apple, count)) {
+        return keys
+      }
+    }
+  }
+  return undefined
 }
 
 /**
@@ -378,7 +454,7 @@ function matchedShortcut(
  * punctuation held with Option or Shift, like Option+, on a Mac. A symbol
  * matches whether or not the layout needs Shift to type it, like `"?"`.
  * Several shortcuts with a space between, like `"mod+shift+z mod+y"`, match
- * when any does.
+ * when any does. A sequence, like `"g then i"`, never matches a single press.
  * @experimental
  */
 function matchesShortcut(
@@ -390,8 +466,11 @@ function matchesShortcut(
 }
 
 // Whether a shortcut holds Command, Control or Option, so it can't be typing.
+// A sequence does when each of its steps does.
 function hasCommandModifier(keys: string) {
-  return /(^|\+)(Meta|Control|Alt)(\+|$)/.test(ariaKeys(keys, true))
+  return stepsOf(keys).every((step) =>
+    /(^|\+)(Meta|Control|Alt)(\+|$)/.test(ariaKeys(step, true))
+  )
 }
 
 export {
@@ -400,6 +479,7 @@ export {
   composedClosest,
   composedContains,
   composedHops,
+  eachShortcut,
   formatShortcut,
   hasCommandModifier,
   initialApple,
@@ -412,6 +492,8 @@ export {
   renderedAt,
   rendersInside,
   setPlatform,
+  startedSequence,
+  stepsOf,
   supportsTopLayer,
   watchPortals,
 }

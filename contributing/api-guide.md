@@ -294,7 +294,7 @@ Solid follows React's column and Svelte follows Vue's, with `bind:` for two-way 
 
 ## 12. Keyboard shortcuts
 
-`shortcut` uses one syntax everywhere, like `"mod+k"`, where `mod` is ⌘ on Apple platforms and Ctrl elsewhere. Several shortcuts for one action share the string, with a space between, like `"mod+shift+z mod+y"`; hints show the first.
+`shortcut` uses one syntax everywhere, like `"mod+k"`, where `mod` is ⌘ on Apple platforms and Ctrl elsewhere. Several shortcuts for one action share the string, with a space between, like `"mod+shift+z mod+y"`; hints show the first. A sequence joins its steps with `then`, like `"g then i"`.
 
 - **Where it goes:** every Trigger, where it opens or toggles what the trigger controls, with the reason `shortcut`; Menu and Command items, where it runs the item, and data APIs run it while the layer is closed; Tooltip, as a hint only.
 - **It sets `aria-keyshortcuts`,** and a `<Component>Shortcut` part (`MenuShortcut`, `TooltipShortcut`) shows the formatted keys. `formatShortcut()` from core formats them anywhere else.

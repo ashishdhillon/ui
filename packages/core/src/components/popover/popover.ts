@@ -426,7 +426,7 @@ const popoverPrimitive = /* @__PURE__ */ definePrimitive({
           type: "button",
           ...disabledTriggerAttrs(part.props),
           "aria-keyshortcuts": part.props.shortcut
-            ? ariaKeyshortcuts(part.props.shortcut, state.apple)
+            ? ariaKeyshortcuts(part.props.shortcut, state.apple) || undefined
             : undefined,
         }),
         on: {

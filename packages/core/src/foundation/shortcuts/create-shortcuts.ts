@@ -10,10 +10,13 @@ import {
 import { isBrowser } from "../platform/env"
 import {
   ariaKeyshortcuts,
+  eachShortcut,
   formatShortcut,
   hasCommandModifier,
   isApple,
   matchedShortcut,
+  startedSequence,
+  stepsOf,
 } from "../platform/platform"
 import { inPopupElement } from "../popups/popup-elements"
 import { isComposing, on } from "../kernel/events"
@@ -83,7 +86,8 @@ type ShortcutInfo = {
 /**
  * Keys like `"mod+k"`, or a function read on every key press, for keys that change. Nothing turns
  * it off. Several shortcuts for one action go in one string with a space between, like
- * `"mod+shift+z mod+y"`; hints show the first.
+ * `"mod+shift+z mod+y"`; hints show the first. A sequence joins its steps with `then`, like
+ * `"g then i"`, each pressed within a second of the one before.
  * @stable
  */
 type ShortcutKeys = string | (() => string | null | undefined)
@@ -109,10 +113,22 @@ const keysOf = (entry: Entry) =>
 
 // The same keys on every platform, to tell conflicting registrations apart.
 function normalize(keys: string) {
-  return ariaKeyshortcuts(keys, true)
-    .split(" ")
-    .map((one) => one.split("+").sort().join("+"))
+  return eachShortcut(keys).map((one) =>
+    stepsOf(one)
+      .map((step) => ariaKeyshortcuts(step, true).split("+").sort().join("+"))
+      .join(" then ")
+  )
 }
+
+// How long a sequence waits for its next step, like "i" after "g" of "g then i".
+const sequenceTimeout = 1000
+
+const modifierKeys = new Set(["Shift", "Control", "Alt", "Meta"])
+
+// A press that can type a step of a sequence: not a held key repeating, and
+// not a modifier alone, like Shift on its way to "?".
+const typesStep = (event: KeyboardEvent) =>
+  !event.repeat && !modifierKeys.has(event.key)
 
 /**
  * Creates a set of keyboard shortcuts with one key listener per document,
@@ -125,6 +141,11 @@ function createShortcuts() {
   const scopes = new Set<string>()
   let next = 0
   const listening = new Map<Document, () => void>()
+  // The presses of a sequence typed so far, and a shortcut held back while a
+  // sequence that starts with its keys may still follow, like "g" before "g then i".
+  let earlier: KeyboardEvent[] = []
+  let held: { entry: Entry; event: KeyboardEvent } | undefined
+  let timeout: ReturnType<typeof setTimeout> | undefined
 
   function topBlocking() {
     return activeLayers()
@@ -150,13 +171,36 @@ function createShortcuts() {
     return isShortcutAllowed(order, blocking) ? order : null
   }
 
+  function contextOf(event: KeyboardEvent) {
+    return {
+      typing: isTypingIn(event.composedPath()[0]),
+      blocking: topBlocking(),
+    }
+  }
+
+  // An entry's place among the layers when its matched keys may run now.
+  function allowedOrder(
+    entry: Entry,
+    matched: string,
+    context: { typing: boolean; blocking: number | undefined }
+  ) {
+    const allow = entry.options.allowInInput ?? "modifier"
+    if (
+      context.typing &&
+      !(allow === "modifier" ? hasCommandModifier(matched) : allow)
+    ) {
+      return null
+    }
+    return runnable(entry, context.blocking)
+  }
+
   function shortcutFor(event: KeyboardEvent) {
     if (event.defaultPrevented || isComposing(event)) {
       return undefined
     }
     // Read only once some keys match, so typing that matches nothing allocates nothing.
-    let context: { typing: boolean; blocking: number | undefined } | undefined
-    let best: { entry: Entry; order: number } | undefined
+    let context: ReturnType<typeof contextOf> | undefined
+    let best: { entry: Entry; order: number; matched: string } | undefined
     const apple = isApple()
     const target = event.target as Node | null
     const from = target?.ownerDocument ?? target
@@ -165,22 +209,12 @@ function createShortcuts() {
         continue
       }
       const keys = keysOf(entry)
-      const matched = keys && matchedShortcut(event, keys, apple)
+      const matched = keys && matchedShortcut(event, keys, apple, earlier)
       if (!matched) {
         continue
       }
-      context ??= {
-        typing: isTypingIn(event.composedPath()[0]),
-        blocking: topBlocking(),
-      }
-      const allow = entry.options.allowInInput ?? "modifier"
-      if (
-        context.typing &&
-        !(allow === "modifier" ? hasCommandModifier(matched) : allow)
-      ) {
-        continue
-      }
-      const order = runnable(entry, context.blocking)
+      context ??= contextOf(event)
+      const order = allowedOrder(entry, matched, context)
       if (order === null) {
         continue
       }
@@ -190,7 +224,7 @@ function createShortcuts() {
         order > best.order ||
         (order === best.order && entry.id > best.entry.id)
       ) {
-        best = { entry, order }
+        best = { entry, order, matched }
       }
     }
     // Escape closes the topmost layer first, like an open tooltip, even when
@@ -202,15 +236,90 @@ function createShortcuts() {
     ) {
       return undefined
     }
-    return best.entry
+    return best
+  }
+
+  // Whether a press types the start of a sequence that may run, without finishing it.
+  function startsSequence(event: KeyboardEvent) {
+    if (event.defaultPrevented || isComposing(event)) {
+      return false
+    }
+    let context: ReturnType<typeof contextOf> | undefined
+    const apple = isApple()
+    const target = event.target as Node | null
+    const from = target?.ownerDocument ?? target
+    for (const entry of entries) {
+      if (from && entry.doc && entry.doc !== from) {
+        continue
+      }
+      const keys = keysOf(entry)
+      const started = keys && startedSequence(event, keys, apple, earlier)
+      if (!started) {
+        continue
+      }
+      context ??= contextOf(event)
+      if (allowedOrder(entry, started, context) !== null) {
+        return true
+      }
+    }
+    return false
+  }
+
+  function endSequence() {
+    clearTimeout(timeout)
+    earlier = []
+    held = undefined
+  }
+
+  function follow(event: KeyboardEvent) {
+    clearTimeout(timeout)
+    earlier.push(event)
+    timeout = setTimeout(runHeld, sequenceTimeout)
+  }
+
+  function runHeld() {
+    const current = held
+    endSequence()
+    if (
+      current &&
+      entries.includes(current.entry) &&
+      runnable(current.entry, topBlocking()) !== null
+    ) {
+      current.entry.handler(current.event)
+    }
   }
 
   function onKeydown(event: KeyboardEvent) {
-    const entry = shortcutFor(event)
-    if (entry) {
-      event.preventDefault()
-      entry.handler(event)
+    const step = typesStep(event)
+    let found = shortcutFor(event)
+    // A held shortcut runs once the next press goes on to something else.
+    if (
+      step &&
+      held &&
+      !(found && stepsOf(found.matched).length > 1) &&
+      !startsSequence(event)
+    ) {
+      runHeld()
+      found = shortcutFor(event)
     }
+    const starts = step && startsSequence(event)
+    if (!found) {
+      if (starts) {
+        follow(event)
+      } else if (step) {
+        endSequence()
+      }
+      return
+    }
+    event.preventDefault()
+    // "g" waits while "g then i" may follow, and runs after a second without it.
+    if (starts && stepsOf(found.matched).length === 1) {
+      held = { entry: found.entry, event }
+      follow(event)
+      return
+    }
+    endSequence()
+    found.entry.handler(event)
   }
 
   const shortcuts = {
@@ -288,6 +397,7 @@ function createShortcuts() {
     isScopeActive: (name: string) => scopes.has(name),
     /** Unregisters every shortcut and stops listening. */
     destroy() {
+      endSequence()
       entries.length = 0
       scopes.clear()
       listening.forEach((stop) => stop())

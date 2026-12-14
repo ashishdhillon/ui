@@ -126,6 +126,18 @@ Either set of keys runs the handler. A hint shows the first set, and its `aria-k
   caption="Add a task, then undo it with Command+Z on Mac or Control+Z elsewhere. Redo with Shift added, or with Command+Y or Control+Y. Type in the field and undo there: only your typing is undone."
 />
 
+## Sequences
+
+Join keys with `then` for a shortcut pressed in steps, like G then I to open the inbox:
+
+```ts
+useShortcut("g then i", () => this.openInbox(), {
+  description: "Go to inbox",
+})
+```
+
+A sequence runs when its keys are pressed one after another, each within a second of the one before. A shortcut on its first key, like `g` beside `g then i`, waits until the sequence can't follow. A hint shows the steps with a space between, `G I`. `aria-keyshortcuts` has no way to write a sequence, so it leaves one out.
+
 ## Inside a Popup
 
 Page shortcuts pause while a modal is open. Pass `layer`, an element inside the popup or a getter that returns one, to make a shortcut belong to that popup. It runs only while that popup is open.

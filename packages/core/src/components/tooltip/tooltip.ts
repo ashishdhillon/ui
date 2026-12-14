@@ -512,7 +512,7 @@ const tooltipPrimitive = /* @__PURE__ */ definePrimitive({
             "aria-labelledby": label ? `${id}-content` : undefined,
             "aria-describedby": !label && active ? `${id}-content` : undefined,
             "aria-keyshortcuts": state.shortcut
-              ? ariaKeyshortcuts(state.shortcut, state.apple)
+              ? ariaKeyshortcuts(state.shortcut, state.apple) || undefined
               : undefined,
           }
         },

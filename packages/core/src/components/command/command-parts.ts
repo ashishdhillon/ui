@@ -209,7 +209,7 @@ const commandSlots = (slot: SlotFactory<CommandStore, CommandApi>) => ({
         "aria-disabled": pending ? "true" : attrs["aria-disabled"],
         "aria-busy": pending ? "true" : undefined,
         "aria-keyshortcuts": props.shortcut
-          ? ariaKeyshortcuts(props.shortcut, state.apple)
+          ? ariaKeyshortcuts(props.shortcut, state.apple) || undefined
           : undefined,
         "data-pending": pending ? "" : undefined,
       }

@@ -34,7 +34,9 @@ const toastSlots = (
       return {
         "aria-label": open ? (state.label ?? "Notifications") : undefined,
         "aria-keyshortcuts":
-          open && state.shortcut ? ariaKeyshortcuts(state.shortcut) : undefined,
+          open && state.shortcut
+            ? ariaKeyshortcuts(state.shortcut) || undefined
+            : undefined,
         "data-side": state.side,
         "data-align": state.align,
         "data-expanded": isExpanded(state) ? "" : undefined,

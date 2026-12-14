@@ -97,7 +97,7 @@ function dialogSlots(
         ...disabledTriggerAttrs(part.props),
         ...(state.modal === true && { "aria-expanded": undefined }),
         "aria-keyshortcuts": part.props.shortcut
-          ? ariaKeyshortcuts(part.props.shortcut, state.apple)
+          ? ariaKeyshortcuts(part.props.shortcut, state.apple) || undefined
           : undefined,
       }),
       on: { keydown: trigger.on!.keydown },

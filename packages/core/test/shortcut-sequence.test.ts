@@ -1,0 +1,197 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, expect, test, vi } from "vitest"
+import {
+  ariaKeyshortcuts,
+  formatShortcut,
+  matchesShortcut,
+} from "../src/foundation/platform/platform"
+import { createShortcuts } from "../src/foundation/shortcuts/create-shortcuts"
+
+beforeEach(() => {
+  vi.useFakeTimers()
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+  document.body.replaceChildren()
+})
+
+const press = (
+  key: string,
+  init: KeyboardEventInit = {},
+  target: Element = document.body
+) => {
+  const event = new KeyboardEvent("keydown", {
+    key,
+    code: /^[a-z]$/.test(key) ? `Key${key.toUpperCase()}` : "",
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+    ...init,
+  })
+  target.dispatchEvent(event)
+  return event.defaultPrevented
+}
+
+test("a sequence runs when its steps are pressed one after the other", () => {
+  const set = createShortcuts()
+  const inbox = vi.fn()
+  set.register("g then i", inbox)
+  expect(press("g")).toBe(false)
+  expect(press("i")).toBe(true)
+  expect(inbox).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a sequence waits a second for its next step", () => {
+  const set = createShortcuts()
+  const inbox = vi.fn()
+  set.register("g then i", inbox)
+  press("g")
+  vi.advanceTimersByTime(1000)
+  press("i")
+  expect(inbox).not.toHaveBeenCalled()
+  set.destroy()
+})
+
+test("another key between the steps breaks the sequence", () => {
+  const set = createShortcuts()
+  const inbox = vi.fn()
+  set.register("g then i", inbox)
+  press("g")
+  press("x")
+  press("i")
+  expect(inbox).not.toHaveBeenCalled()
+  press("g")
+  press("i")
+  expect(inbox).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a modifier pressed between the steps leaves the sequence going", () => {
+  const set = createShortcuts()
+  const help = vi.fn()
+  set.register("g then ?", help)
+  press("g")
+  press("Shift", { shiftKey: true })
+  press("?", { code: "Slash", shiftKey: true })
+  expect(help).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a sequence can have more than two steps", () => {
+  const set = createShortcuts()
+  const deploy = vi.fn()
+  set.register("d then e then v", deploy)
+  press("d")
+  press("e")
+  expect(deploy).not.toHaveBeenCalled()
+  press("v")
+  expect(deploy).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a shortcut on the first step of a sequence waits until the sequence can't follow", () => {
+  const set = createShortcuts()
+  const find = vi.fn()
+  const files = vi.fn()
+  set.register("f", find)
+  set.register("f then h", files)
+  expect(press("f")).toBe(true)
+  expect(find).not.toHaveBeenCalled()
+  press("h")
+  expect(files).toHaveBeenCalledTimes(1)
+  expect(find).not.toHaveBeenCalled()
+  press("f")
+  vi.advanceTimersByTime(1000)
+  expect(find).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a held shortcut runs as soon as the next press goes on to something else", () => {
+  const set = createShortcuts()
+  const find = vi.fn()
+  const next = vi.fn()
+  set.register("f", find)
+  set.register("f then h", vi.fn())
+  set.register("j", next)
+  press("f")
+  press("j")
+  expect(find).toHaveBeenCalledTimes(1)
+  expect(next).toHaveBeenCalledTimes(1)
+  expect(find.mock.invocationCallOrder[0]).toBeLessThan(
+    next.mock.invocationCallOrder[0]
+  )
+  set.destroy()
+})
+
+test("a held shortcut that was unregistered meanwhile doesn't run", () => {
+  const set = createShortcuts()
+  const find = vi.fn()
+  const off = set.register("f", find)
+  set.register("f then h", vi.fn())
+  press("f")
+  off()
+  vi.advanceTimersByTime(1000)
+  expect(find).not.toHaveBeenCalled()
+  set.destroy()
+})
+
+test("a sequence of plain keys waits while someone types in a text field", () => {
+  const set = createShortcuts()
+  const inbox = vi.fn()
+  set.register("g then i", inbox)
+  const input = document.createElement("input")
+  document.body.append(input)
+  press("g", {}, input)
+  press("i", {}, input)
+  expect(inbox).not.toHaveBeenCalled()
+  set.destroy()
+})
+
+test("a sequence with Command, Control or Option at every step runs in a text field", () => {
+  const set = createShortcuts()
+  const chord = vi.fn()
+  set.register("ctrl+k then ctrl+s", chord)
+  const input = document.createElement("input")
+  document.body.append(input)
+  press("k", { ctrlKey: true }, input)
+  press("s", { ctrlKey: true }, input)
+  expect(chord).toHaveBeenCalledTimes(1)
+  set.destroy()
+})
+
+test("a sequence sits beside other shortcuts for the same action", () => {
+  const set = createShortcuts()
+  const inbox = vi.fn()
+  set.register("g then i mod+i", inbox)
+  press("i", { ctrlKey: true })
+  press("g")
+  press("i")
+  expect(inbox).toHaveBeenCalledTimes(2)
+  set.destroy()
+})
+
+test("a hint shows a sequence's steps with a space between, and aria-keyshortcuts leaves it out", () => {
+  const plain = (text: string) => text.replace(/[⁦⁩]/g, "")
+  expect(plain(formatShortcut("g then i", false))).toBe("G I")
+  expect(plain(formatShortcut("mod+k then mod+s", true))).toBe("⌘K ⌘S")
+  expect(plain(formatShortcut("  g   then  i ", false))).toBe("G I")
+  expect(ariaKeyshortcuts("g then i", false)).toBe("")
+  expect(ariaKeyshortcuts("g then i mod+i", false)).toBe("Control+I")
+})
+
+test("a sequence never matches a single press", () => {
+  const event = new KeyboardEvent("keydown", { key: "i", code: "KeyI" })
+  expect(matchesShortcut(event, "g then i", false)).toBe(false)
+})
+
+test("list includes a sequence with its formatted hint", () => {
+  const set = createShortcuts()
+  set.register("g then i", () => {}, { description: "Go to inbox" })
+  const [info] = set.list()
+  expect(info.keys).toBe("g then i")
+  expect(info.hint.replace(/[⁦⁩]/g, "")).toBe("G I")
+  expect(info.ariaKeyshortcuts).toBe("")
+  set.destroy()
+})

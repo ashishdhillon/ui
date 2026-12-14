@@ -16,6 +16,7 @@ description: Run actions from the keyboard, and show each one's keys the way the
 - **Platform keys.** Write `mod` once and it means Command on Apple platforms and Control everywhere else. Hints come out as `⌘K` or `Ctrl+K` to match.
 - **Typing stays typing.** A plain key such as `n` is text while focus is in a field, so its shortcut waits.
 - **Several keys.** One action can answer to more than one set of keys, like Command+Shift+Z and Command+Y for redo.
+- **Sequences.** Keys pressed one after another, like G then I, run one shortcut.
 - **Layers.** A modal dialog pauses the page's shortcuts and runs its own. The components' own shortcuts, such as a trigger's, use the same registry.
 - **Scopes.** Shortcuts can belong to one area of your app and switch on and off with it.
 - **A list.** You can ask which shortcuts are available right now, for a help screen.
@@ -74,6 +75,16 @@ Either set of keys runs the action. `formatShortcut` shows the first set, and `a
   name="shortcuts/keys"
   caption="Add a task, then undo it with Command+Z on Mac or Control+Z elsewhere. Redo with Shift added, or with Command+Y or Control+Y. Type in the field and undo there: only your typing is undone."
 />
+
+## Sequences
+
+Join keys with `then` for a shortcut pressed in steps, like G then I to open the inbox:
+
+```ts
+registerShortcut("g then i", openInbox, { description: "Go to inbox" })
+```
+
+A sequence runs when its keys are pressed one after another, each within a second of the one before. A shortcut on its first key, like `g` beside `g then i`, waits until the sequence can't follow. A hint shows the steps with a space between, `G I`. `aria-keyshortcuts` has no way to write a sequence, so it leaves one out.
 
 ## While Someone Is Typing
 
