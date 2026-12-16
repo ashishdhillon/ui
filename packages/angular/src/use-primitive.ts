@@ -157,7 +157,7 @@ type PrimitiveHandle<P extends Primitive> = {
 /**
  * Creates the instance for a root directive's life. Call it in a field
  * initializer. `options` is read in an effect, so the inputs it reads stay
- * in sync. An `id` on the root's element starts its parts' ids.
+ * in sync. A static `id` on the root's element starts its parts' ids.
  * @experimental
  */
 function usePrimitive<P extends Primitive>(

@@ -68,8 +68,8 @@ import { mount } from "./mount"
 class Roots {}
 
 test("a root's id starts its parts' ids", async () => {
-  const { host } = await mount(Roots)
-  await new Promise((resolve) => setTimeout(resolve, 10))
+  const { host, settle } = await mount(Roots)
+  await settle()
   expect(host.querySelector('[role="listbox"]')?.id).toBe("fruit")
   expect(
     [...document.querySelectorAll('[role="option"]')].map((el) => el.id)
