@@ -34,7 +34,7 @@ const countries = [
 </script>
 
 <template>
-  <Combobox auto-highlight>
+  <Combobox auto-highlight="always">
     <div data-slot="stack">
       <ComboboxLabel>Country</ComboboxLabel>
       <div data-slot="row">

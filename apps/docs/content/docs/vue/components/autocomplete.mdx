@@ -7,7 +7,7 @@ Use Autocomplete for a text field with helpful suggestions. Choosing one fills i
 
 <ComponentExample
   name="autocomplete/demo"
-  caption="Type “man”, press Down Arrow, then Enter to fill in Mango. You can also leave text that is not in the list."
+  caption="Type “man” and press Enter to fill in Mango. You can also leave text that is not in the list."
 />
 
 ## Installation
@@ -153,7 +153,7 @@ Add `open-on-focus` to offer suggestions as soon as the input receives focus. Th
 
 ## Auto Highlight
 
-`auto-highlight` highlights the first match while typing, so Enter can choose it immediately. Set `loop` to `false` to stop arrow keys at either end of the list.
+The first match is highlighted while typing, so Enter chooses it. Set `:auto-highlight="false"` to highlight nothing until an arrow key or the pointer moves. Set `loop` to `false` to stop arrow keys at either end of the list.
 
 <ComponentExample
   name="autocomplete/auto-highlight"
@@ -303,7 +303,7 @@ The native input is the form control: `name` gives its submitted key, `required`
 
 Enter with no suggestion highlighted runs the `@submit` callback with the text, then allows the surrounding form to submit. Call `preventDefault()` on `details.event` if your handler already performs the search.
 
-Choosing a suggestion normally only fills in the field. Add `submit-on-select` to search as soon as someone chooses one.
+Choosing a suggestion normally only fills in the field. Add `submit-on-select` to search as soon as someone chooses one. Set `:auto-highlight="false"` so Enter searches the text as typed, even when it matches a suggestion.
 
 <ComponentExample
   name="autocomplete/search"

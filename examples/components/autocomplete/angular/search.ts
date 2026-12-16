@@ -22,6 +22,7 @@ import {
     <form role="search" data-slot="stack" (submit)="$event.preventDefault()">
       <ng-container
         uiAutocomplete
+        [autoHighlight]="false"
         submitOnSelect
         name="q"
         (submit)="log('Searched “' + $event.value + '”')"

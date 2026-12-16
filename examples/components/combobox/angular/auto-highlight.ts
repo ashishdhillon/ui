@@ -27,7 +27,7 @@ import {
     LucideChevronDown,
   ],
   template: `
-    <ng-container uiCombobox [autoHighlight]="true">
+    <ng-container uiCombobox autoHighlight="always">
       <div data-slot="stack">
         <label uiComboboxLabel>Country</label>
         <div data-slot="row">

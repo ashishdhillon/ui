@@ -29,7 +29,7 @@ const fruits = [
 
 function Example() {
   return (
-    <Autocomplete autoHighlight loop={false}>
+    <Autocomplete loop={false}>
       <div data-slot="stack">
         <AutocompleteLabel>Fruit</AutocompleteLabel>
         <AutocompleteInput placeholder="Type, then Enter" />

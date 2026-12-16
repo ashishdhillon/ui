@@ -23,7 +23,7 @@ const countries = [
 
 function mount(root: HTMLElement) {
   root.innerHTML = `
-    <ui-combobox auto-highlight>
+    <ui-combobox auto-highlight="always">
       <div data-slot="stack">
         <ui-combobox-label>Country</ui-combobox-label>
         <div data-slot="row">

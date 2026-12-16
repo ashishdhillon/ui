@@ -17,6 +17,7 @@ const log = useLog()
 <template>
   <form role="search" data-slot="stack" @submit.prevent>
     <Autocomplete
+      :auto-highlight="false"
       submit-on-select
       name="q"
       @submit="(value: string) => log(`Searched “${value}”`)"

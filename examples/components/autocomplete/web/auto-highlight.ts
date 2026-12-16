@@ -20,7 +20,7 @@ const fruits = [
 
 function mount(root: HTMLElement) {
   root.innerHTML = `
-    <ui-autocomplete auto-highlight loop="false">
+    <ui-autocomplete loop="false">
       <div data-slot="stack">
         <ui-autocomplete-label>Fruit</ui-autocomplete-label>
         <ui-autocomplete-input>

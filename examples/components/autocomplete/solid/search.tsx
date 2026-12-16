@@ -20,6 +20,7 @@ function Example() {
       onSubmit={(event) => event.preventDefault()}
     >
       <Autocomplete
+        autoHighlight={false}
         submitOnSelect
         name="q"
         onSubmit={(value) => log(`Searched “${value}”`)}

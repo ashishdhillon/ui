@@ -20,7 +20,7 @@ import {
     AutocompleteList,
   ],
   template: `
-    <ng-container uiAutocomplete autoHighlight [loop]="false">
+    <ng-container uiAutocomplete [loop]="false">
       <div data-slot="stack">
         <label uiAutocompleteLabel>Fruit</label>
         <input uiAutocompleteInput placeholder="Type, then Enter" />

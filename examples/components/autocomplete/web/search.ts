@@ -6,7 +6,7 @@ const recent = ["react hooks", "tailwind grid", "web components", "vue v-model"]
 function mount(root: HTMLElement) {
   root.innerHTML = `
     <form role="search" data-slot="stack">
-      <ui-autocomplete submit-on-select name="q">
+      <ui-autocomplete auto-highlight="false" submit-on-select name="q">
         <ui-autocomplete-input>
           <input type="search" aria-label="Search" placeholder="Search…" />
         </ui-autocomplete-input>

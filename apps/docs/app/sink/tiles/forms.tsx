@@ -366,7 +366,6 @@ function AirportField({
       query={query}
       onQueryChange={onQueryChange}
       itemToLabel={(code) => airportLabel(code as string)}
-      autoHighlight
       controller={controller}
     >
       <div className="fm-ap" ref={setBox}>

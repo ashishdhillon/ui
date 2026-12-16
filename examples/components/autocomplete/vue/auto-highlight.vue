@@ -29,7 +29,7 @@ const fruits = [
 </script>
 
 <template>
-  <Autocomplete auto-highlight :loop="false">
+  <Autocomplete :loop="false">
     <div data-slot="stack">
       <AutocompleteLabel>Fruit</AutocompleteLabel>
       <AutocompleteInput placeholder="Type, then Enter" />

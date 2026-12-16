@@ -7,7 +7,7 @@ Use a Combobox when people need to find a choice by typing. Start with an input 
 
 <ComponentExample
   name="combobox/demo"
-  caption="Type “sv” to find SvelteKit. Press Down Arrow to highlight it, then Enter to choose it."
+  caption="Type “sv” to find SvelteKit, then press Enter to choose it."
 />
 
 ## Installation
@@ -145,11 +145,11 @@ A disabled combobox cannot be focused or changed and submits nothing. A read-onl
 
 ## Auto Highlight
 
-Add `auto-highlight` to highlight the first match while typing, so Enter can choose it immediately. With `auto-highlight="always"`, opening the list also highlights the selected item, or the first, so the arrow keys move from there. `auto-highlight="selected"` highlights only the selected item when the list opens, and nothing when none is. A highlight it placed follows the list as items arrive, and one the user moved stays while its item is there.
+The first match is highlighted while typing, so Enter chooses it. With `auto-highlight="always"`, opening the list also highlights the selected item, or the first, so the arrow keys move from there. `auto-highlight="selected"` highlights only the selected item when the list opens, and nothing when none is. A highlight it placed follows the list as items arrive, and one the user moved stays while its item is there. Set `:auto-highlight="false"` to highlight nothing until an arrow key or the pointer moves.
 
 <ComponentExample
   name="combobox/auto-highlight"
-  caption="Type “sw” and press Enter. The first matching country is already highlighted."
+  caption="Type “sw” and press Enter to choose Sweden. Press Down Arrow to open the list again: Sweden is highlighted, so the arrow keys move on from it."
 />
 
 ## Highlight Matches
@@ -302,7 +302,7 @@ While saving, the option reports `data-pending`, `aria-busy` and `aria-disabled`
 
 ## Custom Value
 
-Use `allow-custom-value` when suggestions are optional, like a datalist. Unmatched text becomes the value on Enter with nothing highlighted, or when the list closes. This does not create a new item in the collection.
+Use `allow-custom-value` when suggestions are optional, like a datalist. Unmatched text becomes the value on Enter with nothing highlighted, or when the list closes. This does not create a new item in the collection. Text that matches part of a suggestion highlights it, and Enter chooses it, unless `:auto-highlight="false"` is set.
 
 <ComponentExample
   name="combobox/custom-value"

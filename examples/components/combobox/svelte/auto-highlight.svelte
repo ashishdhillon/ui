@@ -33,7 +33,7 @@
   ]
 </script>
 
-<Combobox autoHighlight>
+<Combobox autoHighlight="always">
   <div data-slot="stack">
     <ComboboxLabel>Country</ComboboxLabel>
     <div data-slot="row">
