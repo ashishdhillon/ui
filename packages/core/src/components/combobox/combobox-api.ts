@@ -252,6 +252,7 @@ function comboboxApiBody(
   const contentElement = () => popup.element() ?? element("content")
   const touchPress = createTouchPress()
   context.onDestroy(touchPress.cancel)
+  const autoHighlight = () => options().autoHighlight ?? true
   const editable = () => {
     const state = store.get()
     return !isDisabled(state) && !state.readOnly
@@ -508,7 +509,7 @@ function comboboxApiBody(
   // item over a create option, and without text the selected item, or with
   // "always" the first. Undefined when it highlights nothing of its own.
   function autoTarget() {
-    const mode = options().autoHighlight
+    const mode = autoHighlight()
     const list = listbox
       .entries()
       .filter((entry) => !isSelectAll(entry.key) && !entry.disabled)
@@ -669,7 +670,7 @@ function comboboxApiBody(
       revertQuery("focus-out")
     } else if (!store.get().open) {
       // Items that mount with the list get the first highlight once they have.
-      if (options().autoHighlight && text) {
+      if (autoHighlight() && text) {
         pendingHighlight = "first"
       }
       show({ event, by: "keyboard", reason: "input-change" })
@@ -846,7 +847,7 @@ function comboboxApiBody(
         const target = pendingHighlight
         pendingHighlight = null
         if (!store.get().focusInList) {
-          const mode = options().autoHighlight
+          const mode = autoHighlight()
           if (
             mode === "always" ||
             (mode === "selected" && autoTarget() !== undefined)
@@ -854,7 +855,7 @@ function comboboxApiBody(
             settleHighlight(false)
           } else if (
             target === "first" &&
-            options().autoHighlight &&
+            mode &&
             filterQuery()
           ) {
             settleHighlight()
@@ -933,12 +934,12 @@ function comboboxApiBody(
 
   // Turned on after typing, `autoHighlight` highlights the best match once
   // the options are handed over.
-  let autoMode = options().autoHighlight
+  let autoMode = autoHighlight()
   context.onOptions((next) => {
-    if (next.autoHighlight === autoMode) {
+    if ((next.autoHighlight ?? true) === autoMode) {
       return
     }
-    autoMode = next.autoHighlight
+    autoMode = next.autoHighlight ?? true
     queueMicrotask(() => {
       if (store.get().open) {
         settleHighlight(false)

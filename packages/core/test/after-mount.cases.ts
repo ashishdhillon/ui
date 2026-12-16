@@ -837,7 +837,7 @@ const cases: Case[] = [
       open: [true, false],
       value: ["Apple", "Banana"],
       maxSelected: [2, 1],
-      autoHighlight: [false, true],
+      autoHighlight: [true, false],
       keepQuery: [false, true],
       allowCustomValue: [false, true],
       ...placed,
@@ -874,7 +874,7 @@ const cases: Case[] = [
       open: [true, false],
       value: ["", "Ap"],
       inlineComplete: [false, true],
-      autoHighlight: [false, true],
+      autoHighlight: [true, false],
       openOnFocus: [false, true],
       submitOnSelect: [false, true],
       ...placed,
@@ -883,6 +883,9 @@ const cases: Case[] = [
       ...popupSkips,
       ...listSkips,
       items: "Changing the data is the list tests' job.",
+      'value: "Ap" to ""': "Emptied, the highlight the text placed stays.",
+      "autoHighlight: true to false":
+        "Turned off, the highlight it showed stays.",
     },
   },
   {

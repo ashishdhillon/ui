@@ -240,7 +240,7 @@ type AutocompleteOptions = PortalProps & {
   inlineComplete?: boolean
   /**
    * Whether the first suggestion is highlighted while typing, so Enter chooses it.
-   * @defaultValue false
+   * @defaultValue true
    */
   autoHighlight?: boolean
   /**

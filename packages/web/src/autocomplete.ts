@@ -37,7 +37,7 @@ function defineAutocompleteElements() {
   createParts(autocomplete, {
     root: {
       tag: owner,
-      defaults: { loop: true, dismissible: true },
+      defaults: { autoHighlight: true, loop: true, dismissible: true },
       display: "contents",
       kinds: popupKinds,
       // A filter function is a property; the attribute takes the named modes.

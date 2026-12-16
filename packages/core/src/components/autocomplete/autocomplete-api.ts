@@ -167,7 +167,7 @@ function autocompleteApiBody(
     // Suggestions are strings, so a filter for them reads every item the engine passes.
     filter: () => (options().filter ?? "contains") as SearchFilter<unknown>,
     autoHighlight: () =>
-      options().autoHighlight || completes() ? "typing" : false,
+      (options().autoHighlight ?? true) || completes() ? "typing" : false,
     preferred: (listbox) =>
       completes() ? completionFor(store.get().query, listbox)?.key : undefined,
     highlight(key: string | null, why: HighlightCause | null) {

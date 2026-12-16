@@ -111,8 +111,11 @@ async function render(root: HTMLElement, data = false) {
   if (options.readOnly) {
     combobox.setAttribute("read-only", "")
   }
-  if (options.autoHighlight) {
-    combobox.setAttribute("auto-highlight", "")
+  if (options.autoHighlight !== undefined) {
+    combobox.setAttribute(
+      "auto-highlight",
+      options.autoHighlight ? "" : "false"
+    )
   }
   if (container) {
     combobox.setAttribute("container", `#${container.id}`)

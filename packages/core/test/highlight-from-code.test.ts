@@ -42,7 +42,7 @@ test("a combobox highlights an item from code once its list is open", async () =
 test("a combobox highlights only the items its query shows, and no action", async () => {
   const combo = mount(
     combobox,
-    { items, defaultOpen: true },
+    { items, defaultOpen: true, autoHighlight: false },
     `<root><label>Status</label><input><content><list></list><create></create></content></root>`
   )
   mounts.push(combo)

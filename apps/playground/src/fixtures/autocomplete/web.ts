@@ -66,9 +66,14 @@ async function render(root: HTMLElement, data = false) {
   if (options.defaultValue !== undefined) {
     autocomplete.setAttribute("default-value", options.defaultValue)
   }
+  if (options.autoHighlight !== undefined) {
+    autocomplete.setAttribute(
+      "auto-highlight",
+      options.autoHighlight ? "" : "false"
+    )
+  }
   for (const [option, attribute] of [
     ["inlineComplete", "inline-complete"],
-    ["autoHighlight", "auto-highlight"],
     ["openOnFocus", "open-on-focus"],
     ["submitOnSelect", "submit-on-select"],
     ["required", "required"],
