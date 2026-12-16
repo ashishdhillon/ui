@@ -206,6 +206,21 @@ Now `start` and `size` describe horizontal positions. Use a spacer `virtual.size
   caption="Scroll sideways through the days. Only the visible days and a few nearby ones are rendered."
 />
 
+## Lay Rows Out in Lanes
+
+For a masonry grid, set `lanes` to the number of columns, or of rows when `horizontal`:
+
+```ts
+const virtual = createVirtualizer({
+  count: () => photos.length,
+  key: (index) => photos[index].id,
+  estimate: (index) => photos[index].height,
+  lanes: 3,
+})
+```
+
+Each row goes in the lane that ends first, and each item of `items()` carries its `lane`. Place it in its column, like `left: calc(${lane} * 100% / 3)` with a width of a third, and measure rows whose size you don't know. `size()` is the length of the longest lane. `lanes` is read on every update, so a getter can follow the width of the scroller; call `refresh()` after it changes.
+
 ## Find in Page
 
 Find in page (⌘F, or Ctrl+F) sees only the rows a virtualizer renders. Give it the text of each row with `findable`, and connect with the findable layers, so it finds every row and the list scrolls to the one it matched:
@@ -373,6 +388,7 @@ To move through rows one at a time, keep focus on the scroller and point `aria-a
     key: "Rows of Any Height",
     overscan: "Rows of Any Height",
     horizontal: "Scroll Sideways",
+    lanes: "Lay Rows Out in Lanes",
     scrollMargin: "Leave Room for a Sticky Header",
     keep: "Keep a Row Rendered",
     onEnd: "Load More at the End",
@@ -407,4 +423,5 @@ Each item in `items()` describes one row to render.
 | `key`   | The row's `key`, or its index as a string without one.                           |
 | `start` | Where the row starts along the scroller, in pixels, not counting `scrollMargin`. |
 | `size`  | The row's measured size, or its estimate before it's measured.                   |
+| `lane`  | The lane the row sits in, from zero, with `lanes`.                               |
 | `found` | `true` on the row find in page matched last.                                     |
