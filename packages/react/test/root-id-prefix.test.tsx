@@ -1,0 +1,83 @@
+// @vitest-environment jsdom
+import { act } from "react"
+import { createRoot, type Root } from "react-dom/client"
+import { renderToString } from "react-dom/server"
+import { afterEach, expect, test } from "vitest"
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+} from "../src/combobox"
+import { Listbox, ListboxItem } from "../src/listbox"
+import { Select, SelectContent, SelectItem, SelectTrigger } from "../src/select"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "../src/tabs"
+
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+Element.prototype.getAnimations ??= () => []
+
+const roots: Root[] = []
+
+afterEach(async () => {
+  await act(async () => roots.splice(0).forEach((root) => root.unmount()))
+  document.body.replaceChildren()
+})
+
+const mount = async (node: React.ReactNode) => {
+  const container = document.body.appendChild(document.createElement("div"))
+  const root = createRoot(container)
+  roots.push(root)
+  await act(async () => root.render(node))
+  return container
+}
+
+test("a listbox's id starts its options' ids, on the server too", async () => {
+  const listbox = (
+    <Listbox id="fruit" aria-label="Fruit">
+      <ListboxItem value="apple">Apple</ListboxItem>
+    </Listbox>
+  )
+  expect(renderToString(listbox)).toContain('id="fruit-option-apple"')
+  const container = await mount(listbox)
+  expect(container.querySelector('[role="listbox"]')?.id).toBe("fruit")
+  expect(container.querySelector('[role="option"]')?.id).toBe(
+    "fruit-option-apple"
+  )
+})
+
+test("a select's and a combobox's id start their options' ids", async () => {
+  await mount(
+    <>
+      <Select id="country" defaultOpen>
+        <SelectTrigger aria-label="Country" />
+        <SelectContent>
+          <SelectItem value="fr">France</SelectItem>
+        </SelectContent>
+      </Select>
+      <Combobox id="city" defaultOpen>
+        <ComboboxInput aria-label="City" />
+        <ComboboxContent>
+          <ComboboxItem value="paris">Paris</ComboboxItem>
+        </ComboboxContent>
+      </Combobox>
+    </>
+  )
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 10)))
+  const ids = [...document.querySelectorAll('[role="option"]')].map(
+    (el) => el.id
+  )
+  expect(ids).toEqual(["country-option-fr", "city-option-paris"])
+})
+
+test("a root made by createParts takes its id as the start of its parts' ids", async () => {
+  const container = await mount(
+    <Tabs id="settings" defaultValue="a">
+      <TabsList aria-label="Settings">
+        <TabsTab value="a">A</TabsTab>
+      </TabsList>
+      <TabsPanel value="a">Panel</TabsPanel>
+    </Tabs>
+  )
+  expect(container.querySelector('[role="tab"]')?.id).toBe("settings-tab-a")
+  expect(container.querySelectorAll("#settings")).toHaveLength(1)
+})

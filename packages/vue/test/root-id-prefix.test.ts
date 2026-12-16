@@ -1,0 +1,86 @@
+// @vitest-environment jsdom
+import { afterEach, expect, test } from "vitest"
+import { createApp, createSSRApp, h, type App } from "vue"
+import { renderToString } from "vue/server-renderer"
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  Listbox,
+  ListboxItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+} from "../src"
+
+Element.prototype.getAnimations ??= () => []
+
+const apps: App[] = []
+
+afterEach(() => {
+  apps.splice(0).forEach((app) => app.unmount())
+  document.body.replaceChildren()
+})
+
+const mount = async (render: () => unknown) => {
+  const el = document.body.appendChild(document.createElement("div"))
+  const app = createApp({ render })
+  apps.push(app)
+  app.mount(el)
+  await new Promise((resolve) => setTimeout(resolve, 10))
+  return el
+}
+
+const listbox = () =>
+  h(Listbox, { id: "fruit", "aria-label": "Fruit" }, () =>
+    h(ListboxItem, { value: "apple" }, () => "Apple")
+  )
+
+test("a listbox's id starts its options' ids, on the server too", async () => {
+  expect(await renderToString(createSSRApp({ render: listbox }))).toContain(
+    'id="fruit-option-apple"'
+  )
+  const el = await mount(listbox)
+  expect(el.querySelector('[role="listbox"]')?.id).toBe("fruit")
+  expect(el.querySelector('[role="option"]')?.id).toBe("fruit-option-apple")
+})
+
+test("a select's and a combobox's id start their options' ids", async () => {
+  await mount(() => [
+    h(Select, { id: "country", defaultOpen: true }, () => [
+      h(SelectTrigger, { "aria-label": "Country" }),
+      h(SelectContent, null, () =>
+        h(SelectItem, { value: "fr" }, () => "France")
+      ),
+    ]),
+    h(Combobox, { id: "city", defaultOpen: true }, () => [
+      h(ComboboxInput, { "aria-label": "City" }),
+      h(ComboboxContent, null, () =>
+        h(ComboboxItem, { value: "paris" }, () => "Paris")
+      ),
+    ]),
+  ])
+  const ids = [...document.querySelectorAll('[role="option"]')].map(
+    (el) => el.id
+  )
+  expect(ids).toEqual(["country-option-fr", "city-option-paris"])
+})
+
+test("a root made by createParts takes its id as the start of its parts' ids", async () => {
+  const el = await mount(() =>
+    h(Tabs, { id: "settings", defaultValue: "a" }, () => [
+      h(TabsList, { "aria-label": "Settings" }, () =>
+        h(TabsTab, { value: "a" }, () => "A")
+      ),
+      h(TabsPanel, { value: "a" }, () => "Panel"),
+    ])
+  )
+  expect(el.querySelector('[role="tab"]')?.id).toBe("settings-tab-a")
+  expect(el.querySelectorAll("#settings")).toHaveLength(1)
+})

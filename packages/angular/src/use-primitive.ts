@@ -9,6 +9,7 @@ import {
   effect,
   ElementRef,
   ErrorHandler,
+  HostAttributeToken,
   inject,
   Injectable,
   NgZone,
@@ -156,14 +157,16 @@ type PrimitiveHandle<P extends Primitive> = {
 /**
  * Creates the instance for a root directive's life. Call it in a field
  * initializer. `options` is read in an effect, so the inputs it reads stay
- * in sync.
+ * in sync. An `id` on the root's element starts its parts' ids.
  * @experimental
  */
 function usePrimitive<P extends Primitive>(
   primitive: P,
   options: () => OptionsOf<P>
 ) {
-  const id = inject(Ids).next()
+  const generated = inject(Ids).next()
+  const id =
+    inject(new HostAttributeToken("id"), { optional: true }) || generated
   const renders = inject(Renders)
   let instance: ReturnType<P> | undefined
   const features = new Set<Feature>()

@@ -183,16 +183,19 @@ const givenTo = new WeakMap<object, PartAttributes>()
  * resizable layouts. Only a component's script can call `$props.id()`, and
  * only it matches between the server and the client, so the id is passed in.
  * With `refuses`, a parent that kept its value through a change callback refused it.
+ * `ownId` is the author's id on the root, which starts its parts' ids instead.
  */
 function usePrimitive<P extends Primitive>(
   primitive: P,
   options: () => OptionsOf<P> & { id: string },
-  refuses = true
+  refuses = true,
+  ownId?: () => string | null | undefined
 ) {
   const snapshot = createListSnapshots(primitive, memo)
   // The first options go into the constructor, since effects never run on the server.
   const first = untrack(() => snapshot(options())) as Record<string, unknown>
-  const prefixed = `ui-sdk-${first.id}`
+  // The instance keeps the id it was made with, so its parts' ids never move.
+  const prefixed = untrack(() => ownId?.()) || `ui-sdk-${first.id}`
   const bindable = trackBindable(primitive, first, options, refuses)
   const hasComplete = "onOpenChangeComplete" in schemaOf(primitive).options
   const removals: Promise<void>[] | undefined = hasComplete ? [] : undefined

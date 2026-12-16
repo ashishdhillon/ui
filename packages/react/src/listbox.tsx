@@ -99,7 +99,8 @@ function Listbox<T = string, Multiple extends boolean | undefined = false>({
     debug,
     name: name ?? field?.name,
     disabled: disabled || field?.disabled,
-  } as ListboxOptions<any, any>)
+    id: props.id,
+  } as ListboxOptions<any, any> & { id?: string })
   // Without children, a data listbox renders its items.
   const content = (state: ListboxState) =>
     typeof children === "function"

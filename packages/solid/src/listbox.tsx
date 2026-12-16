@@ -81,6 +81,7 @@ const Listbox = /* @__PURE__ */ rootScope(function Listbox<
   const options = omit(loose, "render", "class", "style", "children")
   const listbox = usePrimitive(listboxPrimitive, () => ({
     ...options,
+    id: typeof props.id === "string" ? props.id : undefined,
     name: props.name ?? field?.name(),
     disabled: props.disabled || field?.disabled(),
   }))

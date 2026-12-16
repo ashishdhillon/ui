@@ -90,8 +90,11 @@ Picks one value, or several with `multiple`, from a list in a popup.
     onOpenChange,
     onQueryChange,
     children,
+    id: ownId,
     ...options
   }: {
+    /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+    id?: string
     /** Whether the list is open. Bind it with `bind:open` to control it. */
     open?: boolean
     /** Whether the list starts open, when uncontrolled. */
@@ -166,43 +169,48 @@ Picks one value, or several with `multiple`, from a list in a popup.
   const id = $props.id()
   const field = useJoinField()
   setContext(ContainerKey, () => container)
-  const select = usePrimitive(selectPrimitive, () => ({
-    ...options,
-    id,
-    get value() {
-      return value
-    },
-    get open() {
-      return open
-    },
-    get query() {
-      return query
-    },
-    disabled: disabled || field?.disabled(),
-    name: name ?? field?.name(),
-    onValueChange: (next: unknown, details: ValueDetails) => {
-      // The callback runs first, so a cancel there keeps `value`, and a value the parent sets there wins.
-      const before = value
-      onValueChange?.(next as never, details)
-      if (!details.canceled && sameShape(value, before)) {
-        value = next as never
-      }
-    },
-    onOpenChange: (next: boolean, details: OpenDetails) => {
-      const before = open
-      onOpenChange?.(next, details)
-      if (!details.canceled && sameShape(open, before)) {
-        open = next
-      }
-    },
-    onQueryChange: (next: string, details: QueryDetails) => {
-      const before = query
-      onQueryChange?.(next, details)
-      if (!details.canceled && sameShape(query, before)) {
-        query = next
-      }
-    },
-  }))
+  const select = usePrimitive(
+    selectPrimitive,
+    () => ({
+      ...options,
+      id,
+      get value() {
+        return value
+      },
+      get open() {
+        return open
+      },
+      get query() {
+        return query
+      },
+      disabled: disabled || field?.disabled(),
+      name: name ?? field?.name(),
+      onValueChange: (next: unknown, details: ValueDetails) => {
+        // The callback runs first, so a cancel there keeps `value`, and a value the parent sets there wins.
+        const before = value
+        onValueChange?.(next as never, details)
+        if (!details.canceled && sameShape(value, before)) {
+          value = next as never
+        }
+      },
+      onOpenChange: (next: boolean, details: OpenDetails) => {
+        const before = open
+        onOpenChange?.(next, details)
+        if (!details.canceled && sameShape(open, before)) {
+          open = next
+        }
+      },
+      onQueryChange: (next: string, details: QueryDetails) => {
+        const before = query
+        onQueryChange?.(next, details)
+        if (!details.canceled && sameShape(query, before)) {
+          query = next
+        }
+      },
+    }),
+    undefined,
+    () => ownId
+  )
   useControllerEntry(() => options.controller, select)
   provideInstance(selectPrimitive, select)
   // A data select renders its list, unless a SelectContent is among the children.

@@ -574,11 +574,12 @@ function createParts<
         if (model && current[model] === undefined) {
           current[model] = props.modelValue
         }
+        current.id = attrs.id
         return current as OptionsOf<P>
       })
       // Whether there's a root tag never changes.
       if (!tagOf.root) {
-        warnAttributes(name, attrs)
+        warnAttributes(name, attrs, ["id"])
         return () => slots.default?.()
       }
       return usePart(

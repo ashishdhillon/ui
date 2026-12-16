@@ -119,6 +119,8 @@ type SelectProps<
   T = string,
   Multiple extends boolean | undefined = false,
 > = SelectOptions<T, Multiple> & {
+  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+  id?: string
   children?: JSX.Element
 }
 

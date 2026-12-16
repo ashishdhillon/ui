@@ -163,11 +163,13 @@ const initialOptions = new WeakMap<PrimitiveInstance, object>()
  */
 function usePrimitive<P extends Primitive>(
   primitive: P,
-  options: OptionsOf<P>
+  options: OptionsOf<P> & { id?: string }
 ) {
   // Prefixed so a page using ui-sdk is recognizable from its HTML. Part ids
   // stay unprefixed, since some are keys, like saved resizable layouts.
-  const id = `ui-sdk-${React.useId()}`
+  const generated = `ui-sdk-${React.useId()}`
+  // The instance keeps the id it was made with, so its parts' ids never move.
+  const [id] = React.useState(() => options.id || generated)
   // Without its controller until it commits, so a render React throws away,
   // like a transition that suspended, never takes the controller from the
   // instance on the page.
@@ -1540,10 +1542,10 @@ function createParts<
 
   function Root(props: Record<string, any>) {
     const [options, rest] = split(props, schema.options)
-    const handle = usePrimitive(
-      primitive,
-      options as OptionsOf<P>
-    ) as unknown as PrimitiveHandle<Primitive>
+    const handle = usePrimitive(primitive, {
+      ...(options as OptionsOf<P>),
+      id: rest.id,
+    }) as unknown as PrimitiveHandle<Primitive>
     // Whether there's a root tag never changes, so the hooks stay in order.
     if (tags.root) {
       const [slotProps, elementRest] = hasRootOwn

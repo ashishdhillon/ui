@@ -245,6 +245,8 @@ Use the same initial values on the server and client. Read browser-only values i
 
 Parts generate IDs for their relationships, such as a Dialog trigger’s `aria-controls` and a Field label’s `for`. You usually do not need to supply them.
 
+An `id` on Select, Combobox, Listbox or a root made with `createParts` starts the IDs its parts generate, so `<Select id="country">` gives the France option `country-option-fr`. The root reads it once, when it mounts.
+
 Pass an explicit `id` when something outside the component needs to refer to a part. On the server, render order matters: if a Field label renders before a control with your ID, the label initially uses the generated ID. Hydration updates the reference to yours. The same applies to Dialog triggers, titles, and descriptions.
 
 Keep a part with your ID in the same Suspense boundary as the parts that reference it so they hydrate together. Pass the ID to the part or its `render` element; an ID assigned inside a render function cannot be read ahead and is picked up during hydration.

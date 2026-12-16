@@ -116,6 +116,7 @@ const Listbox = defineComponent({
       name: props.name ?? field?.name(),
       disabled: props.disabled || field?.disabled(),
       readOnly: readOnlyOf(props, attrs),
+      id: attrs.id as string | undefined,
       onValueChange: (value: unknown, details: ValueDetails) => {
         // The change event runs first, so canceling it also keeps v-model as it was.
         emit("valueChange", value, details)

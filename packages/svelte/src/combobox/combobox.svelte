@@ -93,8 +93,11 @@ list are its parts.
     onQueryChange,
     onOpenChange,
     children,
+    id: ownId,
     ...options
   }: {
+    /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+    id?: string
     /** The input's text, which filters the list. Bind it with `bind:query` to control it. Choosing an item sets it to the item's label, or empties it with `multiple`. */
     query?: string
     /** The input's text at first, when uncontrolled. Defaults to the selected item's label. */
@@ -173,43 +176,48 @@ list are its parts.
   const id = $props.id()
   const field = useJoinField()
   setContext(ContainerKey, () => container)
-  const combobox = usePrimitive(comboboxPrimitive, () => ({
-    ...options,
-    id,
-    get value() {
-      return value
-    },
-    get query() {
-      return query
-    },
-    get open() {
-      return open
-    },
-    disabled: disabled || field?.disabled(),
-    name: name ?? field?.name(),
-    onValueChange: (next: unknown, details: ValueDetails) => {
-      // The callback runs first, so a cancel there keeps `value`, and a value the parent sets there wins.
-      const before = value
-      onValueChange?.(next as never, details)
-      if (!details.canceled && sameShape(value, before)) {
-        value = next as never
-      }
-    },
-    onQueryChange: (next: string, details: QueryDetails) => {
-      const before = query
-      onQueryChange?.(next, details)
-      if (!details.canceled && sameShape(query, before)) {
-        query = next
-      }
-    },
-    onOpenChange: (next: boolean, details: OpenDetails) => {
-      const before = open
-      onOpenChange?.(next, details)
-      if (!details.canceled && sameShape(open, before)) {
-        open = next
-      }
-    },
-  }))
+  const combobox = usePrimitive(
+    comboboxPrimitive,
+    () => ({
+      ...options,
+      id,
+      get value() {
+        return value
+      },
+      get query() {
+        return query
+      },
+      get open() {
+        return open
+      },
+      disabled: disabled || field?.disabled(),
+      name: name ?? field?.name(),
+      onValueChange: (next: unknown, details: ValueDetails) => {
+        // The callback runs first, so a cancel there keeps `value`, and a value the parent sets there wins.
+        const before = value
+        onValueChange?.(next as never, details)
+        if (!details.canceled && sameShape(value, before)) {
+          value = next as never
+        }
+      },
+      onQueryChange: (next: string, details: QueryDetails) => {
+        const before = query
+        onQueryChange?.(next, details)
+        if (!details.canceled && sameShape(query, before)) {
+          query = next
+        }
+      },
+      onOpenChange: (next: boolean, details: OpenDetails) => {
+        const before = open
+        onOpenChange?.(next, details)
+        if (!details.canceled && sameShape(open, before)) {
+          open = next
+        }
+      },
+    }),
+    undefined,
+    () => ownId
+  )
   useControllerEntry(() => options.controller, combobox)
   provideInstance(comboboxPrimitive, combobox)
   provideSheetHeader()

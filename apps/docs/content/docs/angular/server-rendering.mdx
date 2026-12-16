@@ -126,6 +126,8 @@ Use the same initial component values on the server and in the browser. For exam
 
 Parts generate IDs for relationships such as a Dialog trigger's `aria-controls` and a Field label's `for`. You usually do not need to supply them.
 
+A static `id` on a root directive's element starts the IDs its parts generate, so `<ng-container uiSelect id="country">` gives the France option `country-option-fr`.
+
 Pass an explicit `id` when something outside the component needs to refer to a part. On the server, render order matters: if a Field label renders before a control with your ID, the label initially uses the generated ID. Hydration updates the reference to yours. The same applies to Dialog triggers, titles, and descriptions.
 
 Use classes or data attributes for styling, rather than generated IDs.

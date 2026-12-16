@@ -120,6 +120,8 @@ type ComboboxProps<T, Multiple extends boolean | undefined> = ComboboxOptions<
   T,
   Multiple
 > & {
+  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+  id?: string
   multiple?: Multiple
 }
 type ComboboxComponent = {
@@ -244,6 +246,7 @@ const Combobox = /* @__PURE__ */ renderless(
         name: props.name ?? field?.name(),
         disabled: props.disabled || field?.disabled(),
         readOnly: readOnlyOf(props, attrs),
+        id: attrs.id as string | undefined,
         ...callbacks,
       }))
       useControllerEntry(() => props.controller, combobox)
