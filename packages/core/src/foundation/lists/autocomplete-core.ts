@@ -200,6 +200,10 @@ function createAutocompleteCore<
     const best = auto
       ? (config.preferred?.(listbox) ?? listbox.firstEnabled() ?? null)
       : null
+    // Emptied text drops the highlight, so Enter doesn't choose an earlier match.
+    if (fresh && mode === "typing" && !auto) {
+      return null
+    }
     return fresh && auto ? best : kept ? highlighted : best
   }
 

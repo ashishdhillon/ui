@@ -198,10 +198,13 @@ class Combobox<Value = any> {
   readonly isItemEqualToValue: InputSignal<
     ComboboxOptions<any, boolean>["isItemEqualToValue"]
   > = input()
-  /** Whether the first matching item is highlighted while typing, so Enter chooses it. `"always"` also highlights the selected item, or the first, when the list opens. */
-  readonly autoHighlight: InputSignal<
-    ComboboxOptions<any, boolean>["autoHighlight"]
-  > = input()
+  /** Whether the first matching item is highlighted while typing, so Enter chooses it. `"always"` also highlights the selected item, or the first, when the list opens, and `"selected"` only the selected item. */
+  readonly autoHighlight = input(undefined, {
+    transform: (value: unknown) =>
+      value === "always" || value === "selected"
+        ? (value as "always" | "selected")
+        : optionalBoolean(value),
+  })
   /** With `multiple`, whether the input keeps its text after an item is chosen. */
   readonly keepQuery = input(undefined, { transform: optionalBoolean })
   /** Whether text that matches no item becomes the value, when Enter is pressed with nothing highlighted, or, without `multiple`, when the list closes. */

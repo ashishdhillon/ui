@@ -26,6 +26,7 @@ function Example() {
   return (
     <Combobox
       allowCustomValue
+      autoHighlight={false}
       value={value()}
       onValueChange={(next, details) => {
         setValue(next)

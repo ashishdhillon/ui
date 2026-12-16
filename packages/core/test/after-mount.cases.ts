@@ -883,7 +883,6 @@ const cases: Case[] = [
       ...popupSkips,
       ...listSkips,
       items: "Changing the data is the list tests' job.",
-      'value: "Ap" to ""': "Emptied, the highlight the text placed stays.",
       "autoHighlight: true to false":
         "Turned off, the highlight it showed stays.",
     },

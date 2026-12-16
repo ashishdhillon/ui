@@ -12,7 +12,7 @@ const titles = [
 
 function mount(root: HTMLElement) {
   root.innerHTML = `
-    <ui-combobox allow-custom-value>
+    <ui-combobox allow-custom-value auto-highlight="false">
       <div data-slot="stack">
         <ui-combobox-label>Job title</ui-combobox-label>
         <ui-combobox-input>

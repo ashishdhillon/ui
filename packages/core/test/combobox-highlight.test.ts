@@ -37,6 +37,18 @@ test("highlights the first match while typing by default, so Enter chooses it", 
   expect(combo.api.getValue()).toBe("Backlog")
 })
 
+test("emptying the text drops the highlight typing placed, so Enter chooses nothing", async () => {
+  const combo = view({ items: ["Backlog", "Todo", "Done"] })
+  await combo.type("o")
+  await settle()
+  expect(combo.state.highlighted).toBe("Backlog")
+  combo.api.setQuery("")
+  await settle()
+  expect(combo.state.highlighted).toBe(null)
+  await combo.keys("Enter")
+  expect(combo.api.getValue()).toBe(null)
+})
+
 test("autoHighlight: false highlights nothing while typing", async () => {
   const combo = view({
     items: ["Backlog", "Todo", "Done"],

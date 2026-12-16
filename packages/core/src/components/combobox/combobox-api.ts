@@ -540,7 +540,9 @@ function comboboxApiBody(
     const target = autoTarget()
     const follows =
       target !== undefined && (fresh || !kept || current === placed)
-    const next = follows ? target : kept ? current : null
+    // Emptied text drops the highlight typing placed, so Enter doesn't choose it.
+    const dropped = fresh && target === undefined && current === placed
+    const next = follows ? target : kept && !dropped ? current : null
     settling = true
     try {
       if (next !== current) {
@@ -853,11 +855,7 @@ function comboboxApiBody(
             (mode === "selected" && autoTarget() !== undefined)
           ) {
             settleHighlight(false)
-          } else if (
-            target === "first" &&
-            mode &&
-            filterQuery()
-          ) {
+          } else if (target === "first" && mode && filterQuery()) {
             settleHighlight()
           } else if (target) {
             listbox.move(target)

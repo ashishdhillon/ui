@@ -69,7 +69,7 @@ function defineComboboxElements() {
   createParts(combobox, {
     root: {
       tag: owner,
-      defaults: { loop: true, dismissible: true },
+      defaults: { autoHighlight: true, loop: true, dismissible: true },
       formAssociated: true,
       display: "contents",
       kinds: popupKinds,

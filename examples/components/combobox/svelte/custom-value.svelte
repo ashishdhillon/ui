@@ -26,6 +26,7 @@
 
 <Combobox
   allowCustomValue
+  autoHighlight={false}
   bind:value
   onValueChange={(next, details) =>
     log(`${next ? `“${next}”` : "No title"} (${details.reason})`)}

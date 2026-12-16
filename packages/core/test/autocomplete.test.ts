@@ -143,6 +143,17 @@ describe("autocomplete headless", () => {
     expect(instance.get().highlighted).toBe("Blueberry")
   })
 
+  test("emptying the text drops the highlight, so Enter submits the empty text", () => {
+    const onSubmit = vi.fn()
+    const instance = autocomplete({ id: "a", items: fruits, onSubmit })
+    type(instance, "ap")
+    expect(instance.get().highlighted).toBe("Apple")
+    type(instance, "", "deleteContentBackward")
+    expect(instance.get().highlighted).toBe(null)
+    instance.api.internal.onInputKeyDown(key("Enter"))
+    expect(onSubmit).toHaveBeenCalledWith("", expect.anything())
+  })
+
   test("autoHighlight: false highlights nothing while typing", () => {
     const instance = autocomplete({
       id: "a",
