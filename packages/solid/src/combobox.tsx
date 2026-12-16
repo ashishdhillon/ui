@@ -121,7 +121,7 @@ type ComboboxProps<
   T = string,
   Multiple extends boolean | undefined = false,
 > = ComboboxOptions<T, Multiple> & {
-  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it's created. */
   id?: string
   children?: JSX.Element
 }

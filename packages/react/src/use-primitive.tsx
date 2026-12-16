@@ -1418,6 +1418,11 @@ type RootOf<P extends Primitive, T extends Tag | undefined> = [
     >(
       props: GenericRootProps<P, Applied<GenericOf<P>, A, B>, T>
     ) => React.ReactElement | null
+type RootlessProps = {
+  /** Starts the ids of its parts. Read once, when it's created. */
+  id?: string
+  children?: React.ReactNode
+}
 // Indexed, not matched with a conditional, so TypeScript infers the parameters from the props.
 type GenericRootProps<
   P extends Primitive,
@@ -1425,7 +1430,7 @@ type GenericRootProps<
   T extends Tag | undefined,
 > = T extends Tag
   ? Props<A["options"] & PropsOf<P, RootSlot<P>>, StateIn<P, RootSlot<P>, A>, T>
-  : A["options"] & { children?: React.ReactNode }
+  : A["options"] & RootlessProps
 type RootPropsIn<
   P extends Primitive,
   A,
@@ -1436,7 +1441,7 @@ type RootPropsIn<
       StateIn<P, RootSlot<P>, A>,
       T
     >
-  : OptionsIn<P, A> & { children?: React.ReactNode }
+  : OptionsIn<P, A> & RootlessProps
 
 // A part's component: generic when the primitive's parameters reach its props or state.
 type PartOf<P extends Primitive, S extends SlotName<P>, T extends Tag> = [

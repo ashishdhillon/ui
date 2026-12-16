@@ -183,13 +183,15 @@ const givenTo = new WeakMap<object, PartAttributes>()
  * resizable layouts. Only a component's script can call `$props.id()`, and
  * only it matches between the server and the client, so the id is passed in.
  * With `refuses`, a parent that kept its value through a change callback refused it.
- * `ownId` is the author's id on the root, which starts its parts' ids instead.
+ * `id` reads the author's id on the root, which starts its parts' ids instead.
  */
 function usePrimitive<P extends Primitive>(
   primitive: P,
   options: () => OptionsOf<P> & { id: string },
-  refuses = true,
-  ownId?: () => string | null | undefined
+  {
+    refuses = true,
+    id: ownId,
+  }: { refuses?: boolean; id?: () => string | null | undefined } = {}
 ) {
   const snapshot = createListSnapshots(primitive, memo)
   // The first options go into the constructor, since effects never run on the server.

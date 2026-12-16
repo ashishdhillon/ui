@@ -120,7 +120,7 @@ type ComboboxProps<T, Multiple extends boolean | undefined> = ComboboxOptions<
   T,
   Multiple
 > & {
-  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it's created. */
   id?: string
   multiple?: Multiple
 }
@@ -240,13 +240,14 @@ const Combobox = /* @__PURE__ */ renderless(
           emit("highlight", value, details),
         onLoadMore: () => emit("loadMore"),
       }
+      const id = attrs.id as string | undefined
       const combobox = usePrimitive(comboboxPrimitive, () => ({
         ...copyProps(props, "container"),
         value: orModel(props.value, props.modelValue),
         name: props.name ?? field?.name(),
         disabled: props.disabled || field?.disabled(),
         readOnly: readOnlyOf(props, attrs),
-        id: attrs.id as string | undefined,
+        id,
         ...callbacks,
       }))
       useControllerEntry(() => props.controller, combobox)
@@ -267,7 +268,8 @@ const Combobox = /* @__PURE__ */ renderless(
         ]
       }
     },
-  })
+  }),
+  ["id"]
 ) as unknown as ComboboxComponent
 
 /**

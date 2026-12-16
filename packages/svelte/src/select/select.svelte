@@ -93,7 +93,7 @@ Picks one value, or several with `multiple`, from a list in a popup.
     id: ownId,
     ...options
   }: {
-    /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+    /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it's created. */
     id?: string
     /** Whether the list is open. Bind it with `bind:open` to control it. */
     open?: boolean
@@ -208,8 +208,7 @@ Picks one value, or several with `multiple`, from a list in a popup.
         }
       },
     }),
-    undefined,
-    () => ownId
+    { id: () => ownId }
   )
   useControllerEntry(() => options.controller, select)
   provideInstance(selectPrimitive, select)

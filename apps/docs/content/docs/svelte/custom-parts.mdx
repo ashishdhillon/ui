@@ -42,7 +42,7 @@ Here's a replacement for the generated `RatingRoot`. `usePrimitive` creates its 
 {/if}
 ```
 
-Pass options through a getter so they follow prop changes. `$props.id()` gives the instance a stable ID across server rendering and hydration. This manual root accepts `value` and `onValueChange`; it doesn't add a `bind:value` contract.
+Pass options through a getter so they follow prop changes. `$props.id()` gives the instance a stable ID across server rendering and hydration. To let an `id` on the root start its parts' IDs, as the built-in roots do, pass `{ id: () => props.id }` as a third argument. This manual root accepts `value` and `onValueChange`; it doesn't add a `bind:value` contract.
 
 `setContext(rating, handle)` makes the instance available to child parts. A generated `createParts` root does this for you. `usePart` connects the slot, and `Part` renders it with the caller's `render` and `children` snippets. The instance is destroyed on unmount.
 

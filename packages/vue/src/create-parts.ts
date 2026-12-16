@@ -559,6 +559,8 @@ function createParts<
           })
         : undefined
       const reported = actions.length ? useReported() : unreported
+      // Read once, so the options don't rerun for every other attribute.
+      const id = attrs.id
       const handle = usePrimitive(primitive, () => {
         const current: Record<string, unknown> = callbacks
           ? { ...callbacks }
@@ -574,7 +576,7 @@ function createParts<
         if (model && current[model] === undefined) {
           current[model] = props.modelValue
         }
-        current.id = attrs.id
+        current.id = id
         return current as OptionsOf<P>
       })
       // Whether there's a root tag never changes.

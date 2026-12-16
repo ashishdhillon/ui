@@ -135,8 +135,7 @@ An always-visible list to choose one option from, or several with `multiple`.
       },
       onHighlight,
     }),
-    undefined,
-    () => rest.id
+    { id: () => rest.id }
   )
   provideInstance(listboxPrimitive, listbox)
   const root = useHandlePart(listbox, "root")

@@ -110,13 +110,14 @@ const Listbox = defineComponent({
   slots: Object as PartSlots<typeof listboxPrimitive, "root">,
   setup(props, { slots, emit, attrs }) {
     const field = useFieldControl(attrs)
+    const id = attrs.id as string | undefined
     const listbox = usePrimitive(listboxPrimitive, () => ({
       ...copyProps(props),
       value: orModel(props.value, props.modelValue),
       name: props.name ?? field?.name(),
       disabled: props.disabled || field?.disabled(),
       readOnly: readOnlyOf(props, attrs),
-      id: attrs.id as string | undefined,
+      id,
       onValueChange: (value: unknown, details: ValueDetails) => {
         // The change event runs first, so canceling it also keeps v-model as it was.
         emit("valueChange", value, details)

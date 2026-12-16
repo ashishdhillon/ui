@@ -41,12 +41,15 @@ function warnAttributes(
 // A part that renders only other parts has no element to give attributes to.
 // Vue would hand them to the first part, or warn about a fragment; this drops
 // them and says where they go.
-function renderless<Component>(component: Component) {
+function renderless<Component>(component: Component, reads: string[] = []) {
   const options = component as Options
   const setup = options.setup
   options.inheritAttrs = false
   // A root with a `readOnly` prop reads the native `readonly` from its attributes.
-  const read = options.props && "readOnly" in options.props ? ["readonly"] : []
+  const read =
+    options.props && "readOnly" in options.props
+      ? [...reads, "readonly"]
+      : reads
   options.setup = (props, context) => {
     warnAttributes(options.name ?? "This root", context.attrs, read)
     return setup?.(props, context)

@@ -32,12 +32,9 @@ are the user's, as the parent passed them.
   if (slot === "root") {
     provideInstance(
       primitive,
-      usePrimitive(
-        primitive,
-        rootOptions(options, own, id),
-        undefined,
-        () => own.id
-      )
+      usePrimitive(primitive, rootOptions(options, own, id), {
+        id: () => own.id,
+      })
     )
   }
   const slotProps = slotPropsOf(bound, own, id)

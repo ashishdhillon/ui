@@ -96,7 +96,7 @@ list are its parts.
     id: ownId,
     ...options
   }: {
-    /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+    /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it's created. */
     id?: string
     /** The input's text, which filters the list. Bind it with `bind:query` to control it. Choosing an item sets it to the item's label, or empties it with `multiple`. */
     query?: string
@@ -215,8 +215,7 @@ list are its parts.
         }
       },
     }),
-    undefined,
-    () => ownId
+    { id: () => ownId }
   )
   useControllerEntry(() => options.controller, combobox)
   provideInstance(comboboxPrimitive, combobox)

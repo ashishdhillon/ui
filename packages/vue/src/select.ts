@@ -212,13 +212,14 @@ const Select = /* @__PURE__ */ renderless(
         },
         onLoadMore: () => emit("loadMore"),
       }
+      const id = attrs.id as string | undefined
       const select = usePrimitive(selectPrimitive, () => ({
         ...copyProps(props, "container"),
         value: orModel(props.value, props.modelValue),
         name: props.name ?? field?.name(),
         disabled: props.disabled || field?.disabled(),
         readOnly: readOnlyOf(props, attrs),
-        id: attrs.id as string | undefined,
+        id,
         ...callbacks,
       }))
       useControllerEntry(() => props.controller, select)
@@ -237,7 +238,8 @@ const Select = /* @__PURE__ */ renderless(
         ]
       }
     },
-  })
+  }),
+  ["id"]
 ) as unknown as SelectComponent
 
 // Generic over the value, like React's `Select<T>`: `v-model`, `@value-change`
@@ -247,7 +249,7 @@ type SelectProps<T, Multiple extends boolean | undefined> = SelectOptions<
   T,
   Multiple
 > & {
-  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it's created. */
   id?: string
   multiple?: Multiple
 }

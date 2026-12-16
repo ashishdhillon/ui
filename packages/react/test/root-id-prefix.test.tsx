@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { collapsible } from "@ui-sdk/core/collapsible"
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { renderToString } from "react-dom/server"
@@ -10,6 +11,7 @@ import {
   ComboboxItem,
 } from "../src/combobox"
 import { Listbox, ListboxItem } from "../src/listbox"
+import { createParts } from "../src/primitive"
 import { Select, SelectContent, SelectItem, SelectTrigger } from "../src/select"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../src/tabs"
 
@@ -80,4 +82,14 @@ test("a root made by createParts takes its id as the start of its parts' ids", a
   )
   expect(container.querySelector('[role="tab"]')?.id).toBe("settings-tab-a")
   expect(container.querySelectorAll("#settings")).toHaveLength(1)
+})
+
+test("a createParts root with no element of its own takes an id", async () => {
+  const { Root, Trigger } = createParts(collapsible, { trigger: "button" })
+  const container = await mount(
+    <Root id="details">
+      <Trigger>More</Trigger>
+    </Root>
+  )
+  expect(container.querySelector("button")?.id).toBe("details-trigger")
 })

@@ -30,7 +30,7 @@ function RatingRoot({
 export { RatingRoot }
 ```
 
-Pass primitive options to `usePrimitive` and element props to `usePart`. The empty `{}` is for slot props; this root doesn't need any. `usePart` shares the instance with child parts and renders nothing when the slot isn't present.
+Pass primitive options to `usePrimitive` and element props to `usePart`. An `id` among the options starts the IDs the parts generate, as on the built-in roots. The empty `{}` is for slot props; this root doesn't need any. `usePart` shares the instance with child parts and renders nothing when the slot isn't present.
 
 The adapter keeps options current and manages the instance's lifetime. Call `handle.api` from event handlers or effects. To render changing state, use a part's `children` or `render` function; reading `handle.state` alone doesn't subscribe to changes.
 

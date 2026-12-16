@@ -31,7 +31,7 @@ function RatingRoot(
 export { RatingRoot }
 ```
 
-Read options through a getter so they follow prop changes. `omit` keeps the remaining props reactive; destructuring would lose that connection.
+Read options through a getter so they follow prop changes. An `id` among the options starts the IDs the parts generate, as on the built-in roots. `omit` keeps the remaining props reactive; destructuring would lose that connection.
 
 `usePart` renders the slot, or nothing when it isn't present, and shares the instance with the parts inside. The instance is destroyed when its owner is disposed.
 

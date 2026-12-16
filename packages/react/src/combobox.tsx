@@ -104,7 +104,7 @@ type ComboboxProps<
   T = string,
   Multiple extends boolean | undefined = false,
 > = ComboboxOptions<T, Multiple> & {
-  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it mounts. */
+  /** Starts the ids of its parts, like `country-option-fr` for `country`. Read once, when it's created. */
   id?: string
   children?: React.ReactNode
 }
@@ -123,7 +123,6 @@ function Combobox<T = string, Multiple extends boolean | undefined = false>({
   const field = useFieldControl()
   const combobox = usePrimitive(comboboxPrimitive, {
     ...(options as ComboboxOptions<any, any>),
-    id: options.id,
     name: options.name ?? field?.name,
     disabled: options.disabled || field?.disabled,
   })

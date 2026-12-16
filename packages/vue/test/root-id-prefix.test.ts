@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, expect, test } from "vitest"
+import { afterEach, expect, test, vi } from "vitest"
 import { createApp, createSSRApp, h, type App } from "vue"
 import { renderToString } from "vue/server-renderer"
 import {
@@ -52,6 +52,7 @@ test("a listbox's id starts its options' ids, on the server too", async () => {
 })
 
 test("a select's and a combobox's id start their options' ids", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
   await mount(() => [
     h(Select, { id: "country", defaultOpen: true }, () => [
       h(SelectTrigger, { "aria-label": "Country" }),
@@ -70,6 +71,8 @@ test("a select's and a combobox's id start their options' ids", async () => {
     (el) => el.id
   )
   expect(ids).toEqual(["country-option-fr", "city-option-paris"])
+  expect(warn).not.toHaveBeenCalled()
+  warn.mockRestore()
 })
 
 test("a root made by createParts takes its id as the start of its parts' ids", async () => {

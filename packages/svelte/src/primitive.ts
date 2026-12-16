@@ -10,14 +10,16 @@ import { usePrimitive as useInstance } from "./use-primitive.svelte"
  * resizable layouts. Only a component's script can call `$props.id()`, and
  * only it matches between the server and the client, so the id is passed in.
  * A controlled change is accepted when the change callback returns, even
- * if the app passes the value back later.
+ * if the app passes the value back later. `own.id` reads the author's `id`
+ * on the root, which then starts its parts' ids, read once when it's created.
  * @stable
  */
 function usePrimitive<P extends Primitive>(
   primitive: P,
-  options: () => OptionsOf<P> & { id: string }
+  options: () => OptionsOf<P> & { id: string },
+  own: { id?: () => string | null | undefined } = {}
 ) {
-  return useInstance(primitive, options, false)
+  return useInstance(primitive, options, { refuses: false, id: own.id })
 }
 
 export { createParts, type Parts } from "./create-parts"
