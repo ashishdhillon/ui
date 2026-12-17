@@ -149,7 +149,15 @@ function createShortcuts() {
   // The presses of a sequence typed so far, and a shortcut held back while a
   // sequence that starts with its keys may still follow, like "g" before "g then i".
   let earlier: KeyboardEvent[] = []
-  let held: { entry: Entry; event: KeyboardEvent; steps: number } | undefined
+  let held:
+    | {
+        entry: Entry
+        event: KeyboardEvent
+        steps: number
+        matched: string
+        before: KeyboardEvent[]
+      }
+    | undefined
   let timeout: ReturnType<typeof setTimeout> | undefined
 
   function topBlocking() {
@@ -297,13 +305,33 @@ function createShortcuts() {
   function runHeld() {
     const current = held
     endSequence()
-    if (
-      current &&
-      entries.includes(current.entry) &&
-      runnable(current.entry, topBlocking()) !== null
-    ) {
-      current.entry.handler(current.event)
+    const entry = current && heldEntry(current)
+    if (entry && runnable(entry, topBlocking()) !== null) {
+      entry.handler(current.event)
     }
+  }
+
+  // A registration that replaced the held one, like a hook's once its
+  // description changed, runs in its place. One that only left doesn't.
+  function heldEntry(current: NonNullable<typeof held>) {
+    if (entries.includes(current.entry)) {
+      return current.entry
+    }
+    const apple = isApple()
+    let found: Entry | undefined
+    for (const entry of entries) {
+      const keys = keysOf(entry)
+      if (
+        entry.doc === current.entry.doc &&
+        keys &&
+        matchedShortcut(current.event, keys, apple, current.before) ===
+          current.matched &&
+        (!found || entry.id > found.id)
+      ) {
+        found = entry
+      }
+    }
+    return found
   }
 
   // A held shortcut runs after its press's dispatch, when `composedPath()` is
@@ -342,7 +370,13 @@ function createShortcuts() {
     const waits = step && startsSequence(event, found.steps)
     event.preventDefault()
     if (waits) {
-      held = { entry: found.entry, event: keepPath(event), steps: found.steps }
+      held = {
+        entry: found.entry,
+        event: keepPath(event),
+        steps: found.steps,
+        matched: found.matched,
+        before: [...earlier],
+      }
       follow(event)
       return
     }
