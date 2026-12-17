@@ -427,18 +427,19 @@ function matchedShortcut(
 }
 
 // Which of a shortcut's sequences a press, after `earlier`, types the start of
-// without finishing it, like "g then i" for "g".
+// without finishing it, like "g then i" for "g", as its step `least` or later.
 function startedSequence(
   event: KeyboardEvent,
   shortcut: string,
   apple: boolean,
-  earlier: readonly KeyboardEvent[]
+  earlier: readonly KeyboardEvent[],
+  least = 1
 ) {
   if (typeof event.key !== "string") {
     return undefined
   }
   for (const { keys, steps } of alternativesOf(shortcut)) {
-    for (let count = steps.length - 1; count > 0; count--) {
+    for (let count = steps.length - 1; count >= least; count--) {
       if (matchesSteps(event, steps, earlier, apple, count)) {
         return keys
       }

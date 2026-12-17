@@ -149,7 +149,7 @@ function createShortcuts() {
   // The presses of a sequence typed so far, and a shortcut held back while a
   // sequence that starts with its keys may still follow, like "g" before "g then i".
   let earlier: KeyboardEvent[] = []
-  let held: { entry: Entry; event: KeyboardEvent } | undefined
+  let held: { entry: Entry; event: KeyboardEvent; steps: number } | undefined
   let timeout: ReturnType<typeof setTimeout> | undefined
 
   function topBlocking() {
@@ -254,8 +254,9 @@ function createShortcuts() {
     return best
   }
 
-  // Whether a press types the start of a sequence that may run, without finishing it.
-  function startsSequence(event: KeyboardEvent) {
+  // Whether a press types the start of a sequence that may run, without
+  // finishing it, as its step `least` or later.
+  function startsSequence(event: KeyboardEvent, least = 1) {
     if (event.defaultPrevented || isComposing(event)) {
       return false
     }
@@ -268,7 +269,8 @@ function createShortcuts() {
         continue
       }
       const keys = keysOf(entry)
-      const started = keys && startedSequence(event, keys, apple, earlier)
+      const started =
+        keys && startedSequence(event, keys, apple, earlier, least)
       if (!started) {
         continue
       }
@@ -307,8 +309,14 @@ function createShortcuts() {
   function onKeydown(event: KeyboardEvent) {
     const step = typesStep(event)
     let found = shortcutFor(event)
-    // A held shortcut runs once the next press goes on to something else.
-    if (step && held && !(found && found.steps > 1) && !startsSequence(event)) {
+    // A held shortcut runs once the next press doesn't go on from it, even
+    // when that press starts a sequence of its own.
+    if (
+      step &&
+      held &&
+      !(found && found.steps > held.steps) &&
+      !startsSequence(event, held.steps + 1)
+    ) {
       runHeld()
       found = shortcutFor(event)
     }
@@ -321,10 +329,12 @@ function createShortcuts() {
       }
       return
     }
+    // "g" waits while "g then i" may follow, and runs after a second without
+    // it, and so does "g then i" while "g then i then x" may.
+    const waits = step && startsSequence(event, found.steps)
     event.preventDefault()
-    // "g" waits while "g then i" may follow, and runs after a second without it.
-    if (starts && found.steps === 1) {
-      held = { entry: found.entry, event }
+    if (waits) {
+      held = { entry: found.entry, event, steps: found.steps }
       follow(event)
       return
     }
