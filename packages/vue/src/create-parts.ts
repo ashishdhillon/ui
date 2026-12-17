@@ -353,7 +353,12 @@ type StateIn<P extends Primitive, S extends SlotName<P>, A> = A extends {
 
 // A root's props: the options, and with a `root` tag, its slot's props.
 type RootProps<P extends Primitive, Options, Tag extends string> = Options &
-  ([Tag] extends [never] ? {} : PropsOf<P, RootSlot<P>>)
+  ([Tag] extends [never]
+    ? {
+        /** Starts the ids of its parts. Read once, when it's created. */
+        id?: string
+      }
+    : PropsOf<P, RootSlot<P>>)
 
 // The root's slots: a part's with a `root` tag, or only its content.
 type RootSlots<State, HasTag> = HasTag extends true

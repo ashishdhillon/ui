@@ -1,3 +1,4 @@
+import { collapsible } from "@ui-sdk/core/collapsible"
 import { render } from "@solidjs/web"
 import { flush } from "solid-js"
 import { afterEach, expect, test } from "vitest"
@@ -8,6 +9,7 @@ import {
   ComboboxItem,
 } from "../src/combobox"
 import { Listbox, ListboxItem } from "../src/listbox"
+import { createParts } from "../src/primitive"
 import { Select, SelectContent, SelectItem, SelectTrigger } from "../src/select"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../src/tabs"
 
@@ -56,4 +58,25 @@ test("a listbox's, a select's, a combobox's and a createParts root's id start th
   ).toEqual(["fruit-option-apple", "country-option-fr", "city-option-paris"])
   expect(target.querySelector('[role="tab"]')?.id).toBe("settings-tab-a")
   expect(document.querySelectorAll("#settings")).toHaveLength(1)
+})
+
+test("a createParts root without a tag takes an id", () => {
+  const Details = createParts(collapsible, {
+    trigger: "button",
+    panel: "div",
+  })
+  const target = document.body.appendChild(document.createElement("div"))
+  dispose = render(
+    () => (
+      <Details.Root id="shipping" defaultOpen>
+        <Details.Trigger>Shipping</Details.Trigger>
+        <Details.Panel>Two days</Details.Panel>
+      </Details.Root>
+    ),
+    target
+  )
+  flush()
+  expect(target.querySelector("button")?.getAttribute("aria-controls")).toBe(
+    "shipping-panel"
+  )
 })

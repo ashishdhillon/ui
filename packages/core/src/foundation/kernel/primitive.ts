@@ -10,6 +10,7 @@ import {
   warnMissing,
 } from "#dev"
 import { itemKey } from "./item-key"
+import { claimId } from "./made-ids"
 import { connectController } from "./controller"
 import { derives, withDerived } from "./derive"
 import { withSource, type ChangeSource } from "./details"
@@ -179,6 +180,7 @@ function definePrimitive<
   const make = (initialOptions: Options & { id: string }) => {
     let options = initialOptions
     const id = initialOptions.id
+    const release = claimId(id)
     const base = definition.state(options)
     const initialSynced = definition.sync?.(options)
     const initial = initialSynced ? { ...base, ...initialSynced } : base
@@ -536,6 +538,7 @@ function definePrimitive<
         }
         destroyed = true
         discard(instance)
+        release?.()
         if (destroys) {
           whileDestroying(() => {
             for (let index = 0; index < destroys!.length; index++) {

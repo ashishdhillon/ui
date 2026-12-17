@@ -15,6 +15,7 @@ import type {
   Part,
   RoleFields,
 } from "./primitive-types"
+import { isMadeId } from "./made-ids"
 import { eachMoved } from "./selects"
 import {
   renders,
@@ -442,8 +443,7 @@ const names = (label: unknown) =>
 
 /** Whether a label reference points only at ids ui-sdk made, like a component's own label or a copied element's, rather than the author's. */
 const madeLabel = (value: unknown) =>
-  typeof value === "string" &&
-  value.split(/\s+/).every((id) => id.startsWith("ui-sdk-"))
+  typeof value === "string" && value.split(/\s+/).every(isMadeId)
 
 /**
  * What `render` functions and state-based class names receive.

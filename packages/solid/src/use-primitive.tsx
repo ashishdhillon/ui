@@ -1688,7 +1688,7 @@ type GenericRootProps<
       StateIn<P, RootSlot<P>, A>,
       T
     >
-  : A["options"] & { children?: JSX.Element }
+  : A["options"] & RootlessProps
 type RootPropsIn<
   P extends Primitive,
   A,
@@ -1699,7 +1699,13 @@ type RootPropsIn<
       StateIn<P, RootSlot<P>, A>,
       T
     >
-  : OptionsIn<P, A> & { children?: JSX.Element }
+  : OptionsIn<P, A> & RootlessProps
+
+type RootlessProps = {
+  /** Starts the ids of its parts. Read once, when it's created. */
+  id?: JSX.HTMLAttributes<HTMLElement>["id"]
+  children?: JSX.Element
+}
 
 // A part's component: generic when the primitive's parameters reach its props or state.
 type PartOf<P extends Primitive, S extends SlotName<P>, T extends Tag> = [
@@ -1798,7 +1804,7 @@ function createParts<
   parts.Root = rootScope((props) => {
     const handle = usePrimitive(primitive, () => ({
       ...(pick(props, schema.options) as OptionsOf<P>),
-      id: props.id,
+      id: typeof props.id === "string" ? props.id : undefined,
     }))
     if (rootTag) {
       const rest = omit(props, (key) => rootOmit.has(key))
