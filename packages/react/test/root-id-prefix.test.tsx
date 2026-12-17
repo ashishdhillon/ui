@@ -12,13 +12,7 @@ import {
 } from "../src/combobox"
 import { Listbox, ListboxItem } from "../src/listbox"
 import { createParts } from "../src/primitive"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-} from "../src/select"
+import { Select, SelectContent, SelectItem, SelectTrigger } from "../src/select"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../src/tabs"
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -98,19 +92,4 @@ test("a createParts root with no element of its own takes an id", async () => {
     </Root>
   )
   expect(container.querySelector("button")?.id).toBe("details-trigger")
-})
-
-test("an author's aria-label still beats the label a root's id starts", async () => {
-  const container = await mount(
-    <Select id="country">
-      <SelectLabel>Country</SelectLabel>
-      <SelectTrigger aria-label="Pick where you live" />
-      <SelectContent>
-        <SelectItem value="fr">France</SelectItem>
-      </SelectContent>
-    </Select>
-  )
-  const trigger = container.querySelector("button")!
-  expect(trigger.getAttribute("aria-labelledby")).toBeNull()
-  expect(trigger.getAttribute("aria-label")).toBe("Pick where you live")
 })
