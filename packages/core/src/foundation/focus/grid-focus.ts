@@ -324,10 +324,11 @@ function createGridFocus<State extends object>(
       return true
     },
     /**
-     * Handles a key pressed in the grid and returns whether it moved. Arrows
-     * move a cell, flipped left to right in right-to-left text; Home and End
-     * go to the row's ends, or with Control (Command on a Mac) the grid's;
-     * Page Up and Page Down move `pageSize` rows.
+     * Handles a key pressed in the grid and returns whether it handled it. An
+     * arrow at the grid's edge counts, though the active cell stays put.
+     * Arrows move a cell, flipped left to right in right-to-left text; Home
+     * and End go to the row's ends, or with Control (Command on a Mac) the
+     * grid's; Page Up and Page Down move `pageSize` rows.
      */
     keydown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey) {

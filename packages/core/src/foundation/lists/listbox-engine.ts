@@ -203,6 +203,27 @@ function revealInList(el: HTMLElement, stop: HTMLElement | undefined) {
   }
 }
 
+// A list on the page, like an inline command palette, can run past the
+// window's edge, so the page follows its item while focus is in the list or
+// on its field. A highlight it picks itself, like its first item, doesn't.
+function revealInWindow(el: HTMLElement, list: HTMLElement | undefined) {
+  const doc = el.ownerDocument
+  const focused = doc.activeElement
+  const controls = focused?.getAttribute("aria-controls")?.split(/\s+/)
+  const inUse =
+    !!list &&
+    !!focused &&
+    (list.contains(focused) || (!!list.id && !!controls?.includes(list.id)))
+  const view = doc.defaultView
+  if (!inUse || !view) {
+    return
+  }
+  const { top, bottom } = el.getBoundingClientRect()
+  if (top < 0 || bottom > view.innerHeight) {
+    el.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+  }
+}
+
 // What a mounted item says about itself, read live, so a changed label or
 // disabled state applies at once. A pinned entry, like a combobox's create
 // option, is never filtered, and comes after data items.
@@ -252,7 +273,7 @@ type ListStatusState = {
  * @stable
  */
 type ListHighlightDetails = {
-  /** The item's index among the visible items, for a virtualizer to scroll to. -1 when nothing is highlighted. */
+  /** The item's index among the visible items, for a virtualizer to scroll to. With `items`, options pinned around them, like select all or create, don't count. -1 when nothing is highlighted, or a pinned option is. */
   index: number
   /** The event behind it, if any. */
   event?: Event
@@ -632,6 +653,22 @@ function createListboxEngine(
     return before.length || after.length ? [...before, ...flat, ...after] : flat
   }
 
+  // An entry's index among the data's rows, which is what a virtualizer
+  // renders. Pinned entries, like a select-all option, have no row.
+  function rowOf(list: ListEntry[], index: number) {
+    if (index === -1 || !pinned.size || !visibleData()) {
+      return index
+    }
+    if (list[index].pinned) {
+      return -1
+    }
+    let before = 0
+    while (list[before].pinned) {
+      before++
+    }
+    return index - before
+  }
+
   // Mounted items that match, cached until the items, the query or a label change.
   function composedEntries() {
     const list = registry.list()
@@ -735,6 +772,7 @@ function createListboxEngine(
       return
     }
     revealInList(el, (config.scrollRoot ?? config.container)?.())
+    revealInWindow(el, config.container?.())
   }
 
   // The highlight last scrolled into view, so one that mounts highlighted, like
@@ -754,7 +792,7 @@ function createListboxEngine(
     if (config.onHighlight || config.onLastReached) {
       const list = entries()
       const index = key === null ? -1 : indexOf(list, key)
-      config.onHighlight?.(key, index, event)
+      config.onHighlight?.(key, rowOf(list, index), event)
       if (config.onLastReached && index !== -1) {
         // Skipped items at the end can't be reached, so the last one left counts.
         let last = list.length - 1
@@ -1405,5 +1443,6 @@ export {
   type ListSeparator,
   type ListStatusState,
   revealInList,
+  revealInWindow,
   toListItem,
 }

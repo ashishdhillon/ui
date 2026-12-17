@@ -130,7 +130,7 @@
     inset: 0;
     width: 1px;
     height: 1px;
-    margin: -1px;
+    margin: 0;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
@@ -635,14 +635,12 @@
     color: var(--ui-primary-foreground);
     font: inherit;
     cursor: pointer;
+    /* A shown indicator would move the baseline and shift a label around it. */
+    contain: layout;
 
     &[data-disabled] {
       opacity: 0.5;
       cursor: not-allowed;
-    }
-
-    &[data-invalid] {
-      border-color: var(--ui-destructive);
     }
   }
 
@@ -700,6 +698,16 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+  }
+
+  /* After the checked colors, so an invalid control shows it either way. A field marks a radio group, not its radios. */
+  :is(
+    [data-slot="checkbox"],
+    [data-slot="radio"],
+    [data-slot="switch"]
+  )[data-invalid],
+  [data-slot="radio-group"][data-invalid] [data-slot="radio"] {
+    border-color: var(--ui-destructive);
   }
 
   [data-slot="switch-thumb"] {
@@ -1580,6 +1588,28 @@
     }
   }
 
+  /* Copies of a sheet's background below it cover the gap a drag past its
+     largest snap point opens, close enough to meet a sheet one item tall. A
+     shadow, since the sheet's own scrolling would clip an ::after. */
+  :is(
+      [data-slot="menu-content"],
+      [data-slot="select-content"],
+      [data-slot="combobox-content"],
+      [data-slot="autocomplete-content"],
+      [data-slot="popover-content"],
+      [data-slot="date-picker-content"],
+      [data-slot="dialog-content"],
+      [data-slot="alert-dialog-content"]
+    )[data-presentation="sheet"]:not([data-nested]) {
+    border-bottom: 0;
+    box-shadow:
+      0 1.5rem 0 var(--ui-background),
+      0 3rem 0 var(--ui-background),
+      0 4.5rem 0 var(--ui-background),
+      0 6rem 0 var(--ui-background),
+      var(--ui-shadow);
+  }
+
   :is(
     [data-slot="dialog-title"],
     [data-slot="alert-dialog-title"],
@@ -1941,6 +1971,11 @@
       color: var(--ui-foreground);
       outline: none;
     }
+
+    /* The group dims itself when its field is disabled. */
+    & :is([data-slot="input"], [data-slot="textarea"]) {
+      opacity: 1;
+    }
   }
 
   [data-slot="password-input-control"] {
@@ -2031,10 +2066,11 @@
       }
     }
 
+    /* The last button's end margin gives back the step its start margin takes beyond its width. */
     & > [data-slot="date-picker-trigger"],
     & > * > [data-slot="date-picker-trigger"] {
       position: relative;
-      margin-inline-start: calc(var(--ui-spacing) * -7);
+      margin-inline: calc(var(--ui-spacing) * -7) var(--ui-spacing);
     }
 
     &:has([data-slot="date-picker-clear"]) {
@@ -2054,6 +2090,13 @@
         margin-inline-start: 0;
       }
 
+      &:not(:has([data-slot="date-picker-trigger"])) {
+        & > [data-slot="date-picker-clear"],
+        & > * > [data-slot="date-picker-clear"] {
+          margin-inline: calc(var(--ui-spacing) * -7) var(--ui-spacing);
+        }
+      }
+
       /* Written trigger first, the trigger takes the offset and the clear button follows it. */
       &:has(
         > :is([data-slot="date-picker-trigger"], ui-date-picker-trigger)
@@ -2061,12 +2104,12 @@
       ) {
         & > [data-slot="date-picker-trigger"],
         & > * > [data-slot="date-picker-trigger"] {
-          margin-inline-start: calc(var(--ui-spacing) * -13);
+          margin-inline: calc(var(--ui-spacing) * -13) 0;
         }
 
         & > [data-slot="date-picker-clear"],
         & > * > [data-slot="date-picker-clear"] {
-          margin-inline-start: 0;
+          margin-inline: 0 var(--ui-spacing);
         }
       }
     }
@@ -2355,6 +2398,15 @@
       grid-column: 1 / -1;
     }
 
+    /* A header that wraps the buttons and heading, like the default one, still lays them out in a row.
+       Web components keep each button in its own element. */
+    &
+      > :has(> :is([data-slot="calendar-previous"], ui-calendar-previous)):has(
+        > :is([data-slot="calendar-next"], ui-calendar-next)
+      ) {
+      display: contents;
+    }
+
     &[data-disabled] {
       opacity: 0.5;
     }
@@ -2511,6 +2563,15 @@
         [data-slot="calendar-next"]
       ) {
       grid-column: 1 / -1;
+    }
+
+    /* A header that wraps the buttons and heading, like the default one, still lays them out in a row.
+       Web components keep each button in its own element. */
+    &
+      > :has(> :is([data-slot="calendar-previous"], ui-calendar-previous)):has(
+        > :is([data-slot="calendar-next"], ui-calendar-next)
+      ) {
+      display: contents;
     }
 
     & [data-slot="calendar"] {

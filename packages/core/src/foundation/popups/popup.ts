@@ -10,7 +10,7 @@ import type {
   ChangeReason,
   ChangeSource,
 } from "../kernel/details"
-import { on } from "../kernel/events"
+import { isComposing, on } from "../kernel/events"
 import type { Store } from "../kernel/store"
 import {
   activeLayers,
@@ -698,6 +698,7 @@ function createPopupLayer<
   let layer: Layer | undefined
   let closedByPress = false
   let stopExit: (() => void) | undefined
+  let endExit: (() => void) | undefined
   let releaseInert: (() => void) | undefined
   let releaseWatcher: (() => void) | undefined
   let opener: PopupOpener = store.get().open ? "initial" : "imperative"
@@ -779,9 +780,9 @@ function createPopupLayer<
     upstream = openerLayer?.returnTarget ?? (() => openerTarget)
   }
 
-  // A field that focuses as the content mounts, like with React's
-  // `autoFocus`, scrolls to where the content sits in the page before it
-  // shows, so the boxes around the trigger and any container are read first.
+  // A field that focuses as the content mounts, like with React's `autoFocus`,
+  // scrolls the page before the content shows, so the boxes around the trigger,
+  // or the opener when the trigger is inside the content, are read first.
   function recordScroll() {
     stopWatching()
     scrolled = undefined
@@ -796,7 +797,7 @@ function createPopupLayer<
         at = at.parentElement ?? (at.getRootNode() as Partial<ShadowRoot>).host
       }
     }
-    record(options.trigger() ?? document.scrollingElement)
+    record(options.trigger() ?? before ?? document.scrollingElement)
     const watch = (container: Element | DocumentFragment) =>
       record(
         container instanceof Element
@@ -823,7 +824,7 @@ function createPopupLayer<
       observer?.(true)
       options.onOpenChange?.(true)
       stopExit?.()
-      stopExit = undefined
+      stopExit = endExit = undefined
       // Reopened while animating out, before the framework rendered the close,
       // its next render sees nothing to change.
       if (shown) {
@@ -877,6 +878,10 @@ function createPopupLayer<
     const closed = observer?.(false)
     closedByPress = closed?.reason === "outside-press"
     const el = shown?.el
+    // The page leaves inert first, so a popup that opens as this one closes
+    // inherits a target that can take focus.
+    releaseInert?.()
+    releaseInert = undefined
     if (layer) {
       markClosed(returnTarget())
     }
@@ -910,21 +915,38 @@ function createPopupLayer<
     // The framework renders `data-closed` after this, too late for exit
     // keyframes keyed on it, so it's written here first.
     exiting.forEach((target) => writeOpen(target, false))
+    // Focus returns after the app's options, so content with nothing to animate
+    // stays until then, and its blur says where focus went.
+    let handingOver = mode === true && hadFocus && isHandingOver()
     let ended = false
-    const stop = animateOutTogether(exiting, () => {
+    let held: (() => void) | undefined
+    const end = () => {
       ended = true
-      stopExit = undefined
+      stopExit = endExit = undefined
       store.set({ mounted: false } as Partial<State>)
       hide()
       complete(false, closed)
+    }
+    const stop = animateOutTogether(exiting, () => {
+      if (handingOver) {
+        held = end
+      } else {
+        end()
+      }
     })
     // An exit with nothing to animate has finished: a cleanup kept for it
     // would hold the closed content until the next open.
     if (!ended) {
-      stopExit = stop
+      const cancel = () => {
+        held = undefined
+        stop()
+      }
+      stopExit = cancel
+      endExit = () => {
+        cancel()
+        end()
+      }
     }
-    releaseInert?.()
-    releaseInert = undefined
     releaseWatcher?.()
     releaseWatcher = undefined
     if (!mode || !hadFocus) {
@@ -949,11 +971,13 @@ function createPopupLayer<
       }
       // Closed by the app's options, the content's props from the same change
       // can arrive after them, so a new `finalFocus` is read once they have.
-      if (isHandingOver()) {
+      if (handingOver) {
         queueMicrotask(() => {
           if (!openedSince(order)) {
             back(options.finalFocus?.() ?? setting)
           }
+          handingOver = false
+          held?.()
         })
       } else {
         back(setting)
@@ -1276,7 +1300,7 @@ function createPopupLayer<
           : undefined
       )
     )
-    trackInput()
+    trackInput(el)
 
     let modal = quiet ? modalTriple(false) : options.modal()
     const blur = behavior.blur
@@ -1362,14 +1386,7 @@ function createPopupLayer<
         })
       },
       takesEscape: options.takesEscape,
-      onEscape: (event) => {
-        event.preventDefault()
-        if (options.onEscape) {
-          options.onEscape(event)
-        } else {
-          options.close("escape-key", { event, focus: true })
-        }
-      },
+      onEscape: escape,
       onBlur:
         blur === "never"
           ? undefined
@@ -1701,19 +1718,30 @@ function createPopupLayer<
     // A popup inside this one that showed first, like nested dialogs mounted
     // open in one commit, shows again, so it lands above this one and nests under it.
     // Only the nearest ones: each shows the popups inside it again in turn.
-    const inside = activeLayers().filter(
-      (other) => other !== own && showsAgain.get(other)?.inside(host)
-    )
-    for (const other of inside) {
-      const shows = showsAgain.get(other)!
-      const nested = inside.some(
-        (mid) =>
-          mid !== other && mid.el instanceof HTMLElement && shows.inside(mid.el)
+    const showInside = () => {
+      const inside = activeLayers().filter(
+        (other) =>
+          other !== own &&
+          (other.order ?? 0) < (own.order ?? 0) &&
+          showsAgain.get(other)?.inside(host)
       )
-      if (!nested) {
-        shows.again()
+      for (const other of inside) {
+        const shows = showsAgain.get(other)!
+        const nested = inside.some(
+          (mid) =>
+            mid !== other &&
+            mid.el instanceof HTMLElement &&
+            shows.inside(mid.el)
+        )
+        if (!nested) {
+          shows.again()
+        }
       }
     }
+    showInside()
+    // React gives a sheet's content its ref before the viewport around it,
+    // which is where a popup inside it that renders into a container sits.
+    queueMicrotask(() => layer === own && showInside())
     // Children bind in the same commit. Focus once they have.
     queueMicrotask(() => initialFocus(config.initialFocus, config.chosenFocus))
 
@@ -1783,10 +1811,30 @@ function createPopupLayer<
   // Escape closes the popup before its ancestors hear the key. Tab stays
   // inside a trapping popup, goes back to the page after the trigger from a
   // flowing one, wherever it renders, and closes a menu-like one.
+  function escape(event: KeyboardEvent) {
+    event.preventDefault()
+    if (options.onEscape) {
+      options.onEscape(event)
+    } else {
+      options.close("escape-key", { event, focus: true })
+    }
+  }
+
   function keydown(event: KeyboardEvent) {
     tabbing = event.key === "Tab"
     if (event.key === "Escape" && layer) {
       return escapeLayer(layer, event)
+    }
+    // Open content that isn't shown as a layer yet, like a drawer's while its
+    // sheet code loads, still closes on Escape when no other layer takes it.
+    if (
+      event.key === "Escape" &&
+      store.get().open &&
+      !activeLayers().length &&
+      !event.defaultPrevented &&
+      !isComposing(event)
+    ) {
+      return escape(event)
     }
     const popup = shown?.el
     if (event.key !== "Tab" || !popup) {
@@ -1938,6 +1986,8 @@ function createPopupLayer<
               active === el.ownerDocument.body ||
               composedContains(el, active))
           const from = upstream
+          // Removed mid-exit, the exit ends now rather than on a timer after it's gone.
+          endExit?.()
           hide()
           // Removed from the page while open, like a dialog rendered only
           // while it's open, focus goes back to what opened it. New content

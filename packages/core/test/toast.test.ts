@@ -516,6 +516,22 @@ describe("buttons", () => {
     disconnect()
     region.destroy()
   })
+
+  test("a toast that can't be dismissed still closes from its Close part", async () => {
+    const toaster = quiet()
+    const region = toastRegion({ id: "r", toaster })
+    const disconnect = region.api.internal.connect()
+    const id = toaster("Session expires soon", {
+      duration: Infinity,
+      dismissible: false,
+    })
+    expect(toaster.toasts().map((toast) => toast.id)).toContain(id)
+    press(region.part("close", { id: "close-1", toast: id }))?.()
+    await settle()
+    expect(toaster.toasts().map((toast) => toast.id)).not.toContain(id)
+    disconnect()
+    region.destroy()
+  })
 })
 
 describe("paused", () => {

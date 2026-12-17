@@ -188,6 +188,19 @@ describe("choosing", () => {
     )
   })
 
+  test("choosing before a space takes its place, so the text keeps one space", () => {
+    const { editor, api } = setup([{ char: "@", items: people }])
+    Object.defineProperty(editor, "element", {
+      get: () => ({ value: editor.text }),
+    })
+    editor.type("Ask about pricing")
+    editor.moveCaret(3)
+    editor.type(" @bo")
+    api.internal.choose("bob")
+    expect(editor.text).toBe("Ask @Bob about pricing")
+    expect(editor.selection()).toEqual({ start: 9, end: 9 })
+  })
+
   test("preventDefault skips the insertion", () => {
     const { editor, api } = setup([{ char: "@", items: people }], {
       onSelect: (value, details) => details.preventDefault(),

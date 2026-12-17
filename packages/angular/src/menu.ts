@@ -508,8 +508,11 @@ class MenuItem {
   readonly closeOnSelect = input(undefined, { transform: optionalBoolean })
   /** Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `$event.event.preventDefault()` to keep the menu open and skip the menu's `(action)`. Pass a Promise to `$event.waitUntil()` to keep the item pending until it settles. */
   readonly select = new EventActionEmitter()
+  // The item's key, which an agent needs to list it.
+  readonly #id = useId()
   /** The item's state, as a signal. */
   readonly state = usePart(inject(MenuScope).handle, "item", () => ({
+    id: this.#id,
     value: this.value(),
     label: this.label(),
     disabled: this.disabled(),

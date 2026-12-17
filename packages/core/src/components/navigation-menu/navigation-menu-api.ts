@@ -16,6 +16,10 @@ import {
 } from "../../foundation/popups/popup-features"
 import { restoreFocus } from "../../foundation/kernel/modality"
 import {
+  activeElement,
+  composedContains,
+} from "../../foundation/platform/platform"
+import {
   modalTriple,
   openerOf,
   prepareReset,
@@ -189,6 +193,17 @@ function navigationMenuApiBody(
     }
     const from = lastValue
     lastValue = state.value
+    // A switch, like a hover onto another trigger, leaves focus where it was,
+    // even on the page, unless it was in the panel that closes.
+    const previous =
+      from !== null && state.value !== null && !state.viewport
+        ? surfaces.get(from)
+        : undefined
+    const panel = previous?.element()
+    const active = panel && activeElement()
+    if (previous && !(panel && active && composedContains(panel, active))) {
+      previous.returnFocus(false)
+    }
     store.set(followUp(from, state))
     if (state.value === null) {
       closedAt = performance.now()

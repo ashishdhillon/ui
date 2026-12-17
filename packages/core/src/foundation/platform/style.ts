@@ -232,10 +232,10 @@ function afterPaint(work: () => void) {
 const entering = new WeakSet<HTMLElement>()
 
 // Out of sight, never out of the accessibility tree. An unpositioned scroll area
-// doesn't clip it at its static position, so it's pinned just outside its
-// containing block's start corner: over-constrained, the end insets drop out.
+// doesn't clip it at its static position, so it's pinned inside its containing
+// block's start corner: over-constrained, the end insets drop out.
 const visuallyHiddenStyle =
-  "position:absolute;inset:0;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap"
+  "position:absolute;inset:0;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap"
 
 export {
   afterPaint,
