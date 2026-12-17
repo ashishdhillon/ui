@@ -99,8 +99,8 @@ type Entry = {
 type Bound = Part & { el: HTMLElement }
 
 const entries = new Map<string, Entry>()
-// The same entries by instance id, for the changes the kernel reports.
-const byId = new Map<string, Entry>()
+// The same entries by instance store, for the changes the kernel reports.
+const byStore = new WeakMap<object, Entry>()
 // Refs of components that left, by key, for the same components when they come
 // back, like a tab's fields. Components that leave together, with none made
 // between them, like a tab's twins with the same label, queue in the order
@@ -116,8 +116,9 @@ const placeOf = new WeakMap<AgentComponent, string[]>()
 const leftFrom = new WeakMap<AgentComponent, number>()
 const partsOf = new WeakMap<PrimitiveInstance, ReadonlyMap<string, Part>>()
 const optionsOf = new WeakMap<PrimitiveInstance, () => object>()
+const storeOf = new WeakMap<PrimitiveInstance, object>()
 // The key of each component whose change the app canceled in the agent's step.
-const canceled = new Map<string, string>()
+const canceled = new Map<Entry, string>()
 // What an agent's step changed on a key its component commits, like a
 // slider's value, with no commit since, and the value before the step.
 type Uncommitted = Map<string, { details: Details; from: unknown }>
@@ -136,7 +137,8 @@ function watch(
     agent,
     options,
   }: Parameters<NonNullable<typeof watchers.add>>[2],
-  live: () => object
+  live: () => object,
+  store: object
 ) {
   const entry: Entry = {
     ref: `c${++count}`,
@@ -151,9 +153,10 @@ function watch(
     secret: agent?.secret,
   }
   entries.set(entry.ref, entry)
-  byId.set(entry.id, entry)
+  byStore.set(store, entry)
   partsOf.set(instance, parts)
   optionsOf.set(instance, live)
+  storeOf.set(instance, store)
   return () => retire(entry)
 }
 
@@ -162,9 +165,6 @@ function retire(entry: Entry) {
     return
   }
   entries.delete(entry.ref)
-  if (byId.get(entry.id) === entry) {
-    byId.delete(entry.id)
-  }
   if (!entry.key || !entry.shown || entry.secret || entry.offLimits) {
     return
   }
@@ -612,13 +612,13 @@ type Details = { reason: string; source: ChangeSource }
 // A change no person made, like a value set from code or by an agent, has no
 // interaction to commit it, so they hear it now.
 function report(
-  id: string,
+  store: object,
   key: string,
   value: unknown,
   details: Details,
   previous: unknown
 ) {
-  const entry = byId.get(id)
+  const entry = byStore.get(store)
   if (!entry) {
     return
   }
@@ -653,8 +653,8 @@ function report(
 // A commit the kernel reports: one settled change for the steps before it,
 // from the value before the first. A commit with no steps held, like one a
 // call from code makes, was reported as it changed.
-function settle(id: string, key: string, value: unknown, details: Details) {
-  const entry = byId.get(id)
+function settle(store: object, key: string, value: unknown, details: Details) {
+  const entry = byStore.get(store)
   if (entry) {
     uncommitted.get(entry)?.delete(key)
   }
@@ -673,13 +673,14 @@ function commitStep(step?: { entry: Entry; secret: boolean }) {
   uncommitted.clear()
   const instance = step?.entry.instance.deref()
   const options = instance && optionsOf.get(instance)
-  if (!changed || !options) {
+  const store = instance && storeOf.get(instance)
+  if (!changed || !options || !store) {
     return
   }
   const { entry, secret } = step
   const state = instance.get() as Record<string, unknown>
   const commit = commitFrom(
-    { id: entry.id, label: entry.component, options },
+    { id: entry.id, label: entry.component, options, store },
     callerSource
   )
   let failed: { error: unknown } | undefined
@@ -762,9 +763,10 @@ function install() {
   watchers.add = watch
   watchers.change = report
   watchers.commit = settle
-  watchers.cancel = (id, key, source) => {
-    if (source === "agent" || byAgent()) {
-      canceled.set(id, key)
+  watchers.cancel = (store, key, source) => {
+    const entry = byStore.get(store)
+    if (entry && (source === "agent" || byAgent())) {
+      canceled.set(entry, key)
     }
   }
   watchEarlier()

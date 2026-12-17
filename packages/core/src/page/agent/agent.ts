@@ -3320,7 +3320,7 @@ function createAgent(
       )
     }
     // Read before any wait, while another agent's step can't clear it.
-    const refused = canceled.get(entry.id)
+    const refused = canceled.get(entry)
     // Some calls settle later, like a popup's `open()`, which resolves once it
     // closes. One that fails before the step ends fails the step. One that
     // fails later is the page's, unhandled as if the page had made the call.

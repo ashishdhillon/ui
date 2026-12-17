@@ -58,7 +58,7 @@ function endComposition<Options>(
   if (typeof callback === "function") {
     callback(value, details)
   }
-  watchers.change?.(context.id, key, value, details, value)
+  watchers.change?.(context.store, key, value, details, value)
 }
 
 export { composingInput, endComposition, type ComposingState }

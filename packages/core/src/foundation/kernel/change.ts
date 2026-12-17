@@ -25,7 +25,12 @@ import { watchers } from "./watchers"
 
 type InputSource = (reason: string, event?: Event) => ChangeSource
 
-type LogContext = { id: string; label: string; options: () => unknown }
+type LogContext = {
+  id: string
+  label: string
+  options: () => unknown
+  store: object
+}
 
 function debug(
   context: LogContext,
@@ -154,10 +159,10 @@ function changeFrom<Options, State extends object>(
       })
     }
     if (callbackDetails.canceled) {
-      watchers.cancel?.(context.id, key, callbackDetails.source)
+      watchers.cancel?.(context.store, key, callbackDetails.source)
       return false
     }
-    watchers.change?.(context.id, key, value, callbackDetails, previous)
+    watchers.change?.(context.store, key, value, callbackDetails, previous)
     if (isControlled) {
       requested.set(key, { value, source: callbackDetails.source })
       if (dev) {
@@ -213,7 +218,7 @@ function commitFrom(context: LogContext, source: InputSource) {
         source: commitDetails.source,
       })
     }
-    watchers.commit?.(context.id, key, value, commitDetails)
+    watchers.commit?.(context.store, key, value, commitDetails)
   }
 }
 

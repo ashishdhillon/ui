@@ -425,7 +425,7 @@ function comboboxApiBody(
     )
     log(context, "query", to, details)
     options().onQueryChange?.(to, details)
-    watchers.change?.(id, "query", to, details, from)
+    watchers.change?.(store, "query", to, details, from)
   }
 
   // Sets the value for a choice. The caller sets the text, so the value

@@ -26,26 +26,29 @@ type WatchedDefinition = {
  * one property read per change and per commit, and a weak reference per instance.
  */
 const watchers: {
+  // Each instance's changes come with its store, which no other instance
+  // shares, unlike an id the author gave.
   add?: (
     instance: PrimitiveInstance,
     parts: ReadonlyMap<string, Part>,
     definition: WatchedDefinition,
-    options: () => object
+    options: () => object,
+    store: object
   ) => () => void
   change?: (
-    id: string,
+    store: object,
     key: string,
     value: unknown,
     details: ChangeDetails,
     previous: unknown
   ) => void
   commit?: (
-    id: string,
+    store: object,
     key: string,
     value: unknown,
     details: { reason: string; source: ChangeSource }
   ) => void
-  cancel?: (id: string, key: string, source: ChangeSource) => void
+  cancel?: (store: object, key: string, source: ChangeSource) => void
 } = {}
 
 // Instances made in a browser before anything watched, with how to start
@@ -56,6 +59,7 @@ type PendingWatch = {
   parts: ReadonlyMap<string, Part>
   definition: WatchedDefinition
   options: () => object
+  store: object
   unwatch?: () => void
 }
 const watchLater = new WeakMap<PrimitiveInstance, PendingWatch>()
@@ -68,18 +72,19 @@ function watchWhileKept(
   instance: PrimitiveInstance,
   parts: ReadonlyMap<string, Part>,
   definition: WatchedDefinition,
-  options: () => object
+  options: () => object,
+  store: object
 ) {
   whenKept(() => {
     let unwatch: (() => void) | undefined
     let waiting: WeakRef<PrimitiveInstance> | undefined
     let entry: PendingWatch | undefined
     if (watchers.add) {
-      unwatch = watchers.add(instance, parts, definition, options)
+      unwatch = watchers.add(instance, parts, definition, options, store)
     } else if (typeof document !== "undefined") {
       earlier.add((waiting = new WeakRef(instance)))
       // Weakly held, by the instance, so the list never keeps one alive.
-      entry = { parts, definition, options }
+      entry = { parts, definition, options, store }
       watchLater.set(instance, entry)
       // Instances a framework made and threw away are never destroyed. Their refs go now and then.
       if (earlier.size % 1000 === 0) {
@@ -115,7 +120,8 @@ function watchEarlier() {
         instance,
         entry.parts,
         entry.definition,
-        entry.options
+        entry.options,
+        entry.store
       )
     }
   }

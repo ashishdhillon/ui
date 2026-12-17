@@ -174,6 +174,25 @@ describe("observe", () => {
     ])
   })
 
+  test("redacts a password field's value when a later component has its id", () => {
+    const changes = listen()
+    const instance = input({ id: "account" })
+    const el = document.createElement("input")
+    el.type = "password"
+    el.setAttribute("aria-label", "Password")
+    document.body.append(el)
+    cleanups.push(bind(instance.part("root"), el), () => instance.destroy())
+    mountCheckbox({ id: "account" })
+    instance.api.setValue("hunter2")
+    expect(changes).toEqual([
+      expect.objectContaining({
+        label: "Password",
+        key: "value",
+        value: "[redacted]",
+      }),
+    ])
+  })
+
   test("stops when the returned function runs", () => {
     const listener = vi.fn()
     const stop = observe(listener)
