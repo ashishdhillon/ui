@@ -3,6 +3,7 @@
 // an `<a>` names the linked resource's media type.
 import { expect, test } from "vitest"
 import { tabs } from "../src/components/tabs/tabs"
+import { withSource } from "../src/foundation/kernel/details"
 import { attrs, bind } from "../src/foundation/kernel/part"
 
 test("a tab rendered as a link drops the button type once it binds, and a button keeps it", () => {
@@ -22,4 +23,23 @@ test("a tab rendered as a link drops the button type once it binds, and a button
   unbindButton?.()
   link.remove()
   button.remove()
+})
+
+test("an agent's change to a link tab follows the link, as an arrow key does", () => {
+  const instance = tabs({ id: "follow", defaultValue: "a" })
+  const links = ["a", "b"].map((value) =>
+    document.body.appendChild(
+      Object.assign(document.createElement("a"), { href: `#${value}` })
+    )
+  )
+  const offs = links.map((link, index) =>
+    bind(instance.part("tab", { value: ["a", "b"][index] }), link)
+  )
+  let clicks = 0
+  links[1].addEventListener("click", () => clicks++)
+  expect(withSource("agent", () => instance.api.select("b"))).toBe(true)
+  expect(clicks).toBe(1)
+  expect(instance.api.getValue()).toBe("b")
+  offs.forEach((off) => off?.())
+  links.forEach((link) => link.remove())
 })
