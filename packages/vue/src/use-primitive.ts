@@ -156,12 +156,14 @@ const emptyObject: Record<string, unknown> = Object.freeze({})
 function mergeAttrs(
   result: Record<string, any>,
   attrs: Attrs,
-  hasUser: boolean
+  hasUser: boolean,
+  part: Part
 ) {
   const own = yieldToAuthor(
     attrs,
     hasUser ? (name) => result[name] != null : neverHas,
-    (name) => result[name]
+    (name) => result[name],
+    part
   )
   for (const key in own) {
     const value = own[key]
@@ -374,7 +376,7 @@ function usePrimitive<P extends Primitive>(
         hasUser = true
       }
     }
-    mergeAttrs(result, attrs, hasUser)
+    mergeAttrs(result, attrs, hasUser, part)
     const handlers = partHandlers(part)
     for (const type in handlers) {
       const handler = handlers[type as keyof typeof handlers]!

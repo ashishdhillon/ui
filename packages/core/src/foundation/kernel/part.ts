@@ -417,7 +417,8 @@ const authorOwned = new Set([
 function yieldToAuthor(
   attrs: Attrs,
   given: (name: string) => boolean,
-  valueOf?: (name: string) => unknown
+  valueOf?: (name: string) => unknown,
+  part?: Part
 ) {
   let result: Attrs | undefined
   for (const name in attrs) {
@@ -427,7 +428,7 @@ function yieldToAuthor(
   }
   // A reference outranks `aria-label`, so one to ids ui-sdk made gives way to the author's.
   if (
-    madeLabel(attrs["aria-labelledby"]) &&
+    madeLabel(attrs["aria-labelledby"], part) &&
     given("aria-label") &&
     (!valueOf || names(valueOf("aria-label")))
   ) {
@@ -440,10 +441,32 @@ function yieldToAuthor(
 const names = (label: unknown) =>
   typeof label !== "string" || label.trim() !== ""
 
-/** Whether a label reference points only at ids ui-sdk made, like a component's own label or a copied element's, rather than the author's. */
-const madeLabel = (value: unknown) =>
+/**
+ * Whether a label reference points only at ids ui-sdk made, like a component's own label or a copied element's,
+ * rather than the author's. Given the part that computed it, ids its instance made from a root's `id` count too.
+ */
+const madeLabel = (value: unknown, part?: Part) =>
   typeof value === "string" &&
-  value.split(/\s+/).every((id) => id.startsWith("ui-sdk-"))
+  value
+    .split(/\s+/)
+    .every(
+      (id) =>
+        id.startsWith("ui-sdk-") ||
+        (part !== undefined && madeHere(part as PartRecord, id))
+    )
+
+// A part's computed reference holds an author's id only where a part took it as its own.
+function madeHere(part: PartRecord, id: string) {
+  if (!id.startsWith(`${part.id}-`)) {
+    return false
+  }
+  for (const named of part.owner.named ?? []) {
+    if (named.own === id) {
+      return false
+    }
+  }
+  return true
+}
 
 /**
  * What `render` functions and state-based class names receive.

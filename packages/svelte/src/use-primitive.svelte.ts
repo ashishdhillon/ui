@@ -802,7 +802,8 @@ function useHandlePart<P extends Primitive, S extends SlotName<P>>(
       const own = yieldToAuthor(
         resolved,
         (key) => attributes[key] != null,
-        (key) => attributes[key]
+        (key) => attributes[key],
+        current.part
       )
       for (const key in own) {
         const value = own[key]

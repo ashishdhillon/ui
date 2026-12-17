@@ -96,7 +96,7 @@ function direct(names: readonly string[]) {
             continue
           }
           const current = el.getAttribute(name)
-          if (name === "aria-labelledby" && madeLabel(value)) {
+          if (name === "aria-labelledby" && madeLabel(value, part)) {
             const label = el.getAttribute("aria-label")
             // The author's `aria-label`, not the part's, keeps it off, as in `yieldToAuthor`.
             if (label?.trim() && label !== values["aria-label"]) {
@@ -138,6 +138,8 @@ type Direct = ReturnType<typeof direct>
 const applied = new WeakMap<HTMLElement, Record<string, Map<string, string>>>()
 const found = new WeakMap<HTMLElement, Record<string, Map<string, string>>>()
 let writing: HTMLElement | undefined
+// The part whose attributes are being written, for the label references it made.
+let writingPart: Part | undefined
 
 /**
  * Writes attributes and removes the ones a previous call wrote but this one
@@ -208,10 +210,13 @@ function writeAttrs(
     attrs: Attrs,
     channel: string,
     channels?: Record<string, Map<string, string>>
-  ) => void
+  ) => void,
+  part?: Part
 ) {
   const outer = writing
+  const outerPart = writingPart
   writing = el
+  writingPart = part
   try {
     if (firstWrite && !applied.get(el)?.[channel]) {
       firstWrite(el, attrs, channel, applied.get(el))
@@ -219,6 +224,7 @@ function writeAttrs(
     writeChannel(el, attrs, channel, release)
   } finally {
     writing = outer
+    writingPart = outerPart
   }
 }
 
@@ -251,7 +257,7 @@ function writeFirst(el: HTMLElement, attrs: Attrs, channel: string) {
   }
   // Before any channel writes, a name on the element is the author's.
   const named =
-    madeLabel(attrs["aria-labelledby"]) &&
+    madeLabel(attrs["aria-labelledby"], writingPart) &&
     !!el.getAttribute("aria-label")?.trim()
   for (const [name, value] of Object.entries(attrs)) {
     if (value === undefined || name === "style") {
@@ -391,7 +397,7 @@ function writeAgain(
   const reference = written.get("aria-labelledby")
   if (
     reference !== undefined &&
-    madeLabel(reference) &&
+    madeLabel(reference, writingPart) &&
     isAuthored(el, "aria-label") &&
     !!el.getAttribute("aria-label")?.trim()
   ) {

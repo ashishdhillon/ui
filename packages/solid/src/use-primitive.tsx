@@ -791,7 +791,8 @@ function slotParts(
       yieldToAuthor(
         own,
         (name) => user[name] != null,
-        (name) => user[name]
+        (name) => user[name],
+        part
       )
     )
   }

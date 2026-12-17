@@ -711,7 +711,7 @@ function bindPart<P extends Primitive, S extends SlotName<P>>(
       ) {
         el.removeAttribute("hidden")
       }
-      applyRenderAttrs(el, attrs, channel)
+      applyRenderAttrs(el, attrs, channel, current)
       // A bare `disabled` in the template stays on the element, where it
       // would take a part that's disabled but focusable out of the tab order.
       // A part that's only blocked, like a Close, leaves the app's alone.
@@ -724,7 +724,7 @@ function bindPart<P extends Primitive, S extends SlotName<P>>(
       }
     } else {
       if (shown) {
-        applyRenderAttrs(el, attrs, channel)
+        applyRenderAttrs(el, attrs, channel, current)
       }
       el.setAttribute("hidden", "")
       if (attrs["data-slot"]) {

@@ -12,6 +12,7 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   Tabs,
   TabsList,
@@ -86,4 +87,19 @@ test("a root made by createParts takes its id as the start of its parts' ids", a
   )
   expect(el.querySelector('[role="tab"]')?.id).toBe("settings-tab-a")
   expect(el.querySelectorAll("#settings")).toHaveLength(1)
+})
+
+test("an author's aria-label still beats the label a root's id starts", async () => {
+  const el = await mount(() =>
+    h(Select, { id: "country" }, () => [
+      h(SelectLabel, null, () => "Country"),
+      h(SelectTrigger, { "aria-label": "Pick where you live" }),
+      h(SelectContent, null, () =>
+        h(SelectItem, { value: "fr" }, () => "France")
+      ),
+    ])
+  )
+  const trigger = el.querySelector("button")!
+  expect(trigger.getAttribute("aria-labelledby")).toBeNull()
+  expect(trigger.getAttribute("aria-label")).toBe("Pick where you live")
 })

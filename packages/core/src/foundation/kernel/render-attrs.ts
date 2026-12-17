@@ -1,5 +1,5 @@
 import { keepFound, writeAttrs } from "./live"
-import type { Attrs } from "./primitive-types"
+import type { Attrs, Part } from "./primitive-types"
 
 // The states `openAttrs` and `checkedAttrs` write, of which an element shows one.
 const stateSets = [
@@ -41,9 +41,15 @@ function dropOtherHalf(
  * nothing rendered them into, like web components and Angular. A channel's
  * first write also takes off the other half of an open or checked state it
  * writes, unless another channel wrote it, and `releaseAttrs` puts it back.
+ * Given the part, ids its instance made from a root's `id` count as its own.
  */
-function applyRenderAttrs(el: HTMLElement, attrs: Attrs, channel = "render") {
-  writeAttrs(el, attrs, channel, false, dropOtherHalf)
+function applyRenderAttrs(
+  el: HTMLElement,
+  attrs: Attrs,
+  channel = "render",
+  part?: Part
+) {
+  writeAttrs(el, attrs, channel, false, dropOtherHalf, part)
 }
 
 export { applyRenderAttrs }

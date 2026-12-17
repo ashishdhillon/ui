@@ -2064,7 +2064,7 @@ function defineRootElement<P extends Primitive>(
         this.#rendering = part.el === this
         this.#applying.add(part)
         try {
-          applyRenderAttrs(part.el, attrs, this.#channel)
+          applyRenderAttrs(part.el, attrs, this.#channel, part.record)
           part.authored = readAuthored(part.el, attrs)
         } finally {
           this.#rendering = rendering
