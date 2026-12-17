@@ -552,6 +552,13 @@ function tabsApiBody(
     const { value: from, kept } = store.get()
     const leaves = from !== null && from !== value
     const agent = byAgent()
+    if (agent && reason === "imperative" && value !== null && from !== value) {
+      const target = element("tab", value)
+      if (target?.matches("a[href]")) {
+        target.click()
+        return store.get().value === value
+      }
+    }
     const was = agentOn
     // Kept before the change, so the panel is never absent in between.
     const keeps = leaves && agent && from !== was && !kept.includes(from)
