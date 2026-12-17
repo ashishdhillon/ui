@@ -165,6 +165,11 @@ function retire(entry: Entry) {
     return
   }
   entries.delete(entry.ref)
+  const instance = entry.instance.deref()
+  const store = instance && storeOf.get(instance)
+  if (store && byStore.get(store) === entry) {
+    byStore.delete(store)
+  }
   if (!entry.key || !entry.shown || entry.secret || entry.offLimits) {
     return
   }

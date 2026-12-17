@@ -193,6 +193,15 @@ describe("observe", () => {
     ])
   })
 
+  test("leaves out a change to a component that left the page", () => {
+    const changes = listen()
+    const { instance, el } = mountCheckbox({ id: "digest" })
+    el.click()
+    cleanups.pop()!()
+    instance.api.setChecked(false)
+    expect(changes).toHaveLength(1)
+  })
+
   test("stops when the returned function runs", () => {
     const listener = vi.fn()
     const stop = observe(listener)
