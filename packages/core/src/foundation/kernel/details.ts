@@ -297,6 +297,9 @@ const programmaticReasons: ReadonlySet<string> = new Set<ChangeReason>([
 let cause: ChangeSource | undefined
 // Whom an agent's call reports while it acts for someone, like a person's undo.
 let actingFor: ChangeSource | undefined
+// The source the app's own `withSource` gives. Its controller calls report it,
+// while one made from a change callback, like a property a listener sets, stays the code's.
+let given: ChangeSource | undefined
 
 /**
  * How a change came about, from its reason, the source of its event if it
@@ -309,7 +312,7 @@ function resolveSource(reason: string, eventSource?: () => ChangeSource) {
     return actingFor ?? cause
   }
   if (programmaticReasons.has(reason)) {
-    return "programmatic"
+    return reason === "imperative" && given ? given : "programmatic"
   }
   if (eventSource) {
     const source = eventSource()
@@ -317,6 +320,21 @@ function resolveSource(reason: string, eventSource?: () => ChangeSource) {
     return source === "programmatic" && cause ? cause : source
   }
   return cause ?? "programmatic"
+}
+
+// A scope core makes itself, like the one a change's callbacks run in, so a
+// controller call inside it is the code's, whatever the app's scope around it.
+function withSource<T>(source: ChangeSource | undefined, run: () => T) {
+  const outer = cause
+  const outerGiven = given
+  cause = source
+  given = undefined
+  try {
+    return run()
+  } finally {
+    cause = outer
+    given = outerGiven
+  }
 }
 
 /**
@@ -334,13 +352,16 @@ function resolveSource(reason: string, eventSource?: () => ChangeSource) {
  * }
  * @experimental
  */
-function withSource<T>(source: ChangeSource | undefined, run: () => T) {
+function withGivenSource<T>(source: ChangeSource | undefined, run: () => T) {
   const outer = cause
+  const outerGiven = given
   cause = source
+  given = source
   try {
     return run()
   } finally {
     cause = outer
+    given = outerGiven
   }
 }
 
@@ -415,5 +436,6 @@ export {
   resolveSource,
   type TextChangeDetails,
   withAgentFor,
+  withGivenSource,
   withSource,
 }

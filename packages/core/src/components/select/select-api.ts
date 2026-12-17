@@ -196,10 +196,12 @@ function selectApiBody(
         hide({ reason, event, focus })
       },
       onOpenChange(open) {
+        // Measured again on each open, and kept while the list animates out,
+        // so it doesn't jump to put a newly chosen item over the trigger.
         if (open) {
+          alignOffset = undefined
           return
         }
-        alignOffset = undefined
         listbox.resetTyping()
         store.set({ highlighted: null })
       },

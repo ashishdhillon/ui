@@ -108,7 +108,7 @@ function dialogSlots(
           checkName(el, "The trigger", { component: name, id })
         }
         styleReset.prepareClient(name, "content")
-        trackInput()
+        trackInput(el)
         bindButtonElement(el)
         const unbind = bindTrigger(store, key, (leaving) =>
           nextAsleep(part, "trigger", leaving)

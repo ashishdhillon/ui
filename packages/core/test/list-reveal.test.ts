@@ -4,7 +4,10 @@
 import { afterEach, describe, expect, test, vi } from "vitest"
 import { command } from "../src/components/command/command"
 import { scrollToShow } from "../src/foundation/focus/collection"
-import { revealInList } from "../src/foundation/lists/listbox-engine"
+import {
+  revealInList,
+  revealInWindow,
+} from "../src/foundation/lists/listbox-engine"
 import { mount } from "../src/testing/mount"
 
 afterEach(() => {
@@ -138,4 +141,37 @@ test("new text scrolls its first match into view where the filtered list shows i
   expect(view.state.highlighted).toBe("Chart 30")
   expect(list.scrollTop).toBe(0)
   view.unmount()
+})
+
+describe("revealInWindow", () => {
+  // A list whose third item sits below a 100px window.
+  function belowTheWindow() {
+    vi.stubGlobal("innerHeight", 100)
+    const field = document.body.appendChild(document.createElement("input"))
+    const elsewhere = document.body.appendChild(
+      document.createElement("button")
+    )
+    const root = document.body.appendChild(document.createElement("div"))
+    root.id = "palette-list"
+    const item = root.appendChild(document.createElement("div"))
+    item.getBoundingClientRect = () => new DOMRect(0, 400, 100, 20)
+    const scrolled = vi.fn()
+    item.scrollIntoView = scrolled
+    return { field, elsewhere, root, item, scrolled }
+  }
+
+  test("leaves the page alone while focus is outside the list", () => {
+    const { elsewhere, root, item, scrolled } = belowTheWindow()
+    elsewhere.focus()
+    revealInWindow(item, root)
+    expect(scrolled).not.toHaveBeenCalled()
+  })
+
+  test("follows an item while focus is on the field that controls the list", () => {
+    const { field, root, item, scrolled } = belowTheWindow()
+    field.setAttribute("aria-controls", "palette-list")
+    field.focus()
+    revealInWindow(item, root)
+    expect(scrolled).toHaveBeenCalledOnce()
+  })
 })

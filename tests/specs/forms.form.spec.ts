@@ -5,6 +5,7 @@ import {
   fillRequired,
   form,
   formData,
+  hiddenInputsOutside,
   overflowAroundScrollArea,
   radio,
   save,
@@ -39,6 +40,13 @@ test("right-to-left hidden form inputs add no overflow to a left-to-right scroll
   page,
 }) => {
   expect(await overflowAroundScrollArea(page, "rtl")).toEqual({ x: 0, y: 0 })
+})
+
+test("hidden form inputs stay inside their containing block", async ({
+  page,
+}) => {
+  expect(await hiddenInputsOutside(page)).toEqual([])
+  expect(await hiddenInputsOutside(page, "rtl")).toEqual([])
 })
 
 test("unchecked controls submit nothing", async ({ page }) => {

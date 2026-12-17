@@ -155,6 +155,14 @@ function createTriggerSelect({
     }
   }
 
+  // The default insert ends with a space, so it takes the place of one right after the match.
+  function spaced(range: TextRange) {
+    const text = (editor()?.element as HTMLInputElement | undefined)?.value
+    return typeof text === "string" && text[range.end] === " "
+      ? { ...range, end: range.end + 1 }
+      : range
+  }
+
   // Choosing a highlighted item: an item with arguments asks for them first.
   function choose(key: string, event?: Event, { tab = false } = {}) {
     const level = levels.current()
@@ -304,12 +312,19 @@ function createTriggerSelect({
       waiting(pending)
     }
     if (!selectDetails.defaultPrevented) {
+      const custom = rule.insert?.(item as TriggerMenuDataItem<any>, {
+        match,
+        arguments: level.values,
+      })
       const content =
-        rule.insert?.(item as TriggerMenuDataItem<any>, {
-          match,
-          arguments: level.values,
-        }) ?? defaultInsert(item, level, rule, !!editor()?.tokens, toKey)
-      write(range, content, typeof content === "string" ? undefined : pending)
+        custom ?? defaultInsert(item, level, rule, !!editor()?.tokens, toKey)
+      write(
+        custom === undefined && typeof content === "string"
+          ? spaced(range)
+          : range,
+        content,
+        typeof content === "string" ? undefined : pending
+      )
     }
     const after = item.after ?? "compose"
     if (after === "continue") {

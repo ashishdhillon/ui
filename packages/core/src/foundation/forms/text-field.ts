@@ -4,6 +4,7 @@ import {
   watchValue,
   writeValue,
 } from "./value"
+import { takeTypedText } from "./form"
 import type { ChangeDetails, ChangeOptions } from "../kernel/details"
 import { on } from "../kernel/events"
 import type { PrimitiveContext } from "../kernel/primitive-types"
@@ -167,6 +168,12 @@ function textFieldApi<Slot extends string>(
             writeValue(el, store.get().value)
           }
           read(el.value)
+        } else {
+          takeTypedText(
+            el,
+            () => [store.get().value],
+            () => typed(el, new Event("input"))
+          )
         }
         const cleanups = [
           // Typing goes through `change` below, and resets through the reset listener.

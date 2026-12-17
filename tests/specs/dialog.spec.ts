@@ -182,6 +182,25 @@ test.describe("focus", () => {
     })
   }
 
+  test("Tab from inside an iframe in a shadow root at the end wraps around the dialog", async ({
+    page,
+    tab,
+  }) => {
+    await openWithKeyboard(page)
+    await dialog(page).evaluate((el) => {
+      const host = document.createElement("div")
+      el.append(host)
+      host.attachShadow({ mode: "open" }).innerHTML =
+        `<iframe title="Embed" srcdoc="<button>Inside</button>"></iframe>`
+    })
+    await page
+      .frameLocator('iframe[title="Embed"]')
+      .getByRole("button", { name: "Inside" })
+      .focus()
+    await tab()
+    await expect(field(page)).toBeFocused()
+  })
+
   test("Shift+Tab from the first element wraps to the checked radio of a group outside a form", async ({
     page,
     tab,

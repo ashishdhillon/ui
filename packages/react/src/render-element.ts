@@ -30,7 +30,7 @@ function mergeProps(...sources: Record<string, any>[]) {
       if (earlier === undefined) {
         result[key] = value
       } else if (key === "className" && earlier) {
-        result.className = `${earlier} ${value}`
+        result.className = mergeClassNames(earlier, value)
       } else if (key === "style" && earlier) {
         result.style = mergeStyles(earlier, value)
       } else if (key === "ref" && earlier) {
@@ -53,6 +53,19 @@ function mergeProps(...sources: Record<string, any>[]) {
     }
   }
   return result
+}
+
+// A function of the part's state stays a function, as with styles.
+function mergeClassNames(earlier: unknown, later: unknown) {
+  if (typeof earlier !== "function" && typeof later !== "function") {
+    return `${earlier} ${later}`
+  }
+  const resolve = (className: unknown, state: unknown) =>
+    typeof className === "function" ? className(state) : className
+  return (state: unknown) =>
+    [resolve(earlier, state), resolve(later, state)]
+      .filter(Boolean)
+      .join(" ") || undefined
 }
 
 // Styles merge, and a function of the part's state stays a function, so a
@@ -192,6 +205,7 @@ function renderElement<State>(
 }
 
 export {
+  mergeClassNames,
   mergeProps,
   mergeRefs,
   mergeStyles,

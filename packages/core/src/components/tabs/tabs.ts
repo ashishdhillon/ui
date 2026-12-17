@@ -398,19 +398,25 @@ function tabsApiBody(
   // Brings the selected tab into view inside a scrolling list, focused too,
   // since browsers don't scroll a half-hidden element they focus. The page
   // itself never scrolls.
-  function reveal(value: string | null) {
-    const list = element("list")
+  function reveal(value: string | null, list = element("list")) {
     const tab = value === null ? undefined : element("tab", value)
     if (!list || !tab) {
       return
     }
+    // Style first, so a list that can't scroll, like most, reads no layout as it mounts.
+    const style = getComputedStyle(list)
+    const scrolls = (overflow: string) =>
+      overflow !== "visible" && overflow !== "clip"
     if (
-      list.scrollWidth <= list.clientWidth &&
-      list.scrollHeight <= list.clientHeight
+      !(scrolls(style.overflowX) || scrolls(style.overflowY)) ||
+      (list.scrollWidth <= list.clientWidth &&
+        list.scrollHeight <= list.clientHeight)
     ) {
       return
     }
     const rect = layoutBox(tab, list)
+    const padding = (side: string) =>
+      parseFloat(style.getPropertyValue(`scroll-padding-${side}`)) || 0
     // Right to left, scrollLeft runs from 0 at the right edge to negative, so
     // the distances are measured from the right.
     const rtl = isRTL(list)
@@ -418,14 +424,18 @@ function tabsApiBody(
       rtl ? -list.scrollLeft : list.scrollLeft,
       list.clientWidth,
       rtl ? list.clientWidth - rect.left - rect.width : rect.left,
-      rect.width
+      rect.width,
+      padding(rtl ? "right" : "left"),
+      padding(rtl ? "left" : "right")
     )
     list.scrollLeft = rtl ? -scrolled : scrolled
     list.scrollTop = scrollToShow(
       list.scrollTop,
       list.clientHeight,
       rect.top,
-      rect.height
+      rect.height,
+      padding("top"),
+      padding("bottom")
     )
   }
 
@@ -594,6 +604,11 @@ function tabsApiBody(
         }
       },
       arrived,
+      // The tab selected as the page loads, like from the URL, shows too,
+      // whether the list or the tab binds last.
+      revealSelected(list?: HTMLElement) {
+        reveal(store.get().value, list)
+      },
       setElement(key: string, el: HTMLElement) {
         const element = buttonElement(el)
         const { elements } = store.get()
@@ -748,6 +763,9 @@ const tabsPrimitive = /* @__PURE__ */ definePrimitive({
       on: {
         keydown: (event, { api }) => api.internal.onKeyDown(event),
       },
+      bind(el, part) {
+        part.api.internal.revealSelected(el)
+      },
     }),
 
     tab: slot<TabProps, TabsTabState>({
@@ -813,6 +831,9 @@ const tabsPrimitive = /* @__PURE__ */ definePrimitive({
       bind(el, part) {
         part.api.internal.setElement(part.key, el)
         part.api.internal.arrived(part.key, el)
+        if (part.api.getValue() === part.key) {
+          part.api.internal.revealSelected()
+        }
         return part.api.internal.roving.bind(el, part)
       },
     }),

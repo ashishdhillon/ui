@@ -20,7 +20,12 @@ import {
 } from "../platform/platform"
 import { inPopupElement } from "../popups/popup-elements"
 import { isComposing, on } from "../kernel/events"
-import { isShortcutAllowed, isTypingIn, shortcutOrder } from "./shortcut-order"
+import {
+  activatesControl,
+  isShortcutAllowed,
+  isTypingIn,
+  shortcutOrder,
+} from "./shortcut-order"
 
 /**
  * Runs when a shortcut's keys are pressed. The key press is already marked handled.
@@ -174,6 +179,7 @@ function createShortcuts() {
   function contextOf(event: KeyboardEvent) {
     return {
       typing: isTypingIn(event.composedPath()[0]),
+      activates: activatesControl(event.composedPath()[0], event.key),
       blocking: topBlocking(),
     }
   }
@@ -182,13 +188,16 @@ function createShortcuts() {
   function allowedOrder(
     entry: Entry,
     matched: string,
-    context: { typing: boolean; blocking: number | undefined }
+    context: ReturnType<typeof contextOf>
   ) {
     const allow = entry.options.allowInInput ?? "modifier"
     if (
       context.typing &&
       !(allow === "modifier" ? hasCommandModifier(matched) : allow)
     ) {
+      return null
+    }
+    if (context.activates && !hasCommandModifier(matched)) {
       return null
     }
     return runnable(entry, context.blocking)

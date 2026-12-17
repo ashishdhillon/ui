@@ -692,7 +692,7 @@ function labelledBy(
 // than one text, like a date before and after its root reads the page's language.
 // Text a framework wrote over as it hydrated goes in once hydration is done.
 function takeTypedText(
-  input: HTMLInputElement,
+  input: HTMLInputElement | HTMLTextAreaElement,
   shown: () => string[],
   take: () => void
 ) {

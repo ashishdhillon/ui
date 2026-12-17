@@ -645,6 +645,10 @@ const components: Record<string, Component> = {
       "ToggleIconProps",
       "ToggleIconState",
     ],
+    allowed: {
+      // Set by `pressed="mixed"`, which the Mixed section shows. It's the state's `data-mixed`.
+      mixed: "ToggleState",
+    },
   },
   "toggle group": {
     source: "toggle/toggle-group.ts",
@@ -766,6 +770,8 @@ const components: Record<string, Component> = {
       form: "RatingOptions",
       // Rating numbers its stars itself, so no example needs the number.
       index: "RatingItemState",
+      // On by default. The Preview section says how to turn it off.
+      previewOnHover: "RatingOptions",
     },
   },
   "segmented-control": {

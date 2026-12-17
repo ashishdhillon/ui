@@ -309,10 +309,10 @@ function createCarouselMotion(options: CarouselMotionOptions) {
     wheelScrolled = true
     lastScrollEvent = event
     options.onScroll()
+    view.clearTimeout(restTimer)
     if (supportsScrollEnd && !wheelRest.held()) {
       return
     }
-    view.clearTimeout(restTimer)
     restTimer = view.setTimeout(() => onRest(event), restTimeout)
   }
 
@@ -350,11 +350,14 @@ function createCarouselMotion(options: CarouselMotionOptions) {
     }
   }
 
+  // A scroll that ended under the finger can fling or snap from the lift, so
+  // it rests once that scroll ends too, or after a moment if nothing moves.
   function onTouchEnd() {
     touching = false
     if (restMissed) {
       restMissed = false
-      onRest()
+      view.clearTimeout(restTimer)
+      restTimer = view.setTimeout(() => onRest(), restTimeout)
     }
   }
 

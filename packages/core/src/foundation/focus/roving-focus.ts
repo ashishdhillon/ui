@@ -360,10 +360,14 @@ function createRovingFocus<State extends object, Props = any>(
           holder = el
         }
       }
+      // A click can focus an item without moving the stop, like a radio in a
+      // read-only group, so a group that doesn't remember checks it then too.
       const focused = () => {
         holder = el
         if (remember) {
           roving.remember(part.key)
+        } else {
+          queue(false)
         }
       }
       const blurred = () => {
