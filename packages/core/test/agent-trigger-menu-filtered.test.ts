@@ -141,3 +141,29 @@ test("choose takes no suggestion that left a menu built from its items", () => {
   expect(instance.api.choose("wipe")).toBe(false)
   expect(onSelect).not.toHaveBeenCalled()
 })
+
+test("an agent can't choose a suggestion that is on the page but hidden", async () => {
+  const onSelect = vi.fn()
+  const instance = triggerMenu({
+    id: "commands",
+    triggers: [{ char: "/", boundary: "start" }],
+    onSelect,
+  })
+  const field = document.body.appendChild(document.createElement("textarea"))
+  field.setAttribute("aria-label", "Message")
+  cleanups.push(bind(instance.part("input"), field), () => instance.destroy())
+  for (const value of ["translate", "wipe"]) {
+    const row = document.body.appendChild(document.createElement("div"))
+    row.hidden = value === "wipe"
+    const el = row.appendChild(document.createElement("div"))
+    el.textContent = value
+    cleanups.push(bind(instance.part("item", { value }), el))
+  }
+  const agent = createAgent()
+  await agent.act({ steps: [{ ref: "Message", action: "open" }] })
+  const outcome = await agent.act({
+    steps: [{ ref: "Message", action: "choose", args: ["wipe"] }],
+  })
+  expect(outcome.error?.message).toMatch(/^"wipe" isn't shown in /)
+  expect(onSelect).not.toHaveBeenCalled()
+})

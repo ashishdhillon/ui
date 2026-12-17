@@ -3209,7 +3209,10 @@ function createAgent(
             ? chosen.find(
                 (item) =>
                   !elementOf?.(item) &&
-                  !bound(instance).some((part) => part.key === item)
+                  !bound(instance).some(
+                    (part) =>
+                      part.key === item && (runsCommand || isShown(part.el))
+                  )
               )
             : undefined
         if (hidden !== undefined) {
