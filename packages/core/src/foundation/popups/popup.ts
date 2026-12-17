@@ -699,6 +699,8 @@ function createPopupLayer<
     }
   }
 
+  // Content whose code failed to load, which tries again on the next open.
+  let retry: (() => void) | undefined
   let wasOpen = store.get().open
   store.subscribe(() => {
     const { open } = store.get()
@@ -733,6 +735,10 @@ function createPopupLayer<
       store.set({ mounted: true } as Partial<State>)
       if (self.bound) {
         surface!.reshow(exiting)
+      } else if (retry) {
+        const again = retry
+        retry = undefined
+        again()
       } else if (!isBrowser) {
         self.enterPending = false
         self.complete(true)
@@ -807,8 +813,12 @@ function createPopupLayer<
           },
           () => {
             release()
+            if (cancelled) {
+              return
+            }
             // It can't show, so it closes, and the next open loads the code again.
-            if (!cancelled && store.get().open) {
+            retry = begin
+            if (store.get().open) {
               options.close("imperative", { focus: false })
             }
           }
@@ -825,6 +835,9 @@ function createPopupLayer<
       }
       return () => {
         cancelled = true
+        if (retry === begin) {
+          retry = undefined
+        }
         release()
         // Read while the content's props are still there, for a return after it's gone.
         const setting = options.finalFocus?.() ?? "trigger"

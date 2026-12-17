@@ -144,6 +144,22 @@ test("a popup whose code fails to load closes, and the next open loads it again"
   await vi.waitFor(() => expect(el.getAttribute("popover")).toBe("manual"))
 })
 
+test("kept content whose code failed to load shows on the next open", async () => {
+  vi.doMock("../src/foundation/popups/popup-shown", () => {
+    throw new Error("offline")
+  })
+  const { el, store, popup, shownCode, bind } = await popover()
+  bind()
+  await settle()
+  expect(shownCode.loaded()).toBeUndefined()
+
+  vi.doUnmock("../src/foundation/popups/popup-shown")
+  popup.opening("pointer")
+  store.set({ open: true })
+  await vi.waitFor(() => expect(el.getAttribute("popover")).toBe("manual"))
+  expect(popup.element()).toBe(el)
+})
+
 test("a popup that closed while its code loaded never shows", async () => {
   const { el, store, popup, completed, shownCode, bind } = await popover()
   popup.opening("pointer")
