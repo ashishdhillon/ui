@@ -7,7 +7,7 @@ import {
   type ListboxState,
 } from "@ui-sdk/core/listbox"
 import * as React from "react"
-import { controlRender, useFieldControl } from "./field-context"
+import { controlRender, useLabelledFieldControl } from "./field-context"
 import {
   createParts,
   useHandle,
@@ -76,7 +76,7 @@ function Listbox<T = string, Multiple extends boolean | undefined = false>({
   children,
   ...props
 }: ListboxProps<T, Multiple>) {
-  const field = useFieldControl(props)
+  const field = useLabelledFieldControl(props)
   const listbox = usePrimitive(listboxPrimitive, {
     value,
     defaultValue,

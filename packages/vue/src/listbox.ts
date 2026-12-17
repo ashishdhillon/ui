@@ -10,7 +10,7 @@ import {
 } from "@ui-sdk/core/listbox"
 import { defineComponent, h, type PropType } from "vue"
 import { slotContent } from "./children"
-import { useFieldControl } from "./field-context"
+import { useLabelledFieldControl } from "./field-context"
 import { ListItems, type ListParts } from "./list-items"
 import {
   createParts,
@@ -109,7 +109,7 @@ const Listbox = defineComponent({
   },
   slots: Object as PartSlots<typeof listboxPrimitive, "root">,
   setup(props, { slots, emit, attrs }) {
-    const field = useFieldControl(attrs)
+    const field = useLabelledFieldControl(attrs)
     const id = attrs.id as string | undefined
     const listbox = usePrimitive(listboxPrimitive, () => ({
       ...copyProps(props),

@@ -53,7 +53,7 @@ import {
   usePlaceContent,
   usePlacedContent,
 } from "./children"
-import { useFieldControl } from "./field-context"
+import { useFieldControl, useLabelledFieldControl } from "./field-context"
 import { defineItemIcon, defineValueIcon } from "./item-icon"
 import { ListItems, type ListParts } from "./list-items"
 import { markSegments, slotText } from "./list-text"
@@ -302,7 +302,7 @@ const SelectTrigger = withElement(
         () => props.controller
       )
       provideConnected(selectPrimitive, connected)
-      const field = useFieldControl(attrs)
+      const field = useLabelledFieldControl(attrs)
       return useConnectedPart(
         connected,
         (select) =>

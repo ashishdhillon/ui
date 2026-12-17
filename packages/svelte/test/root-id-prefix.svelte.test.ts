@@ -1,6 +1,7 @@
 import { flushSync, mount, unmount } from "svelte"
 import { expect, test } from "vitest"
 import App from "./apps/root-id-prefix-app.svelte"
+import FieldApp from "./apps/root-id-field-app.svelte"
 import LabelApp from "./apps/root-id-label-app.svelte"
 
 Element.prototype.getAnimations ??= () => []
@@ -35,4 +36,19 @@ test("an author's aria-label beats the label a root's id starts, unless the labe
     unmount(app)
     target.remove()
   }
+})
+
+test("a field's label names a control whose root has an id over the control's own label", async () => {
+  const target = document.body.appendChild(document.createElement("div"))
+  const app = mount(FieldApp, { target })
+  flushSync()
+  await new Promise((resolve) => setTimeout(resolve, 10))
+  expect(target.querySelector("button")?.getAttribute("aria-labelledby")).toBe(
+    "where"
+  )
+  expect(target.querySelector("input")?.getAttribute("aria-labelledby")).toBe(
+    "town"
+  )
+  unmount(app)
+  target.remove()
 })

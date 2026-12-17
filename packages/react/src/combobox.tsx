@@ -52,7 +52,12 @@ import {
   usePlaceContent,
   usePlacedContent,
 } from "./children"
-import { controlRender, FieldContext, useFieldControl } from "./field-context"
+import {
+  controlRender,
+  FieldContext,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import { markSegments, textToMark } from "./list-text"
 import {
   renderPopup,
@@ -173,7 +178,7 @@ function ComboboxInput({
   const [header] = React.useContext(SheetHeaderContext)
   const element = {
     ...props,
-    render: controlRender(useFieldControl(props), "input", render),
+    render: controlRender(useLabelledFieldControl(props), "input", render),
   }
   // While the popup presents as a sheet, the input renders in its header.
   const input = usePart(comboboxPrimitive, "input", {}, element, "input")

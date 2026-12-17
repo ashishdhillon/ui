@@ -12,6 +12,7 @@ import {
   ComboboxLabel,
 } from "../src/combobox"
 import { Field, FieldLabel } from "../src/field"
+import { useFieldControl } from "../src/field-context"
 import { Listbox, ListboxItem } from "../src/listbox"
 import { createParts } from "../src/primitive"
 import {
@@ -162,4 +163,20 @@ test("a field's label names a control whose root has an id over the control's ow
   expect(
     container.querySelector("input")!.getAttribute("aria-labelledby")
   ).toBe("town")
+})
+
+test("a custom control's own aria-labelledby still beats the field's label", async () => {
+  function Custom(props: { id?: string; "aria-labelledby"?: string }) {
+    const field = useFieldControl({ id: props.id })
+    return <input {...(field ? field.props(props) : props)} />
+  }
+  const container = await mount(
+    <Field>
+      <FieldLabel id="where">Where</FieldLabel>
+      <Custom id="country" aria-labelledby="mine" />
+    </Field>
+  )
+  expect(
+    container.querySelector("input")!.getAttribute("aria-labelledby")
+  ).toBe("mine")
 })

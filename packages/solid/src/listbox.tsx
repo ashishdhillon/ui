@@ -8,7 +8,7 @@ import {
 } from "@ui-sdk/core/listbox"
 import type { JSX } from "@solidjs/web"
 import { merge, omit } from "solid-js"
-import { joinField, useFieldControl } from "./field-context"
+import { joinField, useLabelledFieldControl } from "./field-context"
 import { formInputs } from "./form-inputs"
 import { ListItems, type ListParts } from "./list-items"
 import {
@@ -75,7 +75,7 @@ const Listbox = /* @__PURE__ */ rootScope(function Listbox<
   T = string,
   Multiple extends boolean | undefined = false,
 >(props: ListboxProps<T, Multiple>) {
-  const field = useFieldControl(props)
+  const field = useLabelledFieldControl(props)
   // Typed loosely: the union `Multiple` picks is too large for `omit`.
   const loose = props as ListboxProps<any, boolean>
   const options = omit(loose, "render", "class", "style", "children")

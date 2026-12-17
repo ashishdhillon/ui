@@ -28,7 +28,7 @@ import {
 } from "vue"
 import { withElement } from "./create-parts"
 import { EditorKey } from "./editor-context"
-import { useFieldControl } from "./field-context"
+import { useFieldControl, useLabelledFieldControl } from "./field-context"
 import {
   copyProps,
   optionalBoolean,
@@ -186,7 +186,7 @@ const TokenInputEditor = withElement(
     slots: Object as PartSlots<typeof tokenInputPrimitive, "editor">,
     setup(props, { attrs }) {
       const input = useTokenInput()
-      const field = useFieldControl(attrs)
+      const field = useLabelledFieldControl(attrs)
       // The first value as markup, so a server render shows it. Vue never touches it again.
       const html = renderStaticHtml(input.api.getValue())
       return usePart(

@@ -55,7 +55,12 @@ import {
   useContext,
   type ComponentProps,
 } from "solid-js"
-import { FieldContext, joinField, useFieldControl } from "./field-context"
+import {
+  FieldContext,
+  joinField,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import { formInputs } from "./form-inputs"
 import { ListItems, type ListParts } from "./list-items"
 import { markSegments, textToMark } from "./list-text"
@@ -209,7 +214,7 @@ function ComboboxInput(
   >
 ) {
   const combobox = useCombobox()
-  const input = joinField(useFieldControl(props), props, "input")
+  const input = joinField(useLabelledFieldControl(props), props, "input")
   const [header] = useContext(SheetHeaderContext)
   return inSheetHeader(
     () => usePart(combobox, "input", undefined, input, "input"),

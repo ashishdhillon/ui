@@ -21,7 +21,11 @@ import {
   useContext,
 } from "solid-js"
 import { EditorContext } from "./editor-context"
-import { joinField, useFieldControl } from "./field-context"
+import {
+  joinField,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import {
   providePrimitive,
   rootScope,
@@ -160,7 +164,7 @@ function TokenInputEditor(
     TokenInputEditorProps
 ) {
   const input = useTokenInput()
-  const field = useFieldControl(props)
+  const field = useLabelledFieldControl(props)
   const part = () => ({ placeholder: props.placeholder })
   // The first value as markup, so a server render shows it. Solid never
   // touches it again: it skips `innerHTML` while hydrating, and the core

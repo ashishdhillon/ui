@@ -18,7 +18,11 @@ import {
   usePlaceContent,
   usePlacedContent,
 } from "./children"
-import { controlRender, useFieldControl } from "./field-context"
+import {
+  controlRender,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import { markSegments, textToMark } from "./list-text"
 import {
   renderPopup,
@@ -124,7 +128,7 @@ function AutocompleteInput({
   const [header] = React.useContext(SheetHeaderContext)
   const element = {
     ...props,
-    render: controlRender(useFieldControl(props), "input", render),
+    render: controlRender(useLabelledFieldControl(props), "input", render),
   }
   // While the popup presents as a sheet, the input renders in its header.
   const input = usePart(autocompletePrimitive, "input", {}, element, "input")

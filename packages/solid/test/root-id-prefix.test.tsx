@@ -7,10 +7,18 @@ import {
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
+  ComboboxLabel,
 } from "../src/combobox"
+import { Field, FieldLabel } from "../src/field"
 import { Listbox, ListboxItem } from "../src/listbox"
 import { createParts } from "../src/primitive"
-import { Select, SelectContent, SelectItem, SelectTrigger } from "../src/select"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+} from "../src/select"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../src/tabs"
 
 let dispose = () => {}
@@ -78,5 +86,44 @@ test("a createParts root without a tag takes an id", () => {
   flush()
   expect(target.querySelector("button")?.getAttribute("aria-controls")).toBe(
     "shipping-panel"
+  )
+})
+
+test("a field's label names a control whose root has an id over the control's own label", async () => {
+  const target = document.body.appendChild(document.createElement("div"))
+  dispose = render(
+    () => (
+      <>
+        <Field>
+          <FieldLabel id="where">Where</FieldLabel>
+          <Select id="country">
+            <SelectLabel>Country</SelectLabel>
+            <SelectTrigger />
+            <SelectContent>
+              <SelectItem value="fr">France</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field>
+          <FieldLabel id="town">Town</FieldLabel>
+          <Combobox id="city">
+            <ComboboxLabel>City</ComboboxLabel>
+            <ComboboxInput />
+            <ComboboxContent>
+              <ComboboxItem value="paris">Paris</ComboboxItem>
+            </ComboboxContent>
+          </Combobox>
+        </Field>
+      </>
+    ),
+    target
+  )
+  flush()
+  await new Promise((resolve) => setTimeout(resolve, 10))
+  expect(target.querySelector("button")!.getAttribute("aria-labelledby")).toBe(
+    "where"
+  )
+  expect(target.querySelector("input")!.getAttribute("aria-labelledby")).toBe(
+    "town"
   )
 })

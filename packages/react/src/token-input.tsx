@@ -10,7 +10,11 @@ import { renderStaticHtml, renderVersion } from "@ui-sdk/core/renderer"
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { EditorContext } from "./editor-context"
-import { controlRender, useFieldControl } from "./field-context"
+import {
+  controlRender,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import {
   HandleScope,
   useHandle,
@@ -117,7 +121,7 @@ function TokenInputEditor({
     ...props,
     dangerouslySetInnerHTML: html,
     suppressHydrationWarning: true,
-    render: controlRender(useFieldControl(props), "div", render),
+    render: controlRender(useLabelledFieldControl(props), "div", render),
   }
   return usePart(input, "editor", { placeholder }, element)
 }

@@ -19,7 +19,11 @@ import {
   useContext,
   type ComponentProps,
 } from "solid-js"
-import { joinField, useFieldControl } from "./field-context"
+import {
+  joinField,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import { ListItems, type ListParts } from "./list-items"
 import { markSegments, textToMark } from "./list-text"
 import {
@@ -144,7 +148,7 @@ function AutocompleteInput(
   >
 ) {
   const autocomplete = useAutocomplete()
-  const input = joinField(useFieldControl(props), props, "input")
+  const input = joinField(useLabelledFieldControl(props), props, "input")
   const [header] = useContext(SheetHeaderContext)
   return inSheetHeader(
     () => usePart(autocomplete, "input", undefined, input, "input"),

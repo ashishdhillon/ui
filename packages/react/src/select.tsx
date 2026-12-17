@@ -45,7 +45,11 @@ import {
   usePlaceContent,
   usePlacedContent,
 } from "./children"
-import { controlRender, useFieldControl } from "./field-context"
+import {
+  controlRender,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import { markSegments, textToMark } from "./list-text"
 import {
   Connected,
@@ -160,7 +164,7 @@ function SelectTrigger({
   ...props
 }: Omit<PartProps<"button", SelectTriggerState>, Clashing> &
   SelectTriggerProps) {
-  const field = useFieldControl(props)
+  const field = useLabelledFieldControl(props)
   const unconnected = () =>
     renderElement(
       "button",

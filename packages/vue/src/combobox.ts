@@ -56,7 +56,11 @@ import {
   usePlaceContent,
   usePlacedContent,
 } from "./children"
-import { FieldKey, useFieldControl } from "./field-context"
+import {
+  FieldKey,
+  useFieldControl,
+  useLabelledFieldControl,
+} from "./field-context"
 import { defineItemIcon, defineValueIcon } from "./item-icon"
 import { markSegments, slotText } from "./list-text"
 import {
@@ -339,7 +343,7 @@ const ComboboxInput = withElement(
     inheritAttrs: false,
     slots: Object as PartSlots<typeof comboboxPrimitive, "input">,
     setup(_, { attrs }) {
-      const field = useFieldControl(attrs)
+      const field = useLabelledFieldControl(attrs)
       const inHeader = useInSheetHeader()
       const part = usePart(comboboxPrimitive, "input", undefined, undefined, {
         tag: "input",

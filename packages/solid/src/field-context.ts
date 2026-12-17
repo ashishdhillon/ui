@@ -28,7 +28,23 @@ const FieldContext = createContext<FieldContextValue | null>(null)
  * id it renders, like a select's trigger, passes those props as `own`.
  * @stable
  */
-function useFieldControl(own?: { id?: unknown; "aria-labelledby"?: unknown }) {
+function useFieldControl(own?: { id?: unknown }) {
+  return fieldControl(own, false)
+}
+
+// `useFieldControl` for a control that renders its own label, like a select's
+// trigger, with the author's props as `own`.
+function useLabelledFieldControl(own: {
+  id?: unknown
+  "aria-labelledby"?: unknown
+}) {
+  return fieldControl(own, true)
+}
+
+function fieldControl(
+  own: { id?: unknown; "aria-labelledby"?: unknown } | undefined,
+  labels: boolean
+) {
   const field = useContext(FieldContext)
   if (!field) {
     return null
@@ -48,11 +64,13 @@ function useFieldControl(own?: { id?: unknown; "aria-labelledby"?: unknown }) {
           label: props["aria-label"],
         }),
         merge(omit(props, "id", "aria-labelledby"), {
-          // With the author's props in `own`, any reference they didn't give is one
-          // the control made, like a label's id that starts with its root's `id`.
+          // A control that renders its own label passes the author's props, so
+          // a reference they didn't give is one it made, like `country-label`.
           get "aria-labelledby"() {
             const label = props["aria-labelledby"]
-            const made = own ? own["aria-labelledby"] == null : madeLabel(label)
+            const made = labels
+              ? own?.["aria-labelledby"] == null
+              : madeLabel(label)
             return made ? undefined : label
           },
         })
@@ -153,5 +171,6 @@ export {
   joinField,
   useFieldControl,
   useFieldControlId,
+  useLabelledFieldControl,
   withLabel,
 }
