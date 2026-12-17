@@ -818,13 +818,19 @@ function sameAttrs(
 
 function readAuthored(
   el: HTMLElement,
-  attrs: Record<string, string | undefined>
+  attrs: Record<string, string | undefined>,
+  record?: InstancePart
 ) {
   let authored: [string, string | null][] | undefined
-  yieldToAuthor(attrs, (name) => {
-    ;(authored ??= []).push([name, el.getAttribute(name)])
-    return false
-  })
+  yieldToAuthor(
+    attrs,
+    (name) => {
+      ;(authored ??= []).push([name, el.getAttribute(name)])
+      return false
+    },
+    undefined,
+    record
+  )
   return authored
 }
 
@@ -2065,7 +2071,7 @@ function defineRootElement<P extends Primitive>(
         this.#applying.add(part)
         try {
           applyRenderAttrs(part.el, attrs, this.#channel, part.record)
-          part.authored = readAuthored(part.el, attrs)
+          part.authored = readAuthored(part.el, attrs, part.record)
         } finally {
           this.#rendering = rendering
           this.#applying.delete(part)

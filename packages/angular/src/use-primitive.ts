@@ -695,6 +695,11 @@ function bindPart<P extends Primitive, S extends SlotName<P>>(
         : partAttrs(current),
       sanitizer
     )
+    // A field's label reference comes from its control part, which made it.
+    const labeller =
+      other && partAttrs(other)["aria-labelledby"] !== undefined
+        ? other
+        : current
     const yields = outranked(host, rank)
     const shared = (slotRanks.get(host)?.length ?? 0) > 1
     if (!yields && shared) {
@@ -711,7 +716,7 @@ function bindPart<P extends Primitive, S extends SlotName<P>>(
       ) {
         el.removeAttribute("hidden")
       }
-      applyRenderAttrs(el, attrs, channel, current)
+      applyRenderAttrs(el, attrs, channel, labeller)
       // A bare `disabled` in the template stays on the element, where it
       // would take a part that's disabled but focusable out of the tab order.
       // A part that's only blocked, like a Close, leaves the app's alone.
@@ -724,7 +729,7 @@ function bindPart<P extends Primitive, S extends SlotName<P>>(
       }
     } else {
       if (shown) {
-        applyRenderAttrs(el, attrs, channel, current)
+        applyRenderAttrs(el, attrs, channel, labeller)
       }
       el.setAttribute("hidden", "")
       if (attrs["data-slot"]) {

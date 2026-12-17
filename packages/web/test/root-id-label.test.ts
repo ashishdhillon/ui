@@ -53,3 +53,21 @@ test("a field's control keeps the author's reference under the field's id", asyn
   expect(email.getAttribute("aria-labelledby")).toBe("email-hint")
   expect(name.getAttribute("aria-labelledby")).toBe("settings-help")
 })
+
+test("the tab label a root's id made comes back once the author's aria-label goes", async () => {
+  document.body.innerHTML = `
+    <ui-tabs id="email" default-value="a">
+      <ui-tabs-list aria-label="Views">
+        <ui-tabs-tab value="a"><button>A</button></ui-tabs-tab>
+        <ui-tabs-tab value="b"><button>B</button></ui-tabs-tab>
+      </ui-tabs-list>
+      <ui-tabs-panel value="a" aria-label="Inbox">Panel</ui-tabs-panel>
+    </ui-tabs>`
+  await wait()
+  const panel = document.querySelector("ui-tabs-panel")!
+  expect(panel.getAttribute("aria-labelledby")).toBeNull()
+  panel.removeAttribute("aria-label")
+  document.querySelectorAll("ui-tabs-tab")[1].setAttribute("disabled", "")
+  await wait()
+  expect(panel.getAttribute("aria-labelledby")).toBe("email-tab-a")
+})
