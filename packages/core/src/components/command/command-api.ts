@@ -130,7 +130,7 @@ function commandApiBody(
     key: string | null,
     why: HighlightCause<CommandValueChangeReason> | null
   ) {
-    if (key === store.get().value) {
+    if (key === change.latest("value")) {
       return false
     }
     if (why) {
@@ -205,7 +205,9 @@ function commandApiBody(
   let pageCause: HighlightCause<CommandValueChangeReason> | null = null
 
   function push(page: string, reason: CommandPagesChangeReason, event?: Event) {
-    const { pages, query, queries } = store.get()
+    const pages = change.latest("pages")
+    const query = change.latest("query")
+    const { queries } = store.get()
     pageCause = { reason, event }
     if (!change("pages", [...pages, page], { reason, event })) {
       return false
@@ -216,7 +218,8 @@ function commandApiBody(
   }
 
   function pop(reason: CommandPagesChangeReason, event?: Event) {
-    const { pages, queries } = store.get()
+    const pages = change.latest("pages")
+    const { queries } = store.get()
     if (!pages.length) {
       return false
     }
@@ -290,7 +293,9 @@ function commandApiBody(
     if (core.navigate(event)) {
       return
     }
-    const { value, query, pages } = store.get()
+    const { value } = store.get()
+    const query = change.latest("query")
+    const pages = change.latest("pages")
     switch (event.key) {
       case "Enter": {
         // A modified Enter that a shortcut claims is left to it. Otherwise it
