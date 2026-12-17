@@ -2,7 +2,7 @@
 
 What's already decided about `@ui-sdk/angular`, and what's known and open. The expert never re-raises a **Settled** item as a finding.
 
-Last reviewed: 2026-11-30, the whole adapter with main merged at `35162ea9`, plus the fixes that review asked for, and the nested popup places branch (2026-12-02, a nested popup without a trigger stacks above its parent when either renders into a container), and the part attributes guards branch (2026-12-11, a part looks for a provided function only once something provides), and the field label own name branch (2026-12-11, a field's label stays on a control that renders an `aria-label` of its own), and the toast pause options branch (2026-12-10).
+Last reviewed: 2026-11-30, the whole adapter with main merged at `35162ea9`, plus the fixes that review asked for, and the nested popup places branch (2026-12-02, a nested popup without a trigger stacks above its parent when either renders into a container), and the part attributes guards branch (2026-12-11, a part looks for a provided function only once something provides), and the field label own name branch (2026-12-11, a field's label stays on a control that renders an `aria-label` of its own), and the toast pause options branch (2026-12-10), and the shortcut sequences branch (2026-12-17, a longer sequence waits, a held shortcut runs when the next press starts another, keeps its event path and survives a re-register).
 
 ## Settled
 
@@ -65,6 +65,7 @@ Last reviewed: 2026-11-30, the whole adapter with main merged at `35162ea9`, plu
 - **A submit shortcut also submits a read-only Textarea.**
 - **Holding Enter submits on every key repeat** with a submit shortcut: it doesn't skip `event.repeat`.
 - **`submitShortcut="enter"` leaves phones no way to add a line**: a soft keyboard has no Shift+Enter, and the textarea sets no `enterkeyhint`.
+- `useShortcut` handlers don't run through `NgZone.run`, so with Zone.js a handler that changes a plain field, not a signal, renders only if the document listener was added inside the zone. Untested, the repo has no `zone.js` (2026-12-17, the shortcut sequences branch).
 
 ## Revisit
 
