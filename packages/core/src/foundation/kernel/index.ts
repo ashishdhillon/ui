@@ -32,6 +32,7 @@ export {
   resolveSource,
   type TextChangeDetails,
   withAgentFor,
+  withGivenSource,
   withSource,
 } from "./details"
 export { createSettle, settleDraft } from "./draft"

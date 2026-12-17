@@ -463,6 +463,21 @@ test.describe("more", () => {
     })
     await expectShown(page, 2)
   })
+
+  test("slides moved to a new order are counted in it", async ({
+    page,
+    open,
+  }) => {
+    await open("carousel")
+    const slide = (index: number) =>
+      slideLink(page, index).locator("xpath=ancestor::*[@role='group'][1]")
+    await slide(3).evaluate((el) => el.parentElement?.prepend(el))
+    await expect(slide(3)).toHaveAttribute("aria-label", "1 of 5")
+    await expect(slide(0)).toHaveAttribute("aria-label", "2 of 5")
+    await expect(slide(3)).toHaveAttribute("data-active")
+    await expect(slide(3)).not.toHaveAttribute("inert")
+    await expectShown(page, 3)
+  })
 })
 
 test.describe("hidden slides", () => {
@@ -491,5 +506,28 @@ test.describe("hidden slides", () => {
     await expect(slide(1)).toHaveCSS("order", /[1-9]/)
     await slide(1).evaluate((el) => el.setAttribute("hidden", ""))
     await expect(slide(1)).toHaveCSS("order", "0")
+  })
+
+  test("a looping carousel hidden mid-move keeps its page, and shows it again", async ({
+    page,
+    open,
+  }) => {
+    await open("carousel", { loop: "" })
+    const errors: string[] = []
+    page.on("pageerror", (error) => errors.push(error.message))
+    const box = await page
+      .getByRole("region", { name: carouselFixture.label })
+      .evaluateHandle((el) => el.parentElement!)
+    await nextButton(page).click()
+    await nextButton(page).click()
+    await box.evaluate((el) => {
+      el.style.display = "none"
+    })
+    await page.waitForTimeout(1000)
+    await box.evaluate((el) => {
+      el.style.display = ""
+    })
+    await expectShown(page, 2)
+    expect(errors).toEqual([])
   })
 })

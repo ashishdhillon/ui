@@ -362,7 +362,7 @@ const menuSlots = (slot: SlotFactory<MenuState, MenuApi>) => ({
         checkName(el, "The trigger", { component: "menu", id })
       }
       // A key press that wakes the menu opens it as the keyboard does, which this tells from the start.
-      trackInput()
+      trackInput(el)
       prepareShown()
       preparePlacement()
       const state = store.get()

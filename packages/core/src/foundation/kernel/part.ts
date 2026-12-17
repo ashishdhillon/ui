@@ -391,10 +391,11 @@ function attrs(part: Part, props = part.props, state = part.store.get()) {
   return aliased(part as PartRecord, result)
 }
 
-// What names or describes an element or hints how to type in it, which no
-// behavior reads, so the author's value replaces the part's, like a translated
-// one. Not `aria-describedby`, which a field combines with the control's own.
+// What names or describes an element, points a label at its control or hints
+// how to type in it, which no behavior reads, so the author's value replaces the
+// part's. Not `aria-describedby`, which a field combines with the control's own.
 const authorOwned = new Set([
+  "for",
   "aria-label",
   "aria-labelledby",
   "aria-description",

@@ -1169,6 +1169,10 @@ function menuApiBody(
       })
       if (by === "keyboard") {
         show({ focus: "first", event })
+      } else {
+        // The press already moved focus out to the area, so the moved menu
+        // takes it back, the way a first right-click opens it.
+        highlight(null)
       }
       return
     }

@@ -9,9 +9,15 @@ import type {
   ChangeReason,
   ChangeSource,
 } from "../kernel/details"
+import { isComposing } from "../kernel/events"
 import { lazily, type Lazy } from "../kernel/lazily"
 import type { Store } from "../kernel/store"
-import { findLayer, lastClosed, type Layer } from "../platform/layers"
+import {
+  activeLayers,
+  findLayer,
+  lastClosed,
+  type Layer,
+} from "../platform/layers"
 import { focusedBefore, sourceOf } from "../kernel/modality"
 import { isBrowser } from "../platform/env"
 import { ahead, enforceHidden, keepHidden, writeStyle } from "../platform/style"
@@ -651,9 +657,9 @@ function createPopupLayer<
     self.upstream = openerLayer?.returnTarget ?? (() => openerTarget)
   }
 
-  // A field that focuses as the content mounts, like with React's
-  // `autoFocus`, scrolls to where the content sits in the page before it
-  // shows, so the boxes around the trigger and any container are read first.
+  // A field that focuses as the content mounts, like with React's `autoFocus`,
+  // scrolls the page before the content shows, so the boxes around the trigger,
+  // or the opener when the trigger is inside the content, are read first.
   function recordScroll() {
     stopWatching()
     self.scrolled = undefined
@@ -668,7 +674,7 @@ function createPopupLayer<
         at = at.parentElement ?? (at.getRootNode() as Partial<ShadowRoot>).host
       }
     }
-    record(options.trigger() ?? document.scrollingElement)
+    record(options.trigger() ?? self.before ?? document.scrollingElement)
     const watch = (container: Element | DocumentFragment) =>
       record(
         container instanceof Element
@@ -831,7 +837,27 @@ function createPopupLayer<
       }
     },
     // Call from the content's keydown, for keys from this popup only.
-    keydown: (event: KeyboardEvent) => surface?.keydown(event),
+    keydown(event: KeyboardEvent) {
+      if (surface) {
+        return surface.keydown(event)
+      }
+      // Open content whose code hasn't loaded, like a drawer's sheet, still
+      // closes on Escape when no other layer takes it.
+      if (
+        event.key === "Escape" &&
+        store.get().open &&
+        !activeLayers().length &&
+        !event.defaultPrevented &&
+        !isComposing(event)
+      ) {
+        event.preventDefault()
+        if (options.onEscape) {
+          options.onEscape(event)
+        } else {
+          options.close("escape-key", { event, focus: true })
+        }
+      }
+    },
     // Call from the trigger's keydown. Tab from the trigger enters an open
     // flowing popup, even when it renders somewhere else in the document.
     triggerKeydown: (event: KeyboardEvent) => surface?.triggerKeydown(event),

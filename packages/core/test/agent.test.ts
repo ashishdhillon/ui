@@ -2921,6 +2921,32 @@ describe("agent rows", () => {
     expect(pressed).toEqual(["Notes (2)", "Refund 1042"])
   })
 
+  test("a row holding many components reads only as much of its text as it keeps", () => {
+    const agent = createAgent()
+    const row = document.createElement("li")
+    row.append("Column")
+    document.body.append(row)
+    const count = 200
+    for (let index = 0; index < count; index++) {
+      const card = row.appendChild(document.createElement("article"))
+      const el = card.appendChild(document.createElement("button"))
+      el.textContent = `Open card ${index}`
+      card.append("Some text", "More text", "Status")
+      const instance = button({ id: `card-${index}` })
+      cleanups.push(bind(instance.part("root"), el), () => instance.destroy())
+    }
+    cleanups.push(() => row.remove())
+    const nextNode = vi.spyOn(TreeWalker.prototype, "nextNode")
+    const shown = agent.snapshot().filter((component) => !component.offPage)
+    const words = ["Column", "Some text", "More text", "Status"]
+    for (let index = 1; index < count; index++) {
+      words.push(`Open card ${index}`, "Some text", "More text", "Status")
+    }
+    expect(shown[0].row).toBe(words.join(" ").slice(0, 200))
+    expect(nextNode.mock.calls.length).toBeLessThan(count * 100)
+    nextNode.mockRestore()
+  })
+
   test("a table's header row adds no row text, so a header button is found by its label", async () => {
     const agent = createAgent()
     const table = document.createElement("table")

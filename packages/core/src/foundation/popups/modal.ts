@@ -71,14 +71,19 @@ function scrollLockStyles({
 }
 
 function freezeScroller(doc: Document) {
-  const { scroller, gutter, padding } = measuredScroller(doc)
+  const { scroller, viewport, gutter, padding } = measuredScroller(doc)
   const styles = scrollLockStyles({
     scrollbar: gutter,
     gutter: cssSupports("scrollbar-gutter", "stable"),
     padding,
   })
+  // The viewport takes its gutter from the root, even from a body that gives it its overflow.
   const restores = Object.entries(styles).map(([name, value]) =>
-    setStyle(scroller, name, value)
+    setStyle(
+      viewport && name === "scrollbar-gutter" ? doc.documentElement : scroller,
+      name,
+      value
+    )
   )
   // A styling hook: a fixed header can pad itself by `var(--scrollbar-width, 0px)`.
   // Without a gutter it stays unset, since changing it restyles the whole page.

@@ -262,7 +262,7 @@ const collapsiblePrimitive = /* @__PURE__ */ definePrimitive({
         "data-disabled": isDisabled(state) ? "" : undefined,
       }),
       asleep(el, { store }) {
-        trackInput()
+        trackInput(el)
         return watchFormDisabled(el, store)
       },
     }),
@@ -291,7 +291,7 @@ const collapsiblePrimitive = /* @__PURE__ */ definePrimitive({
         api.toggle({ reason: "trigger-press", event })
       },
       asleep(el) {
-        trackInput()
+        trackInput(el)
         return bindButtonElement(el, { links: true })
       },
       bind(_el, { store }) {

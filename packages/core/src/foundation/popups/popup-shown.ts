@@ -1,7 +1,7 @@
 // What a popup does once its content is in the page: the top layer,
 // positioning, dismissal, modal side effects, Tab handling and where focus
 // goes. `popup.ts` decides when it opens and closes, and loads this.
-import { on } from "../kernel/events"
+import { isComposing, on } from "../kernel/events"
 import {
   activeLayers,
   escapeLayer,
@@ -205,6 +205,7 @@ function showPopup<
       ? behavior.tab(options.modal())
       : behavior.tab
   let stopExit: (() => void) | undefined
+  let endExit: (() => void) | undefined
   let releaseInert: (() => void) | undefined
   let releaseWatcher: (() => void) | undefined
   let tabbing = false
@@ -528,7 +529,7 @@ function showPopup<
           : undefined
       )
     )
-    trackInput()
+    trackInput(el)
 
     let modal = self.quiet ? modalTriple(false) : options.modal()
     const blur = behavior.blur
@@ -615,14 +616,7 @@ function showPopup<
         })
       },
       takesEscape: options.takesEscape,
-      onEscape: (event) => {
-        event.preventDefault()
-        if (options.onEscape) {
-          options.onEscape(event)
-        } else {
-          options.close("escape-key", { event, focus: true })
-        }
-      },
+      onEscape: escape,
       onBlur:
         blur === "never"
           ? undefined
@@ -969,19 +963,30 @@ function showPopup<
     // A popup inside this one that showed first, like nested dialogs mounted
     // open in one commit, shows again, so it lands above this one and nests under it.
     // Only the nearest ones: each shows the popups inside it again in turn.
-    const inside = activeLayers().filter(
-      (other) => other !== own && showsAgain.get(other)?.inside(host)
-    )
-    for (const other of inside) {
-      const shows = showsAgain.get(other)!
-      const nested = inside.some(
-        (mid) =>
-          mid !== other && mid.el instanceof HTMLElement && shows.inside(mid.el)
+    const showInside = () => {
+      const inside = activeLayers().filter(
+        (other) =>
+          other !== own &&
+          (other.order ?? 0) < (own.order ?? 0) &&
+          showsAgain.get(other)?.inside(host)
       )
-      if (!nested) {
-        shows.again()
+      for (const other of inside) {
+        const shows = showsAgain.get(other)!
+        const nested = inside.some(
+          (mid) =>
+            mid !== other &&
+            mid.el instanceof HTMLElement &&
+            shows.inside(mid.el)
+        )
+        if (!nested) {
+          shows.again()
+        }
       }
     }
+    showInside()
+    // React gives a sheet's content its ref before the viewport around it,
+    // which is where a popup inside it that renders into a container sits.
+    queueMicrotask(() => self.layer === own && showInside())
     // Children bind in the same commit. Focus once they have.
     queueMicrotask(() => initialFocus(config.initialFocus, config.chosenFocus))
 
@@ -1051,10 +1056,30 @@ function showPopup<
   // Escape closes the popup before its ancestors hear the key. Tab stays
   // inside a trapping popup, goes back to the page after the trigger from a
   // flowing one, wherever it renders, and closes a menu-like one.
+  function escape(event: KeyboardEvent) {
+    event.preventDefault()
+    if (options.onEscape) {
+      options.onEscape(event)
+    } else {
+      options.close("escape-key", { event, focus: true })
+    }
+  }
+
   function keydown(event: KeyboardEvent) {
     tabbing = event.key === "Tab"
     if (event.key === "Escape" && self.layer) {
       return escapeLayer(self.layer, event)
+    }
+    // Open content that isn't shown as a layer yet, like a drawer's while its
+    // sheet code loads, still closes on Escape when no other layer takes it.
+    if (
+      event.key === "Escape" &&
+      store.get().open &&
+      !activeLayers().length &&
+      !event.defaultPrevented &&
+      !isComposing(event)
+    ) {
+      return escape(event)
     }
     const popup = self.shown?.el
     if (event.key !== "Tab" || !popup) {
@@ -1189,21 +1214,38 @@ function showPopup<
     // The framework renders `data-closed` after this, too late for exit
     // keyframes keyed on it, so it's written here first.
     exiting.forEach((target) => writeOpen(target, false))
+    // Focus returns after the app's options, so content with nothing to animate
+    // stays until then, and its blur says where focus went.
+    let handingOver = mode === true && hadFocus && isHandingOver()
     let ended = false
-    const stop = animateOutTogether(exiting, () => {
+    let held: (() => void) | undefined
+    const end = () => {
       ended = true
-      stopExit = undefined
+      stopExit = endExit = undefined
       store.set({ mounted: false } as Partial<State>)
       hide()
       self.complete(false, closed)
+    }
+    const stop = animateOutTogether(exiting, () => {
+      if (handingOver) {
+        held = end
+      } else {
+        end()
+      }
     })
     // An exit with nothing to animate has finished: a cleanup kept for it
     // would hold the closed content until the next open.
     if (!ended) {
-      stopExit = stop
+      const cancel = () => {
+        held = undefined
+        stop()
+      }
+      stopExit = cancel
+      endExit = () => {
+        cancel()
+        end()
+      }
     }
-    releaseInert?.()
-    releaseInert = undefined
     releaseWatcher?.()
     releaseWatcher = undefined
     if (!mode || !hadFocus) {
@@ -1228,11 +1270,13 @@ function showPopup<
       }
       // Closed by the app's options, the content's props from the same change
       // can arrive after them, so a new `finalFocus` is read once they have.
-      if (isHandingOver()) {
+      if (handingOver) {
         queueMicrotask(() => {
           if (!openedSince(order)) {
             back(options.finalFocus?.() ?? setting)
           }
+          handingOver = false
+          held?.()
         })
       } else {
         back(setting)
@@ -1290,6 +1334,8 @@ function showPopup<
             active === el.ownerDocument.body ||
             composedContains(el, active))
         const from = self.upstream
+        // Removed mid-exit, the exit ends now rather than on a timer after it's gone.
+        endExit?.()
         hide()
         // Removed from the page while open, like a dialog rendered only
         // while it's open, focus goes back to what opened it. New content
@@ -1307,7 +1353,7 @@ function showPopup<
     },
     reopening() {
       stopExit?.()
-      stopExit = undefined
+      stopExit = endExit = undefined
       // Reopened while animating out, before the framework rendered the close,
       // its next render sees nothing to change.
       if (self.shown) {
@@ -1328,6 +1374,10 @@ function showPopup<
       show()
     },
     closing() {
+      // The page leaves inert first, so a popup that opens as this one closes
+      // inherits a target that can take focus.
+      releaseInert?.()
+      releaseInert = undefined
       if (self.layer) {
         markClosed(returnTarget())
       }

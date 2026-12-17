@@ -1024,9 +1024,11 @@ function usePrimitive<P extends Primitive>(
     slot(name, props = noProps as never, user = {}) {
       // The elements the package writes inside a part are given theirs too,
       // by the nearest provider, which may sit inside the root.
-      const near = useGiven(primitive) ?? given
-      if (near) {
-        user = giving!.props(near, name, user)
+      if (giving) {
+        const near = useGiven(primitive) ?? given
+        if (near) {
+          user = giving.props(near, name, user)
+        }
       }
       const [own, attrs] = slotParts(
         instance,
@@ -1524,11 +1526,13 @@ function usePart<
   // Inside its root, a part takes the nearest provider above it, like one a
   // toast's own component renders. The root's part and one connected through
   // a controller, the root's.
-  const given =
-    (owner === scope?.handle && useGiven(primitive)) ||
-    givenAround.get(owner.instance)
-  if (given) {
-    props = giving!.props(given, slot, props) as typeof props
+  if (giving) {
+    const given =
+      (owner === scope?.handle && useGiven(primitive)) ||
+      givenAround.get(owner.instance)
+    if (given) {
+      props = giving.props(given, slot, props) as typeof props
+    }
   }
   const slotProps = part as () => Record<string, unknown>
   const provides = providersOf(primitive).has(slot)

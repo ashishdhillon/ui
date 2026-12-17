@@ -85,15 +85,19 @@ function useJoinField() {
       // The field's label names the control over the control's own, like a ComboboxLabel's, but not over the author's.
       // check-code: allow return-type the spread drops SlotAttributes' index signatures, so callers would lose its attachments.
       return (props: SlotAttributes): SlotAttributes => {
-        const label = props["aria-labelledby"]
+        const labelledBy = props["aria-labelledby"]
         const merged = part.slot({
           ...props,
           id: undefined,
-          "aria-labelledby": madeLabel(label) ? undefined : label,
+          // With `label`, only what it returns is the author's, not a label
+          // the control renders, like a read-only rating's score.
+          "aria-label": label ? (label() ?? undefined) : props["aria-label"],
+          "aria-labelledby": madeLabel(labelledBy) ? undefined : labelledBy,
         })
         return {
           ...merged,
-          "aria-labelledby": merged["aria-labelledby"] ?? label,
+          "aria-label": props["aria-label"],
+          "aria-labelledby": merged["aria-labelledby"] ?? labelledBy,
           "data-slot": props["data-slot"],
         }
       }

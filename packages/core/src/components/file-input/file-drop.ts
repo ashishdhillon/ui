@@ -194,8 +194,15 @@ function guardFileDrops() {
     return () => {}
   }
   if (guards++ === 0) {
-    const onDragStart = () => (pageDrag = true)
     const onDragEnd = () => (pageDrag = false)
+    const onDragStart = (event: DragEvent) => {
+      pageDrag = true
+      // A source removed mid-drag, like a list item that re-renders, still
+      // gets its dragend, but the window doesn't hear it.
+      event.composedPath()[0]?.addEventListener("dragend", onDragEnd, {
+        once: true,
+      })
+    }
     const onDragOver = (event: DragEvent) => {
       if (
         isClaimed(event) ||

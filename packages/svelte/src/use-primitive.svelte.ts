@@ -448,7 +448,7 @@ function useHandlePart<P extends Primitive, S extends SlotName<P>>(
   // Inside its root, the function nearest above the part, like one a toast's
   // own component provides, wins. One connected through a controller takes
   // its root's.
-  const primitive = primitives.get(instance)
+  const primitive = givenAround && primitives.get(instance)
   const near =
     primitive &&
     getContext<PrimitiveHandle<P> | undefined>(primitive)?.instance ===
@@ -760,7 +760,7 @@ function useHandlePart<P extends Primitive, S extends SlotName<P>>(
       }))
     },
     slot(attributes = emptyObject) {
-      const given = near || givenTo.get(instanceOf())
+      const given = near || (givenAround && givenTo.get(instanceOf()))
       if (given) {
         attributes = given(name, attributes)
       }

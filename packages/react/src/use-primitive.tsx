@@ -35,6 +35,7 @@ import {
 } from "@ui-sdk/core/renderer"
 import * as React from "react"
 import {
+  mergeClassNames,
   mergeProps,
   mergeRefs,
   mergeStyles,
@@ -702,7 +703,7 @@ function elementPropsFromAttrs(
     if (earlier === undefined) {
       result[prop] = value
     } else if (prop === "className" && earlier) {
-      result.className = `${earlier} ${value}`
+      result.className = mergeClassNames(earlier, value)
     } else if (prop === "style" && earlier) {
       result.style = mergeStyles(earlier, value)
     } else {

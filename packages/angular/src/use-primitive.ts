@@ -517,13 +517,14 @@ function bindPart<P extends Primitive, S extends SlotName<P>>(
     return current && selectedKeys(current)
   })
   const element = signal(template ? null : (host as HTMLElement))
-  // Inside its root, a part takes the nearest provider above it, like one a
-  // toast's own component provides. One outside takes its root's.
-  const first = outside ? undefined : untracked(ownerOf)
-  const primitive = first && primitives.get(first)
-  const near = primitive && untracked(giving)?.find(primitive)
+  const giver = untracked(giving)
   // A part outside its root may be made before the root's provider is loaded.
-  if (outside || untracked(giving)) {
+  if (outside || giver) {
+    // Inside its root, a part takes the nearest provider above it, like one a
+    // toast's own component provides. One outside takes its root's.
+    const first = outside ? undefined : untracked(ownerOf)
+    const primitive = first && primitives.get(first)
+    const near = giver && primitive ? giver.find(primitive) : undefined
     effect(() => {
       const give = giving()
       const el = element()

@@ -469,7 +469,8 @@ function itemIndicatorPart<State extends object, Api extends ListboxApi>() {
         : undefined,
     }),
     bind: (el, { api, props }) =>
-      api.internal.selection.isSelected(props.item!)
+      api.internal.selection.isSelected(props.item!) &&
+      api.internal.selection.isChanged()
         ? animateEntering(el)
         : undefined,
   } satisfies SlotDefinition<

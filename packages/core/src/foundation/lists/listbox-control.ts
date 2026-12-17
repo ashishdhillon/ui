@@ -237,6 +237,8 @@ function createListControl<
     onDestroy: context.onDestroy,
   })
 
+  context.onOptions(selection.relabel)
+
   // The element that takes part in the form: the custom element, or the hidden input.
   const formElement = () => {
     const root = element("root")

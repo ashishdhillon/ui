@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test } from "vitest"
+import { dimAmount } from "../src/foundation/motion/curves"
 import { sheetPhysics } from "../src/foundation/motion/physics"
 import type {
   SheetDriver,
   SheetDriverOptions,
 } from "../src/foundation/popups/sheet-driver"
 import { createPointerDriver } from "../src/foundation/popups/sheet-pointer"
+import type { SheetMotion } from "../src/foundation/popups/sheet-effects"
 import { createScrollSnapDriver } from "../src/foundation/popups/sheet-scroll-snap"
 
 const played: {
@@ -49,6 +51,7 @@ function setup(create: (options: SheetDriverOptions) => SheetDriver) {
   document.body.append(host)
   Object.defineProperty(host, "scrollTop", { value: 0, writable: true })
   const rests: (string | null)[] = []
+  const motions: SheetMotion[] = []
   const none = () => {}
   driver = create({
     sheet,
@@ -76,10 +79,10 @@ function setup(create: (options: SheetDriverOptions) => SheetDriver) {
     onDragChange: none,
     isInteractive: () => false,
     onFrame: none,
-    onMotion: none,
+    onMotion: (motion) => motions.push(motion),
     onMotionStart: none,
   })
-  return { driver, sheet, rests }
+  return { driver, sheet, rests, motions }
 }
 
 describe.each([
@@ -112,6 +115,21 @@ describe.each([
     expect(rests).toEqual(["full"])
     played[0].animation.onfinish?.()
     expect(rests).toEqual(["full", null])
+  })
+
+  test("fades the backdrop's dim out with the sheet", () => {
+    const { driver, motions } = setup(create)
+    driver.open("half", false)
+    driver.close()
+    const fade = motions.at(-1)!
+    if (fade.type !== "settle") {
+      throw new Error("expected a settle")
+    }
+    const dimAt = (part: number) =>
+      dimAmount(fade.extentAt(fade.duration * part), [200, 400])
+    expect(dimAt(0)).toBe(1)
+    expect(dimAt(0.5)).toBeCloseTo(0.5)
+    expect(dimAt(1)).toBe(0)
   })
 
   test("moves between snap points in a short settle without a spring", () => {

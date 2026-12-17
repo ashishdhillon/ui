@@ -176,12 +176,21 @@ function carouselApiBody(
       ? slides.filter(({ el }) => el.getClientRects().length > 0)
       : slides
   }
+  // A carousel that isn't rendered, like one in a closed popup, has no
+  // layout to read, so it keeps its pages until it shows again.
+  const unrendered = () => element("viewport")?.checkVisibility?.() === false
   const loop = createCarouselLoop({
     slides: shownSlides,
     motion: () => motion,
     pages: () => layout,
     visual: () => visual,
-    measure,
+    measure() {
+      if (unrendered()) {
+        return false
+      }
+      measure()
+      return true
+    },
     from: { component: "carousel", id: context.id },
   })
 
@@ -306,7 +315,12 @@ function carouselApiBody(
   function measure() {
     measureQueued = false
     const viewport = element("viewport")
-    if (!viewport || !viewport.isConnected || store.get().disabled) {
+    if (
+      !viewport ||
+      !viewport.isConnected ||
+      store.get().disabled ||
+      unrendered()
+    ) {
       return
     }
     // Slides that bound before they were in the page, as Vue binds them, get watched now.
@@ -325,6 +339,12 @@ function carouselApiBody(
       slides,
       store.get().loop && slides.length > 1 && motion !== undefined
     )
+    // Back to one slide a page, the margins written for groups go before the
+    // slides' own are read.
+    if (store.get().slidesPerPage === 1 && snapAreas) {
+      clearSnapAreas(slides, store.get().align)
+      snapAreas = false
+    }
     // Read after writing the order, to check the slides follow it.
     applyLayout({ ...readCarouselLayout(viewport, slides, axis()), first })
     // Slides that didn't rotate, or a track too short to, lay out in their own order.
@@ -334,9 +354,6 @@ function carouselApiBody(
     if (store.get().slidesPerPage !== 1) {
       writeSnapAreas(slides, layout, axis().vertical)
       snapAreas = true
-    } else if (snapAreas) {
-      clearSnapAreas(slides, store.get().align)
-      snapAreas = false
     }
     // Unrotated, a centered first page can't reach its place, and a rotation
     // keeps the slides where they are, so the page lines up only now.
@@ -676,6 +693,22 @@ function carouselApiBody(
           resizeObserver = undefined
         }
       })
+    }
+    // A keyed list moves slides without unbinding them or changing their size.
+    if (typeof MutationObserver !== "undefined") {
+      const observer = new MutationObserver((records) => {
+        if (
+          records.some((record) =>
+            [...record.addedNodes].some((node) =>
+              items.includes(node as HTMLElement)
+            )
+          )
+        ) {
+          queueMeasure()
+        }
+      })
+      observer.observe(viewport, { childList: true, subtree: true })
+      cleanups.push(() => observer.disconnect())
     }
     // Content that can't take focus still needs a tab stop to scroll by keyboard.
     const tabStop = bindTabStop(viewport, () => true, { skipWhenHolding: true })

@@ -10,6 +10,11 @@ import {
 } from "./part"
 import type { Attrs, Part } from "./primitive-types"
 
+// A copied element carries references to ids its original's parts made,
+// which aren't the author's.
+const madeReference = (name: string, value: string) =>
+  (name === "aria-labelledby" || name === "for") && madeLabel(value)
+
 /**
  * Attributes from live state, written straight to the bound element on every
  * change, without a render. A slot's `live`, like
@@ -267,7 +272,7 @@ function writeFirst(el: HTMLElement, attrs: Attrs, channel: string) {
       current !== null &&
       current !== value &&
       authorOwned.has(name) &&
-      !(name === "aria-labelledby" && madeLabel(current))
+      !madeReference(name, current)
     ) {
       continue
     }
@@ -359,7 +364,7 @@ function writeAgain(
       if (
         current === null ||
         current === written.get(name) ||
-        (name === "aria-labelledby" && madeLabel(current))
+        madeReference(name, current)
       ) {
         return
       }

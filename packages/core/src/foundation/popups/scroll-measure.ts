@@ -19,36 +19,50 @@ function measureScrollerEarly(doc: Document) {
 
 function measureScroller(doc: Document) {
   const view = doc.defaultView ?? window
+  const root = doc.documentElement
   const scroller = documentScroller(doc, view)
+  const viewport =
+    scroller === root || view.getComputedStyle(root).overflowY === "visible"
   const computed = view.getComputedStyle(scroller)
   return {
     scroller,
-    gutter: gutterWidth(scroller, doc, view, computed),
+    viewport,
+    gutter: viewport
+      ? view.innerWidth - root.clientWidth
+      : gutterWidth(scroller, computed),
     padding: parseFloat(computed.paddingRight) || 0,
   }
 }
 
 // The root scrolls most pages. A body with its own overflow, under a root
-// that clips, scrolls the rest.
+// that clips, scrolls the rest. Under a root visible both ways, the viewport
+// takes the body's overflow, unless containment on either keeps it there.
 function documentScroller(doc: Document, view: Window) {
   const { body, documentElement: root } = doc
-  if (!body || view.getComputedStyle(root).overflowY === "visible") {
+  if (!body) {
     return root
   }
-  return /auto|scroll/.test(view.getComputedStyle(body).overflowY) ? body : root
+  const bodyStyle = view.getComputedStyle(body)
+  const rootStyle = view.getComputedStyle(root)
+  const own = bodyStyle.overflowY
+  if (rootStyle.overflowY === "visible") {
+    const takes =
+      own !== "visible" &&
+      rootStyle.overflowX === "visible" &&
+      !contained(bodyStyle) &&
+      !contained(rootStyle)
+    return takes ? body : root
+  }
+  return /auto|scroll/.test(own) ? body : root
 }
+
+const contained = (style: CSSStyleDeclaration) =>
+  (!!style.contain && style.contain !== "none") ||
+  (!!style.contentVisibility && style.contentVisibility !== "visible")
 
 // The room a classic scrollbar takes beside the scroller's content. Overlay
 // scrollbars take none.
-function gutterWidth(
-  scroller: HTMLElement,
-  doc: Document,
-  view: Window,
-  computed: CSSStyleDeclaration
-) {
-  if (scroller === doc.documentElement) {
-    return view.innerWidth - scroller.clientWidth
-  }
+function gutterWidth(scroller: HTMLElement, computed: CSSStyleDeclaration) {
   const borders =
     (parseFloat(computed.borderLeftWidth) || 0) +
     (parseFloat(computed.borderRightWidth) || 0)

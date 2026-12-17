@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // A popup's parent that sets the content's finalFocus and closes it in one
 // change gets that finalFocus, as in React, not the one the content had.
-import { afterEach, expect, test } from "vitest"
+import { afterEach, expect, test, vi } from "vitest"
 import {
   createApp,
   defineComponent,
@@ -107,6 +107,8 @@ async function mount(name: string, handoff: boolean) {
   const item = document.querySelector<HTMLElement>(
     '#close, [data-slot="menu-item"]'
   )!
+  // A drawer's content stays hidden until its sheet's code has loaded.
+  await vi.waitFor(() => expect(item.closest("[hidden]")).toBeNull())
   item.focus()
   expect(document.activeElement).toBe(item)
   item.click()

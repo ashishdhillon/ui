@@ -230,7 +230,11 @@ Please do not open public issues for security vulnerabilities. Instead, follow
 [SECURITY.md](SECURITY.md) and report responsibly to
 [responsible.disclosure@vercel.com](mailto:responsible.disclosure@vercel.com).
 
-## Beta terms
+## Beta
 
-UI SDK is currently in beta and subject to the [Vercel beta terms](https://vercel.com/docs/release-phases/public-beta-agreement);
-the framework, APIs, documentation, and behavior may change before general availability.
+UI SDK is currently in beta. The framework, APIs, documentation, and behavior
+may change before general availability.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
