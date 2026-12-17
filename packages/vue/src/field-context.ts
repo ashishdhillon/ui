@@ -34,6 +34,9 @@ function useFieldControl(own?: Record<string, unknown>) {
     props: (props: Record<string, any>) => {
       const id = (own ?? props).id as string | undefined
       const label = props["aria-labelledby"]
+      // With the author's props in `own`, any reference they didn't give is one
+      // the control made, like a label's id that starts with its root's `id`.
+      const made = own ? own["aria-labelledby"] == null : madeLabel(label)
       const merged = field.slot(
         "control",
         {
@@ -44,7 +47,7 @@ function useFieldControl(own?: Record<string, unknown>) {
         {
           ...props,
           id: undefined,
-          "aria-labelledby": madeLabel(label) ? undefined : label,
+          "aria-labelledby": made ? undefined : label,
         }
       )
       // The field's label names the control over the control's own, like a

@@ -31,14 +31,17 @@ const zero = () => 0
  * makes the id it renders, like a select's trigger, passes those props as `own`.
  * @stable
  */
-function useFieldControl(own?: { id?: string }) {
+function useFieldControl(own?: { id?: string; "aria-labelledby"?: string }) {
   return useJoinField(React.useContext(FieldContext), own)
 }
 
 // `useFieldControl` for one field, or null for none, for a control that joins
 // only some of the fields around it, like a radio, which leaves its group's
 // field to the group and doesn't re-render with it.
-function useJoinField(field: FieldContextValue | null, own?: { id?: string }) {
+function useJoinField(
+  field: FieldContextValue | null,
+  own?: { id?: string; "aria-labelledby"?: string }
+) {
   const version = field ? () => renderVersion(field.instance) : zero
   React.useSyncExternalStore(
     field ? field.instance.subscribe : noop,
@@ -56,6 +59,9 @@ function useJoinField(field: FieldContextValue | null, own?: { id?: string }) {
     // decides the id.
     props: (props: Record<string, any>) => {
       const label = props["aria-labelledby"]
+      // With the author's props in `own`, any reference they didn't give is one
+      // the control made, like a label's id that starts with its root's `id`.
+      const made = own ? own["aria-labelledby"] == null : madeLabel(label)
       const merged = slotIn(
         field,
         "control",
@@ -67,7 +73,7 @@ function useJoinField(field: FieldContextValue | null, own?: { id?: string }) {
         {
           ...props,
           id: undefined,
-          "aria-labelledby": madeLabel(label) ? undefined : label,
+          "aria-labelledby": made ? undefined : label,
         }
       )
       // The field's label names the control over the control's own, like a

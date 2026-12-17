@@ -34,7 +34,8 @@ into the sheet's header.
   const control = field?.control(
     () => props.id as string | undefined,
     () => props["aria-describedby"],
-    () => props["aria-label"]
+    () => props["aria-label"],
+    () => props["aria-labelledby"]
   )
 </script>
 

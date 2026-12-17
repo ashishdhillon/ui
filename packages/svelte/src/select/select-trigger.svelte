@@ -31,7 +31,8 @@ The button that opens the list: a combobox named by the label. Typing on it sele
   const control = useJoinField()?.control(
     () => rest.id as string | undefined,
     () => rest["aria-describedby"],
-    () => rest["aria-label"]
+    () => rest["aria-label"],
+    () => rest["aria-labelledby"]
   )
 </script>
 

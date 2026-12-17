@@ -32,7 +32,8 @@ style it, and show the placeholder with `data-empty`.
   const control = field?.control(
     () => rest.id as string | undefined,
     () => rest["aria-describedby"],
-    () => rest["aria-label"]
+    () => rest["aria-label"],
+    () => rest["aria-labelledby"]
   )
   // The first value as markup, so a server render shows it. Svelte never
   // touches it again: the core owns the content once it binds, and takes

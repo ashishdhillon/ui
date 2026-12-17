@@ -9,7 +9,9 @@ import {
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
+  ComboboxLabel,
 } from "../src/combobox"
+import { Field, FieldLabel } from "../src/field"
 import { Listbox, ListboxItem } from "../src/listbox"
 import { createParts } from "../src/primitive"
 import {
@@ -127,4 +129,37 @@ test("a label the author gave an id under a root's id still names the trigger", 
   )
   const trigger = container.querySelector("button")!
   expect(trigger.getAttribute("aria-labelledby")).toBe("country-name")
+})
+
+test("a field's label names a control whose root has an id over the control's own label", async () => {
+  const container = await mount(
+    <>
+      <Field>
+        <FieldLabel id="where">Where</FieldLabel>
+        <Select id="country">
+          <SelectLabel>Country</SelectLabel>
+          <SelectTrigger />
+          <SelectContent>
+            <SelectItem value="fr">France</SelectItem>
+          </SelectContent>
+        </Select>
+      </Field>
+      <Field>
+        <FieldLabel id="town">Town</FieldLabel>
+        <Combobox id="city">
+          <ComboboxLabel>City</ComboboxLabel>
+          <ComboboxInput />
+          <ComboboxContent>
+            <ComboboxItem value="paris">Paris</ComboboxItem>
+          </ComboboxContent>
+        </Combobox>
+      </Field>
+    </>
+  )
+  expect(
+    container.querySelector("button")!.getAttribute("aria-labelledby")
+  ).toBe("where")
+  expect(
+    container.querySelector("input")!.getAttribute("aria-labelledby")
+  ).toBe("town")
 })

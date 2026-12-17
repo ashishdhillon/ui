@@ -75,7 +75,8 @@ function useJoinField() {
     control(
       id: () => string | null | undefined,
       describedBy?: () => string | null | undefined,
-      label?: () => string | null | undefined
+      label?: () => string | null | undefined,
+      labelledBy?: () => unknown
     ) {
       const part = useHandlePart(field, "control", () => ({
         id: id() ?? undefined,
@@ -85,19 +86,24 @@ function useJoinField() {
       // The field's label names the control over the control's own, like a ComboboxLabel's, but not over the author's.
       // check-code: allow return-type the spread drops SlotAttributes' index signatures, so callers would lose its attachments.
       return (props: SlotAttributes): SlotAttributes => {
-        const labelledBy = props["aria-labelledby"]
+        const given = props["aria-labelledby"]
         const merged = part.slot({
           ...props,
           id: undefined,
           // With `label`, only what it returns is the author's, not a label
           // the control renders, like a read-only rating's score.
           "aria-label": label ? (label() ?? undefined) : props["aria-label"],
-          "aria-labelledby": madeLabel(labelledBy) ? undefined : labelledBy,
+          // A control with its own label passes the author's reference, so any other is one it made.
+          "aria-labelledby": (
+            labelledBy ? labelledBy() == null : madeLabel(given)
+          )
+            ? undefined
+            : given,
         })
         return {
           ...merged,
           "aria-label": props["aria-label"],
-          "aria-labelledby": merged["aria-labelledby"] ?? labelledBy,
+          "aria-labelledby": merged["aria-labelledby"] ?? given,
           "data-slot": props["data-slot"],
         }
       }

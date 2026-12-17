@@ -7,6 +7,8 @@ import {
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
+  Field,
+  FieldLabel,
   Listbox,
   ListboxItem,
   Select,
@@ -102,4 +104,22 @@ test("an author's aria-label still beats the label a root's id starts", async ()
   const trigger = el.querySelector("button")!
   expect(trigger.getAttribute("aria-labelledby")).toBeNull()
   expect(trigger.getAttribute("aria-label")).toBe("Pick where you live")
+})
+
+test("a field's label names a select whose root has an id over its own label", async () => {
+  const el = await mount(() =>
+    h(Field, null, () => [
+      h(FieldLabel, { id: "where" }, () => "Where"),
+      h(Select, { id: "country" }, () => [
+        h(SelectLabel, null, () => "Country"),
+        h(SelectTrigger),
+        h(SelectContent, null, () =>
+          h(SelectItem, { value: "fr" }, () => "France")
+        ),
+      ]),
+    ])
+  )
+  expect(el.querySelector("button")!.getAttribute("aria-labelledby")).toBe(
+    "where"
+  )
 })

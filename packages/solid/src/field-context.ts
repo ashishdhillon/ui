@@ -28,7 +28,7 @@ const FieldContext = createContext<FieldContextValue | null>(null)
  * id it renders, like a select's trigger, passes those props as `own`.
  * @stable
  */
-function useFieldControl(own?: { id?: unknown }) {
+function useFieldControl(own?: { id?: unknown; "aria-labelledby"?: unknown }) {
   const field = useContext(FieldContext)
   if (!field) {
     return null
@@ -48,10 +48,12 @@ function useFieldControl(own?: { id?: unknown }) {
           label: props["aria-label"],
         }),
         merge(omit(props, "id", "aria-labelledby"), {
+          // With the author's props in `own`, any reference they didn't give is one
+          // the control made, like a label's id that starts with its root's `id`.
           get "aria-labelledby"() {
-            return madeLabel(props["aria-labelledby"])
-              ? undefined
-              : props["aria-labelledby"]
+            const label = props["aria-labelledby"]
+            const made = own ? own["aria-labelledby"] == null : madeLabel(label)
+            return made ? undefined : label
           },
         })
       )
