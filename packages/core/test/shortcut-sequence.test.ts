@@ -258,3 +258,20 @@ test("a held shortcut runs when the next press starts another sequence", () => {
   expect(inbox).not.toHaveBeenCalled()
   set.destroy()
 })
+
+test("a held shortcut gets its press with the path it had", () => {
+  const set = createShortcuts()
+  const host = document.body.appendChild(document.createElement("div"))
+  const button = host
+    .attachShadow({ mode: "open" })
+    .appendChild(document.createElement("button"))
+  let target: EventTarget | undefined
+  set.register("g", (event) => {
+    target = event.composedPath()[0]
+  })
+  set.register("g then i", vi.fn())
+  press("g", {}, button)
+  vi.advanceTimersByTime(1000)
+  expect(target).toBe(button)
+  set.destroy()
+})

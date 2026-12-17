@@ -306,6 +306,14 @@ function createShortcuts() {
     }
   }
 
+  // A held shortcut runs after its press's dispatch, when `composedPath()` is
+  // empty, so the press keeps the path it had, like a target in a shadow root.
+  function keepPath(event: KeyboardEvent) {
+    const path = event.composedPath()
+    Object.defineProperty(event, "composedPath", { value: () => path })
+    return event
+  }
+
   function onKeydown(event: KeyboardEvent) {
     const step = typesStep(event)
     let found = shortcutFor(event)
@@ -334,7 +342,7 @@ function createShortcuts() {
     const waits = step && startsSequence(event, found.steps)
     event.preventDefault()
     if (waits) {
-      held = { entry: found.entry, event, steps: found.steps }
+      held = { entry: found.entry, event: keepPath(event), steps: found.steps }
       follow(event)
       return
     }

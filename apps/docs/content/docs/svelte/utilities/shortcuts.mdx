@@ -108,7 +108,7 @@ Join keys with `then` for a shortcut pressed in steps, like G then I to open the
 useShortcut("g then i", openInbox, { description: "Go to inbox" })
 ```
 
-A sequence runs when its keys are pressed one after another, each within a second of the one before. A shortcut on its first key, like `g` beside `g then i`, waits until the sequence can't follow. A hint shows the steps with a space between, `G I`. `aria-keyshortcuts` has no way to write a sequence, so it leaves one out.
+A sequence runs when its keys are pressed one after another, each within a second of the one before. A shortcut that a longer sequence starts with, like `g` beside `g then i` or `g then i` beside `g then i then x`, waits until the longer one can't follow. A hint shows the steps with a space between, `G I`. `aria-keyshortcuts` has no way to write a sequence, so it leaves one out.
 
 ## Inside a Popup
 
