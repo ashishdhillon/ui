@@ -43,3 +43,17 @@ test("an agent's change to a link tab follows the link, as an arrow key does", (
   offs.forEach((off) => off?.())
   links.forEach((link) => link.remove())
 })
+
+test("an agent's change follows a link tab when no tab is selected yet", () => {
+  const instance = tabs({ id: "follow-none", value: null })
+  const link = document.body.appendChild(
+    Object.assign(document.createElement("a"), { href: "#b" })
+  )
+  const off = bind(instance.part("tab", { value: "b" }), link)
+  let clicks = 0
+  link.addEventListener("click", () => clicks++)
+  expect(withSource("agent", () => instance.api.select("b"))).toBe(true)
+  expect(clicks).toBe(1)
+  off?.()
+  link.remove()
+})

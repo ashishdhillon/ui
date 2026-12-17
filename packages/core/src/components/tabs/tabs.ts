@@ -555,7 +555,7 @@ function tabsApiBody(
     const agent = byAgent()
     // An agent follows a link tab as its arrow key does, so a router sees the navigation.
     const link =
-      agent && leaves && !following
+      agent && value !== null && from !== value && !following
         ? tabs().find((tab) => tab.key === value)?.el
         : undefined
     if (link?.matches("a[href]")) {
