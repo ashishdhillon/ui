@@ -127,6 +127,13 @@ function createVirtualizer(options: VirtualizerOptions) {
   // Where a smooth `scrollToIndex` is headed. Until it gets there, rows above
   // its row keep moving the scroller, so the row stays aligned.
   let aimed: number | undefined
+  // Where an instant `scrollToIndex` put its row. Rows measured after it,
+  // above or in view, move the row, so the scroller follows it until someone
+  // scrolls. `at` is where it left the scroller.
+  let jump:
+    | { index: number; align: Exclude<VirtualAlign, "auto">; at: number }
+    | undefined
+  let jumpFrame = 0
 
   const margin = () => options.scrollMargin ?? 0
   const sizeOf = (index: number) =>
@@ -349,7 +356,10 @@ function createVirtualizer(options: VirtualizerOptions) {
       }
       total += change
     }
-    if (above && scroller) {
+    if (jump) {
+      realign()
+      follow()
+    } else if (above && scroller) {
       if (options.horizontal) {
         scroller.scrollLeft += change
       } else {
@@ -360,6 +370,57 @@ function createVirtualizer(options: VirtualizerOptions) {
       scrolled = false
     }
     update()
+  }
+
+  // Where the scroller goes to show `index` at `align`, within its range.
+  // The rows show below `scrollMargin`, like under a sticky header.
+  function targetOf(index: number, align: Exclude<VirtualAlign, "auto">) {
+    const start = starts[index] + margin()
+    const size = sizeOf(index)
+    const to =
+      align === "start"
+        ? start - margin()
+        : align === "end"
+          ? start + size - viewport
+          : start + size / 2 - (viewport + margin()) / 2
+    const end = options.horizontal
+      ? scroller!.scrollWidth - scroller!.clientWidth
+      : scroller!.scrollHeight - scroller!.clientHeight
+    return Math.max(0, Math.min(to, end))
+  }
+
+  // Puts the row of the last jump back where it aimed, as rows measure.
+  function realign() {
+    if (!jump || !scroller || jump.index >= starts.length) {
+      jump = undefined
+      return
+    }
+    const target = targetOf(jump.index, jump.align)
+    if (Math.abs(target - offset) >= 1) {
+      scroller.scrollTo({
+        [options.horizontal ? "left" : "top"]: target,
+        behavior: "instant",
+      })
+      read()
+      scrolled = false
+    }
+    jump.at = offset
+  }
+
+  // The box the rows sit in grows when the page renders the new `size()`,
+  // after a measurement, so the scroller's range lets the row in on the next
+  // frame.
+  function follow() {
+    const view = scroller?.ownerDocument.defaultView
+    if (!jump || jumpFrame || !view?.requestAnimationFrame) {
+      return
+    }
+    jumpFrame = view.requestAnimationFrame(() => {
+      jumpFrame = 0
+      layout()
+      realign()
+      update()
+    })
   }
 
   function read() {
@@ -423,12 +484,21 @@ function createVirtualizer(options: VirtualizerOptions) {
       }
       el.addEventListener("pointerdown", done)
       el.addEventListener("keydown", done)
-      const endAim = () => (aimed = undefined)
+      const endAim = (event: Event) => {
+        aimed = undefined
+        // `scrollend` comes after the jump's own scroll too.
+        if (event.type !== "scrollend") {
+          jump = undefined
+        }
+      }
       for (const type of aimEnds) {
         el.addEventListener(type, endAim, { capture: true, passive: true })
       }
       const onScroll = () => {
         read()
+        if (jump && Math.abs(offset - jump.at) >= 1) {
+          jump = undefined
+        }
         update()
       }
       el.addEventListener("scroll", onScroll, { passive: true })
@@ -514,25 +584,22 @@ function createVirtualizer(options: VirtualizerOptions) {
         return
       }
       read()
+      jump = undefined
       const start = starts[index] + margin()
       const size = sizeOf(index)
-      // The rows show below `scrollMargin`, like under a sticky header.
-      let to = offset
-      if (align === "start") {
-        to = start - margin()
-      } else if (align === "end") {
-        to = start + size - viewport
-      } else if (align === "center") {
-        to = start + size / 2 - (viewport + margin()) / 2
-      } else if (start < offset + margin()) {
-        to = start - margin()
-      } else if (start + size > offset + viewport) {
-        to = start + size - viewport
+      // `auto` aligns to the edge the row comes in from, or stays.
+      const edge =
+        align !== "auto"
+          ? align
+          : start < offset + margin()
+            ? "start"
+            : start + size > offset + viewport
+              ? "end"
+              : undefined
+      if (!edge) {
+        return
       }
-      const end = options.horizontal
-        ? scroller.scrollWidth - scroller.clientWidth
-        : scroller.scrollHeight - scroller.clientHeight
-      const target = Math.max(0, Math.min(to, end))
+      const target = targetOf(index, edge)
       if (target === offset) {
         return
       }
@@ -550,6 +617,10 @@ function createVirtualizer(options: VirtualizerOptions) {
       scrolled = false
       landed = false
       aimed = smooth && Math.abs(offset - target) >= 1 ? target : undefined
+      if (!smooth) {
+        jump = { index, align: edge, at: offset }
+        follow()
+      }
       update()
     },
     /** Reads the list again, like after its rows change without a scroll. Find in page sees the new text. */
