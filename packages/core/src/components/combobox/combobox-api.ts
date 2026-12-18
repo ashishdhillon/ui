@@ -568,6 +568,14 @@ function comboboxApiBody(
     }
     listbox.remember(key, entry.label, entry.value)
     if (state.multiple) {
+      const now = held()
+      if (
+        !entry.pinned &&
+        !now.has(key, entry.value) &&
+        maxReached(now.values)
+      ) {
+        return
+      }
       // A canceled choice leaves the text, which is what the user is filtering with.
       if (
         !setValue(selection.toggled(key, entry.value, change.latest("value")), {

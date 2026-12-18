@@ -8,6 +8,8 @@ const counter = definePrimitive({
   name: "counter",
   options: { value: "value", onValueChange: "callback" },
   controlled: ["value"],
+  sync: (options) =>
+    options.value === undefined ? {} : { value: options.value },
   state: (options: {
     value?: number
     onValueChange?: (value: number, details: { cancel: () => void }) => void
@@ -65,4 +67,21 @@ test("a canceled change leaves the next one on the rendered value", () => {
   expect(instance.api.increment()).toBe(false)
   expect(instance.api.increment()).toBe(true)
   expect(values).toEqual([1, 1])
+})
+
+test("a correction the callback asks for is what the next command builds on", () => {
+  const values: number[] = []
+  const instance: ReturnType<typeof counter> = counter({
+    id: "corrected",
+    value: 0,
+    onValueChange: (value) => {
+      values.push(value)
+      if (value > 3) {
+        instance.api.set(3)
+      }
+    },
+  })
+  instance.api.set(5)
+  instance.api.increment()
+  expect(values).toEqual([5, 3, 4])
 })

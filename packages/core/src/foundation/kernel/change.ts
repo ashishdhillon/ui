@@ -169,7 +169,9 @@ function changeFrom<Options, State extends object>(
     }
     watchers.change?.(context.id, key, value, callbackDetails, previous)
     if (isControlled) {
+      // A change the callback asked for itself, like a correction, is the one to build on.
       if (
+        asked.get(key) === ask &&
         sameValue((options() as Record<string, unknown>)[key], current[key])
       ) {
         pending.set(key, value)
