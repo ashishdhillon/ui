@@ -192,6 +192,7 @@ function colorPickerApiBody(
       return true
     }
     const before = state.color
+    const wasMoved = moved
     moved = undefined
     store.set({ color })
     if (value === latest) {
@@ -203,6 +204,7 @@ function colorPickerApiBody(
     })
     if (!done) {
       store.set({ color: before })
+      moved = wasMoved
     } else {
       changed = value
       // Until the owner passes the value back, the parts stay on the one it holds.
